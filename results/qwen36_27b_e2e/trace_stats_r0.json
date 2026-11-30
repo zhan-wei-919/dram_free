@@ -1,0 +1,358 @@
+{
+  "trace_qwen36_async_prefetch_n8_r0.jsonl": {
+    "num_stores": 129,
+    "avg_store_ssd_ms": 88.95,
+    "avg_store_wall_ms": 134.04,
+    "avg_store_payload_mb": 102.76,
+    "num_loads": 12,
+    "last4_loads": [
+      {
+        "ts": 1796074145.3986392,
+        "op": "load",
+        "mode": "async_prefetch",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-8b575f13f5f24773-0-b2bc0c92"
+        ],
+        "num_blocks": 9,
+        "n_segments": 8,
+        "payload_bytes": 231211008,
+        "disk_bytes": 231211008,
+        "ssd_io_ms": 91.51694504544139,
+        "h2d_launch_ms": 6.341683678328991,
+        "wall_ms": 108.58173621818423,
+        "layer_wait_ms": 0.0,
+        "num_extents": 112,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      },
+      {
+        "ts": 1796074145.4831378,
+        "op": "load",
+        "mode": "async_prefetch",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-8426b95c4936427a-0-af7a0ed5"
+        ],
+        "num_blocks": 9,
+        "n_segments": 8,
+        "payload_bytes": 231211008,
+        "disk_bytes": 231211008,
+        "ssd_io_ms": 75.54374448955059,
+        "h2d_launch_ms": 4.592104349285364,
+        "wall_ms": 138.97813111543655,
+        "layer_wait_ms": 0.0,
+        "num_extents": 112,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      },
+      {
+        "ts": 1796074145.5680754,
+        "op": "load",
+        "mode": "async_prefetch",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-afcd3b9931e4e32c-0-b7b65e47"
+        ],
+        "num_blocks": 9,
+        "n_segments": 8,
+        "payload_bytes": 231211008,
+        "disk_bytes": 231211008,
+        "ssd_io_ms": 67.76444846764207,
+        "h2d_launch_ms": 5.3106932900846004,
+        "wall_ms": 181.70613469555974,
+        "layer_wait_ms": 0.0,
+        "num_extents": 112,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      },
+      {
+        "ts": 1796074145.7799673,
+        "op": "load",
+        "mode": "async_prefetch",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-97f6906083a85167-0-9840ff50"
+        ],
+        "num_blocks": 9,
+        "n_segments": 8,
+        "payload_bytes": 231211008,
+        "disk_bytes": 231211008,
+        "ssd_io_ms": 78.45471519976854,
+        "h2d_launch_ms": 2.5840639136731625,
+        "wall_ms": 102.42731496691704,
+        "layer_wait_ms": 0.0,
+        "num_extents": 112,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      }
+    ]
+  },
+  "trace_qwen36_dram_cache_n8_r0.jsonl": {
+    "num_stores": 129,
+    "avg_store_ssd_ms": 0.0,
+    "avg_store_wall_ms": 15.72,
+    "avg_store_payload_mb": 102.76,
+    "num_loads": 12,
+    "last4_loads": [
+      {
+        "ts": 1796073527.8125951,
+        "op": "load",
+        "mode": "dram_cache",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-9c8b061767a5fed6-0-812589b3"
+        ],
+        "num_blocks": 6,
+        "n_segments": 8,
+        "payload_bytes": 154140672,
+        "disk_bytes": 154140672,
+        "ssd_io_ms": 0.0,
+        "h2d_launch_ms": 3.5476842895150185,
+        "wall_ms": 192.3324358649552,
+        "layer_wait_ms": 0.45408541336655617,
+        "num_extents": 0,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      },
+      {
+        "ts": 1796073528.0489218,
+        "op": "load",
+        "mode": "dram_cache",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-b80014a77fbbc853-0-b03ed180"
+        ],
+        "num_blocks": 6,
+        "n_segments": 8,
+        "payload_bytes": 154140672,
+        "disk_bytes": 154140672,
+        "ssd_io_ms": 0.0,
+        "h2d_launch_ms": 0.7707853801548481,
+        "wall_ms": 220.63859179615974,
+        "layer_wait_ms": 0.48395805060863495,
+        "num_extents": 0,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      },
+      {
+        "ts": 1796073528.5221138,
+        "op": "load",
+        "mode": "dram_cache",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-9651270a1e6bbd93-0-9d44359b"
+        ],
+        "num_blocks": 6,
+        "n_segments": 8,
+        "payload_bytes": 154140672,
+        "disk_bytes": 154140672,
+        "ssd_io_ms": 0.0,
+        "h2d_launch_ms": 0.8891872130334377,
+        "wall_ms": 225.99772876128554,
+        "layer_wait_ms": 0.5240188911557198,
+        "num_extents": 0,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      },
+      {
+        "ts": 1796073528.7690244,
+        "op": "load",
+        "mode": "dram_cache",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-990112c5e60ee073-0-bef48b97"
+        ],
+        "num_blocks": 6,
+        "n_segments": 8,
+        "payload_bytes": 154140672,
+        "disk_bytes": 154140672,
+        "ssd_io_ms": 0.0,
+        "h2d_launch_ms": 13.015768025070429,
+        "wall_ms": 242.25681787356734,
+        "layer_wait_ms": 0.48934342339634895,
+        "num_extents": 0,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      }
+    ]
+  },
+  "trace_qwen36_sync_bulk_n1_r0.jsonl": {
+    "num_stores": 127,
+    "avg_store_ssd_ms": 83.9,
+    "avg_store_wall_ms": 161.5,
+    "avg_store_payload_mb": 102.76,
+    "num_loads": 12,
+    "last4_loads": [
+      {
+        "ts": 1796073736.390466,
+        "op": "load",
+        "mode": "sync_bulk",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-ace824bb11efd150-0-98a874f0"
+        ],
+        "num_blocks": 5,
+        "n_segments": 1,
+        "payload_bytes": 128450560,
+        "disk_bytes": 128450560,
+        "ssd_io_ms": 38.7529288418591,
+        "h2d_launch_ms": 0.9295940399169922,
+        "wall_ms": 230.2907039411366,
+        "layer_wait_ms": 29.611704871058464,
+        "num_extents": 80,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      },
+      {
+        "ts": 1796073737.0387475,
+        "op": "load",
+        "mode": "sync_bulk",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-a09379eb481a403d-0-8a57733c"
+        ],
+        "num_blocks": 5,
+        "n_segments": 1,
+        "payload_bytes": 128450560,
+        "disk_bytes": 128450560,
+        "ssd_io_ms": 115.4180159792304,
+        "h2d_launch_ms": 0.9727622382342815,
+        "wall_ms": 330.76956309378147,
+        "layer_wait_ms": 108.54537691920996,
+        "num_extents": 80,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      },
+      {
+        "ts": 1796073737.9389963,
+        "op": "load",
+        "mode": "sync_bulk",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-a3145ba78e41f6af-0-9c5b53af"
+        ],
+        "num_blocks": 5,
+        "n_segments": 1,
+        "payload_bytes": 128450560,
+        "disk_bytes": 128450560,
+        "ssd_io_ms": 131.00171089172363,
+        "h2d_launch_ms": 0.973421148955822,
+        "wall_ms": 356.83084931224585,
+        "layer_wait_ms": 115.23352982476354,
+        "num_extents": 80,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      },
+      {
+        "ts": 1796073738.6274264,
+        "op": "load",
+        "mode": "sync_bulk",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-b8fde5c073d6fe59-0-917c0d56"
+        ],
+        "num_blocks": 5,
+        "n_segments": 1,
+        "payload_bytes": 128450560,
+        "disk_bytes": 128450560,
+        "ssd_io_ms": 112.82116547226906,
+        "h2d_launch_ms": 0.9945551864802837,
+        "wall_ms": 328.2081070356071,
+        "layer_wait_ms": 106.6014370881021,
+        "num_extents": 80,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      }
+    ]
+  },
+  "trace_qwen36_sync_layerwise_n8_r0.jsonl": {
+    "num_stores": 129,
+    "avg_store_ssd_ms": 89.76,
+    "avg_store_wall_ms": 130.5,
+    "avg_store_payload_mb": 102.76,
+    "num_loads": 12,
+    "last4_loads": [
+      {
+        "ts": 1796073942.9863877,
+        "op": "load",
+        "mode": "sync_layerwise",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-b09b7f704fc76c24-0-b7e2fde4"
+        ],
+        "num_blocks": 6,
+        "n_segments": 8,
+        "payload_bytes": 154140672,
+        "disk_bytes": 154140672,
+        "ssd_io_ms": 57.69911967217922,
+        "h2d_launch_ms": 3.0680010095238686,
+        "wall_ms": 208.69236020371318,
+        "layer_wait_ms": 0.5016438663005829,
+        "num_extents": 96,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      },
+      {
+        "ts": 1796073943.2940466,
+        "op": "load",
+        "mode": "sync_layerwise",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-bce00af9ca604b7e-0-bec26907"
+        ],
+        "num_blocks": 6,
+        "n_segments": 8,
+        "payload_bytes": 154140672,
+        "disk_bytes": 154140672,
+        "ssd_io_ms": 65.98559720441699,
+        "h2d_launch_ms": 3.147184383124113,
+        "wall_ms": 243.75004833564162,
+        "layer_wait_ms": 0.53835054859519,
+        "num_extents": 96,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      },
+      {
+        "ts": 1796073943.8632884,
+        "op": "load",
+        "mode": "sync_layerwise",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-93cdea0f12d196ec-0-862b8934"
+        ],
+        "num_blocks": 6,
+        "n_segments": 8,
+        "payload_bytes": 154140672,
+        "disk_bytes": 154140672,
+        "ssd_io_ms": 70.56268583983183,
+        "h2d_launch_ms": 2.08163820207119,
+        "wall_ms": 269.55535914748907,
+        "layer_wait_ms": 0.5914578214287758,
+        "num_extents": 96,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      },
+      {
+        "ts": 1796073944.1702702,
+        "op": "load",
+        "mode": "sync_layerwise",
+        "rank": 0,
+        "req_ids": [
+          "cmpl-98b7314a9e4d22c3-0-9c513ee5"
+        ],
+        "num_blocks": 6,
+        "n_segments": 8,
+        "payload_bytes": 154140672,
+        "disk_bytes": 154140672,
+        "ssd_io_ms": 71.83028617873788,
+        "h2d_launch_ms": 2.812834456562996,
+        "wall_ms": 263.1280249916017,
+        "layer_wait_ms": 0.5323919467628002,
+        "num_extents": 96,
+        "write_buf_inflight_bytes": 0,
+        "extra": {}
+      }
+    ]
+  }
+}

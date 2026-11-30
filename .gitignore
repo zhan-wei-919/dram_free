@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Compiled C libraries / objects
+*.so
+*.o
+*.a
+
+# Runtime SSD pool files, traces & logs
+*.bin
+*.jsonl
+*.log
+
+# OS / Editor
+.DS_Store
+*.swp
+.vscode/
+.idea/
