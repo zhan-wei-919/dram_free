@@ -133,9 +133,9 @@
 | | `exact` | **`True` (2/2)** | **`True` (2/2)** | **`True` (2/2)** | **`True` (2/2)** |
 
 > **数据说明与严谨审计**：
-> 1. **为何 `P12K_C1024` 与 `P19K_C1024` 出现 `Offload Hit < HBM_T0`**：`PREP` 阶段评估 1K 后缀时实际跨过了一个 `1568`-token 块边界，HBM 基线计算了该新增块并将其写入了卸载池；随后卸载命中回放同一 eval prompt 时多命中了这 1 个完整块（例如 `P12K_C1024` 命中 10 块 vs `P12K_C64` 的 8 块），尾部仅需计算 ~250 tokens，故 `Offload Hit` 小于初次 `HBM_T0`。因此在 `P12K_C1024` 和 `P19K_C1024` 上应**横向比较 4 种模式的 `Offload Hit TTFT`**（4 模式加载块数与尾部计算完全对齐）；而 `P12K_C64` 与 `P12K_C3072`（每轮后缀唯一）则提供了严格无偏的 $\Delta = \text{Hit} - T_0(\text{HBM})$。
+> 1. **为何 `P12K_C1024` 与 `P19K_C1024` 出现 `Offload Hit < HBM_T0`（及 `sync_bulk` 在 `P12K_C1024` 少 1 块）**：`bench_qwen36_e2e.py` 的 prefix 带有余数尾巴，加上复用同一个 `_eval` 1K 后缀时跨过了一个 `1,568`-token 块边界，导致 `HBM_T0` 多算 1 块并落盘、回放时直接多命中这 1 块；同时因脚本将 `args.mode` 拼入重复 355 次的 prefix，`sync_bulk` 在 `P12K_C1024` 总长少 355 tok（`15,348` vs `15,703`）恰好未跨第 10 块边界（仅加载 9 块，呈正 $\Delta$）。详见第 5.3 节第 4 条根因分析。因此 `P12K_C64` 与 `P12K_C3072`（每轮后缀唯一）提供严格无偏的 $\Delta = \text{Hit} - T_0(\text{HBM})$，`P19K_C1024` 则在 4 种模式的 `Offload Hit` 间严格对齐（均加载 14/17 块）。
 > 2. **为何 `sync` 模式 trace 中 `num_blocks` 比 `async_prefetch` 少 3 块**：`Qwen3.6-27B` 在 HMA 中有 3 组 Mamba 末尾状态块（每卡 3×25.69 MB = 77.1 MB），`sync` 模式在 `handle_preemptions()` 中同步预置这 3 块供 `preprocess_mamba()` 拷贝，trace 记录的是随后的流水线 Full-Attention 块数（`8/10/9/14` 块）；`async_prefetch` 将全部块（`11/13/12/17` 块）合并进单次后台异步读（双卡合计读取 **873.5 MB / 146.3 ms = 5.97 GB/s**）。
-> 3. **关于 `dram_cache` 短后缀 `exact=False`**：3 种 NVMe SSD 模式在全部 4 场景 × 2 轮共 **24/24 次命中中保持 100% `exact=True`**；仅 `dram_cache` 在 `P12K_C64` 与 `P12K_C1024` 出现输出差异（长上下文 `P12K_C3072`、`P19K_C1024` 为 `True`），初步判断与 `dram_cache` 1-hop `submit_store` 同步流与 `load_stream` 在短后缀快速连续复用时的写后读竞态有关，待后续专项排查，不涉及 SSD 路径。
+> 3. **关于 `dram_cache` 短后缀 `exact=False`**：3 种 NVMe SSD 模式在全部 4 场景 × 2 轮共 **24/24 次命中中保持 100% `exact=True`**；仅 `dram_cache` 在 `P12K_C64` 与 `P12K_C1024` 出现 `exact=False`（`P19K_C1024` 为 `True`，`P12K_C3072` 每轮换新后缀未做文本比对）。复查源码后已排除此前猜测的“异步 `submit_store` 写后读竞态”，完整根因分析与定位方案见第 5.3 节第 3 条。
 
 ---
 
@@ -186,16 +186,40 @@
    - 本次 2 卡实测刻意部署在与 NVMe 同属 NUMA 1 的 GPU 4/5（PCIe 55 GB/s）；摸底实测跨 NUMA（GPU 1 访问 NUMA 1 内存）D2H 直接暴跌 **60%（57 → 22.6 GB/s）**。后续 8 卡满载（GPU 0–3 位于 NUMA 0，GPU 4–7 位于 NUMA 1）若仅挂载单块 NUMA 1 NVMe，NUMA 0 四卡将面临明显跨节点瓶颈。
    - 定理 2 实测对比表明：最优生产策略应为**自适应混合模式**——队列空闲（$W=0$）走 `sync_layerwise (n=8)`，队列非空（$W>0$）自动切换 `async_prefetch`。
 
-### 5.3 当前实验局限与已知问题（待补验证项）
+### 5.3 当前实验局限、已知问题与深度根因剖析（待补验证项）
 
 1. **尚未打到定理 4 的单盘 NVMe 饱和拐点（$\rho_{\text{SSD}} \to 1$）**
-   - 本次 2 卡 4 并发突发累计读 1.85 GB / 1.59 s ≈ `1.16 GB/s`，远低于单盘 7 GB/s 峰值；尚需在高 QPS 持续到达率或 8 卡共享单盘场景下扫描 $\lambda$，实证读写混跑（A6）导致的排队拐点 $\lambda_{\max}$ 与有界写缓冲 $B_{\max}$ 背压行为。
+   - **现象**：本次 2 卡 4 并发突发累计读 1.85 GB / 1.59 s ≈ `1.16 GB/s`，远低于单盘 `7.01 GB/s` 峰值。
+   - **根因剖析**（对照 [free_dram.md](free_dram.md) 定理 4：$\rho_{\text{SSD}} = (\sum \varphi_j H_j b/v + \sum C_j b/v_w) / \sum T_{\text{comp},j}$）：本质是 2 卡跑 27B 稠密混合模型时，**GPU 算力消化 KV 的需求侧远小于 7 GB/s 单盘供给侧**：
+     1. **模型计算密度高、KV 极瘦（分母大、分子小）**：`Qwen3.6-27B` 为稠密模型（每 token 过全量 27B 参数，$a$ 大），且 64 层中 48 层为线性注意力、仅 16 层为 Full-Attn（4 KV heads），双卡合计 $b \approx 32.8\text{ KB/tok}$。EXP2 单请求读 `462 MB` 在 7 GB/s NVMe 上仅需 `~66 ms`，但 2× RTX 5090 算完 ~1K 新 token + 16 decode token 需 `~350 ms`，单请求 $\alpha \approx 66/350 \approx 0.19$。即便 2 卡 100% 满载，纯读也最多把单盘推到 $\rho_{\text{read}} \approx 0.2$（`1.2–1.5 GB/s`），实测 `1.16 GB/s` 正好顶在该物理上限上。
+     2. **突发短且几乎无并发写盘**：EXP2 仅 4 请求（总长 `1.59 s`），每请求 1K 新后缀不够凑满 1 个 `1,568`-tok 新块，故突发期间 $\rho_{\text{write}} \approx 0$，稳态队列尚未建立。
+     3. **仅用 2 卡单副本**：`gongsi` 共有 8 卡共享单块 PCIe 4.0 NVMe。
+   - **后续验证方向**：采用 **8 卡多副本共享单盘（`DP=4 × TP=2`）** 或换**激活参数小、高吞吐的 MoE 模型**（如 `DeepSeek-V4-Flash`），并在长前缀（64K–128K）+ 短新 token（64–256）+ 持续新块落盘条件下扫描到达率 $\lambda$，将 $\rho_{\text{SSD}}$ 推过 `0.8 → 1.0 → 1.2` 以实证 Kingman 排队拐点与有界写缓冲 $B_{\max}$ 背压行为。
+
 2. **尚未覆盖真实线上碎片化前缀与多轮复用分布**
    - 本次受控实验为整段连续前缀，disk slot 合并度高；真实多轮对话 / Agentic（如 Mooncake、LMCache Agentic Traces）存在部分前缀命中、大量不连续 slot 碎片与高写放大，需补测碎片化下的有效 extent 大小与 NVMe 带宽衰减。
+
 3. **`dram_cache` 短后缀基线存在 2 处输出不一致（`exact=False`）**
-   - 3 种 SSD 模式全量 24/24 次命中保持 `100% exact=True`；但 1-hop `dram_cache` 基线在 `P12K_C64` 与 `P12K_C1024` 出现 `exact=False`（`P12K_C3072` 与 `P19K_C1024` 为 `True`）。需专项排查 `dram_cache` 在 `submit_store` 与 `load_stream` 连续复用同一 slot 时的 CUDA 流同步顺序，以保证论文基线同样 100% 严格一致。
-4. **实验一中 `P12K_C1024` 与 `P19K_C1024` 的跨块边界基线偏差**
-   - 评估用 1K 后缀跨过了一个 `1,568`-token 块边界，导致初次 `HBM_T0` 与后续卸载回放的命中块数相差 1 块（横向 4 模式 `Hit` 之间完全公平，但单看 `Hit - HBM_T0` 呈负值）。后续复测可将所有后缀统一对齐或采用每轮唯一后缀（同 `P12K_C3072` 做法），使所有场景均给出无偏 $\Delta$。
+   - **现象**：3 种 SSD 模式全量 24/24 次命中保持 `100% exact=True`；唯独 1-hop `dram_cache` 在 `P12K_C64` 与 `P12K_C1024` 出现确定性 `[false, false]`（`P19K_C1024` 为 `[true, true]`，`P12K_C3072` 因每轮换新后缀未做文本比对）。
+   - **排除的假说**：复查源码与 trace 时间戳后，**可排除此前猜测的“异步 `submit_store` 写后读竞态”**：
+     - [pipeline_backend.py](dram_free_ssd/pipeline_backend.py) 中 `dram_cache` 的 `submit_store` 已显式调用 `d2h_event.synchronize()`，写入为 100% 同步阻塞完成，不存在异步残留；
+     - [bench_qwen36_e2e.py](scripts/bench_qwen36_e2e.py) 在每轮测 `P12K_C64` 前均 `time.sleep(1.5)`，整个服务处于完全空闲状态。
+   - **两大高嫌疑根因**：
+     1. **（最高概率）NVFP4 + GDN + TP=2 在近似平局 token 上的浮点/kernel 路径差异，叠加脚本为不同模式生成了不同 prompt**：
+        - `bench_qwen36_e2e.py` 将 `args.mode` 拼进了重复 355 次的 prefix（`[dram_cache_P12K_C64]` vs `[sync_layerwise_P12K_C64]`），4 模式实际跑的是略有不同的 prompt；
+        - 4 份 JSON 中的 `hbm_text` 显示，以 `"1."` 结尾的合成 prompt 在 `"\n2.\n3."` vs `"\n\n"`、`"</think>"` vs `"Here's a thinking process:"`、`"text provided"` vs `"provided text"` 处极度接近 50/50 平局边界；
+        - 尤其 `P12K_C1024` 中 `HBM_T0` 算了 `1,590` 新 token（eager 大矩阵 Cutlass NVFP4 GEMM + chunked GDN），而 `Offload Hit` 因跨块多命中 1 块只算 **`22` 个新 token**，直接掉进 `cudagraph_capture_sizes <= 32` 的 CUDA Graph / 小 batch kernel 路径，微小的数值差异即可导致两轮确定性同时翻车（`[false, false]`）；而 `P19K_C1024` 尾部剩 `802` tok 均在大 prefill 路径故 `[true, true]`。
+     2. **（代码路径差异隐患，需同步排查加固）`dram_cache` 独有 1-hop 分支与 `load_stream` 缺前置事件同步**：
+        - 3 种 SSD 模式均走 `is_single=True, host_indices=None`（经 ring buffer 中转），只有 `dram_cache` 走 `is_single=False, host_indices=disk_slots` 直接拷贝路径，且真实 LRU 淘汰后 `disk_slots` / `gpu_blocks` 为非连续映射；
+        - [connector.py](dram_free_ssd/connector.py) 在 `handle_preemptions()` 调用 `load_blocks_blocking` / `start_sync_load` 向 `self.load_stream` 发射 H2D 前，未先让 `load_stream` 等待 `current_stream` 事件。SSD 模式有 `10–20 ms` CPU 读盘天然隔离，而 `dram_cache` 为 `0 ms` 微秒级抢跑发射，若本步 `execute_model` 在 `handle_preemptions()` 前在默认流上对 KV/Mamba 缓冲发过任何初始化操作，就只有 `dram_cache` 可能撞上流间写写竞态。
+   - **定位与修复方案**：打印 `dram_cache` 的实际 `offload_text` 并去掉 prefix 中的 `args.mode` 即可 1 分钟区分嫌疑 ①（同义词级数值漂移）与嫌疑 ②（内存/流竞态）；同时在 `load_blocks_blocking` / `start_sync_load` 入口补充 `load_stream.wait_event(comp_ev)` 并增加非连续 slot 的 `dram_cache` 单元测试。
+
+4. **实验一中 `P12K_C1024` 与 `P19K_C1024` 的跨块边界基线偏差（及 `sync_bulk` 少 1 块的联动现象）**
+   - **根因剖析**（100% 源自 [bench_qwen36_e2e.py](scripts/bench_qwen36_e2e.py) 的两处脚本设计疏漏）：
+     1. **忽略 prefix 余数尾巴导致跨过 `1,568`-token 块边界**：脚本写死了 `sfx_tag = f"{name}_eval" if c_tok < 1400 else f"{name}_t{trial}_fresh"`，误以为 `< 1400` tok 后缀凑不满 1 块而复用了同一个 `_eval` 后缀。但实际上 `P12K_C1024` 的 `Cold` 已有 `14,590 = 9 × 1568 + 478` tok（带 **478 tok 尾巴**），测 `HBM_T0` 加上 1,113 tok 的 `_eval` 后缀变成 `15,703 = 10 × 1568 + 23` tok，**刚好跨过第 10 块**——导致 `HBM_T0` 实算了 `1,591` tok 并把第 10 块（含 `_eval` 后缀）存进了卸载池；Phase 1B 回放同一 `_eval` 后缀时直接多命中第 10 块，尾部仅剩 **`23` tok** 要算，造成 `Offload Hit < HBM_T0`（`P19K_C1024` 同理：`Cold = 13 × 1568 + 1258`，加 `_eval` 跨过第 14 块，`HBM_T0` 算 `2,371` tok 而回放仅算 `803` tok）。
+     2. **`args.mode` 嵌入重复 prefix 导致 `sync_bulk` 在 `P12K_C1024` 少命中 1 块**：由于 `make_prefix(f"{args.mode}_{name}", ...)` 重复了 355 次，`sync_bulk` 比 `sync_layerwise` 每次少 1 token，总长少 `355` tok（`15,348` vs `15,703`），**恰好未跨过 `15,680` 的第 10 块边界**，因此表 4.1A 中唯独 `sync_bulk` 在 `P12K_C1024` 加载 9 块、尾部算 1,236 tok 并呈正 $\Delta = +113\text{ ms}$，而另 3 种模式均加载 10 块、尾部算 22–23 tok 呈负 $\Delta$。
+   - **修复方案**：① prefix 绝不嵌入 `args.mode`（4 模式完全同串），并用 tokenizer 严格对齐到 `block_size` 整数倍；② 将“固定短后缀的 `exact` 校验”与“每轮独立新后缀的 `TTFT` 测速”拆分，使所有场景均产出严格无偏的 $\Delta$。
+
 5. **超大规模 MoE / MLA 模型端到端数据待补**
    - 284B `DeepSeek-V4-Flash-NVFP4`（43 层 MLA+SWA+Indexer）目前完成了 43 层真实硬件微基准，完整 8 卡 `vllm serve`（`DP=2, TP=4, EP=8`）待后台权重下载完成后补齐；另 `Qwen3.6-35B-A3B-NVFP4-Fast` 因 256 专家约 6 万个张量导致 safetensors 加载极慢（~11 分钟），本次改用同系列 27B 稠密混合架构，后续如需测 MoE 需配合预合并权重或更快加载格式。
 
@@ -228,5 +252,5 @@ python3 /data1/dram_free_exp/scripts/bench_qwen36_e2e.py \
 
 ### 6.2 后续待测项
 1. **`DeepSeek-V4-Flash-NVFP4`（284B-A13B）8 卡端到端实验**：后台 ModelScope 下载完成后，直接使用 [scripts/serve_v4_dram_free.sh](scripts/serve_v4_dram_free.sh) 以 `DP=2, TP=4, EP=8` 拉起实测 MLA+SWA+Indexer 极高压缩比下的端到端表现。
-2. **真实线上 Trace 压测**：接入 Mooncake (`conversation_trace` / `toolagent_trace`) 或 `lmcache-agentic-traces` 做多轮长上下文到达率扫描，进一步实证定理 4 的稳态临界到达率 $\lambda_{\max}$ 与写缓冲 $B(t)$ 曲线。
-3. **排查 `dram_cache` 短后缀竞态**：检查 `dram_cache` 1-hop `submit_store` 与 `load_stream` 在连续复用同一 slot 时的流同步顺序（不影响任何 SSD 模式）。
+2. **高负载 $\rho_{\text{SSD}} \to 1$ 与真实线上 Trace 压测**：采用 8 卡多副本（`DP=4 × TP=2`）或 MoE 接入 Mooncake (`conversation_trace` / `toolagent_trace`) / `lmcache-agentic-traces`，做多轮长上下文到达率扫描，实证定理 4 的稳态临界到达率 $\lambda_{\max}$ 与写缓冲 $B(t)$ 曲线。
+3. **验证并加固 `dram_cache` 与压测脚本**：在 [bench_qwen36_e2e.py](scripts/bench_qwen36_e2e.py) 中去掉 prefix 的 `args.mode` 耦合、按 `block_size` 严格对齐 prefix、拆分校验与测速后缀并记录 `offload_text`；在 [pipeline_backend.py](dram_free_ssd/pipeline_backend.py) 的 `load_blocks_blocking` / `start_sync_load` 补齐 `load_stream` 前置流同步并补非连续 slot 单元测试。
