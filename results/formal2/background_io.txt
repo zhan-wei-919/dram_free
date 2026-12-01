@@ -1,0 +1,5 @@
+before microbenchmark: read 0.0 MB/s, write 0.0 MB/s
+before dram_cache: read 0.0 MB/s, write 0.0 MB/s
+before sync_bulk: read 0.0 MB/s, write 0.0 MB/s
+before sync_layerwise: read 0.0 MB/s, write 0.0 MB/s
+before async_prefetch: read 0.0 MB/s, write 0.0 MB/s

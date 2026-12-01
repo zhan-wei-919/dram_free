@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRAM-Free KV-Cache 卸载：建模与实验</title>
+<style>
+/* 学术报告版式：白底、衬线字体、三线表、编号公式与图注；页面全部静态。 */
+:root{--ink:#1a1a1a;--ink2:#3c3c3c;--mute:#6c6c6c;--navy:#1b365d;--rule:#c9ced6;--tint:#eef2f7;
+ --serif:"STIX Two Text","Times New Roman","Songti SC","Noto Serif CJK SC","SimSun",serif;
+ --math:"STIX Two Math","Latin Modern Math","Cambria Math",math}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#4a4f57;overflow:hidden;font-family:var(--serif);color:var(--ink)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;background:#fff;padding:54px 100px 84px;display:none;flex-direction:column}
+.slide.on{display:flex}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+h2{font-size:46px;font-weight:700;color:var(--navy);line-height:1.3;padding-bottom:16px;border-bottom:2px solid var(--navy);margin-bottom:30px}
+h3{font-size:31px;font-weight:700;color:var(--navy);margin-bottom:8px}
+p,li{font-size:29px;line-height:1.55;color:var(--ink2)}
+b{color:var(--ink);font-weight:700}
+ul,ol{padding-left:1.2em;display:grid;gap:12px}
+.small{font-size:24px;color:var(--mute);line-height:1.5}
+.body{flex:1;min-height:0;display:grid;gap:56px;align-items:center}
+.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fig{grid-template-columns:auto minmax(0,1fr)}
+.one{justify-items:center;align-content:center;gap:26px}
+.col{display:flex;flex-direction:column;gap:22px;min-width:0}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:23px;line-height:1.45;color:var(--ink2);margin-top:12px}
+/* 定理环境 */
+.thm{border:1.5px solid var(--navy)}
+.thm>h4{margin:0;background:var(--navy);color:#fff;font-size:27px;font-weight:700;padding:7px 22px}
+.thm>div{padding:14px 22px;background:var(--tint)}
+.proof{font-size:27px;line-height:1.55;color:var(--ink2)} .proof b{font-style:italic}
+.eq{font-size:35px;display:grid;grid-template-columns:1fr auto;align-items:center;min-height:56px}
+.eq math{display:block math;margin:0 auto;width:fit-content}
+.eq::after{content:attr(data-no);font-size:27px;color:var(--ink2)}
+math{font-family:var(--math)}
+mrow.bar{border-top:2px solid currentColor;padding-top:3px;margin-top:3px}
+/* 三线表 */
+table{border-collapse:collapse;width:100%;border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);font-size:26px}
+caption{caption-side:top;text-align:left;font-size:24px;color:var(--ink2);padding-bottom:12px}
+th{font-weight:700;border-bottom:1.5px solid var(--ink)}
+th,td{padding:9px 14px;text-align:left;line-height:1.38;vertical-align:top}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.sep td{border-top:1px solid var(--rule)}
+code{font-family:Menlo,Consolas,monospace;font-size:.84em}
+sub,sup{line-height:0}
+.lg p,.lg li{font-size:33px}.lg h3{font-size:36px}.lg table{font-size:30px}.lg th,.lg td{padding:13px 14px}.lg caption{font-size:27px}.lg ul,.lg ol{gap:18px}
+.nw td:first-child{white-space:nowrap}
+.foot{position:absolute;left:100px;right:100px;bottom:26px;border-top:1px solid var(--rule);padding-top:10px;display:grid;grid-template-columns:1fr auto 1fr;font-size:20px;color:var(--mute)}
+.foot span:last-child{text-align:right}
+.title{justify-content:center}
+.title h1{font-size:76px;line-height:1.28;color:var(--navy)}
+.title hr{width:100%;border:0;border-top:3px solid var(--navy);margin:38px 0}
+@media print{@page{size:1920px 1080px;margin:0}html,body{overflow:visible;height:auto;background:none}
+ #stage{position:static;transform:none!important;height:auto}
+ .slide{display:flex!important;position:relative;inset:auto;width:1920px;height:1080px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main id="stage">
+
+<section class="slide title" data-s="">
+  <h1>面向 LLM 推理的 DRAM-Free<br>KV-Cache 卸载：数学建模与实验验证</h1>
+  <hr>
+  <p style="font-size:36px">三级流水线模型、可隐藏条件与 RTX 5090 + NVMe 实测</p>
+  <p class="small" style="margin-top:34px">实验编号 formal2，2026 年 11 月 30 日开始，12 月 1 日结束（服务器 UTC 时间）</p>
+</section>
+
+<section class="slide" data-s="摘要">
+  <h2>摘要</h2>
+  <div class="col" style="gap:24px;justify-content:center;flex:1">
+    <p><b>问题。</b>前缀 KV 存放在 NVMe SSD 上，DRAM 只作中转。在什么条件下，从 SSD 加载不会增加请求延迟，也不会降低系统吞吐？</p>
+    <p><b>方法。</b>把 SSD 读取、PCIe 传输和 GPU 计算建模为三工序流水车间，推导单请求延迟、提前加载的收益、新 token 数门槛和 SSD 负载上限；再用 43 层微基准和真实 vLLM 检验。</p>
+    <p><b>结果。</b>（1）微基准中，计算时间约 164 ms 时，分 8 段使额外延迟的中位数从 75.3 ms 降到 9.4 ms，定理 1 的预测也是 9.4 ms。（2）在 Qwen3.6-27B 上，分段加载的额外延迟为 46–61 ms，在三种 SSD 模式中最低，但明显高于只按 T<sub>v</sub>/n 估算的结果。（3）4 个请求并发时，分段与不分段的总耗时没有明显差别；异步预取的总耗时低 4%–5%，但平均 TTFT 更高。</p>
+    <p><b>局限。</b>按读取时间与 T<sub>0</sub> 之比估算，端到端实验都处于 α &lt; 1，未能检验定理 3 的门槛；SSD 读利用率约 0.2，未能检验定理 4 的饱和行为。微基准中有少数读取明显变慢，原因尚不清楚。</p>
+  </div>
+</section>
+
+<section class="slide" data-s="1 问题与模型">
+  <h2>1　问题与系统模型</h2>
+  <div class="body one">
+    {{fig|fig01_pipeline|1500|系统模型。KV 依次经过 SSD 读取、PCIe 传输和 GPU 计算三道工序，DRAM 只用作有限大小的中转缓冲。}}
+    <div class="body two" style="width:100%;align-items:start">
+      <div><h3>单个请求</h3><p>以 KV 全部在显存中的情况为基准，额外延迟定义为</p>
+        <div class="eq" data-no="(1)" data-tex="\Delta=T-T_0,\quad T_0=T_{comp}"></div></div>
+      <div><h3>多个请求</h3><p>GPU 满载时，SSD 必须跟得上。一个必要条件是</p>
+        <div class="eq" data-no="(2)" data-tex="\rho_{SSD}<1"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="1 问题与模型">
+  <h2>1　符号与假设</h2>
+  <div class="body two lg" style="align-items:start">
+    <table><caption><b>表 1</b>　主要符号</caption>
+      <tr><th>符号</th><th>含义</th></tr>
+      <tr><td><span data-tex="v,\ v_w,\ u"></span></td><td>SSD 读、写带宽；内存到显存的带宽</td></tr>
+      <tr><td><span data-tex="L"></span></td><td>模型总层数</td></tr>
+      <tr><td><span data-tex="b"></span></td><td>每个 token 在全注意力层上的 KV 字节数</td></tr>
+      <tr><td><span data-tex="a"></span></td><td>每个新 token 中与上下文长度无关的计算时间</td></tr>
+      <tr><td><span data-tex="c"></span></td><td>每对（新 token，上下文 token）的计算时间</td></tr>
+      <tr><td><span data-tex="H,\ C"></span></td><td>复用的前缀长度；需要新算的 token 数</td></tr>
+      <tr><td><span data-tex="\varphi"></span></td><td>前缀中需要从 SSD 读取的比例</td></tr>
+      <tr><td><span data-tex="n,\ W"></span></td><td>流水线分段数；加载的提前量</td></tr>
+    </table>
+    <div><h3>假设</h3>
+      <ul>
+        <li><b>A1 线性：</b>读写时间与字节数成正比，计算时间与运算量成正比。</li>
+        <li><b>A2 单服务台：</b>每个资源同一时刻只处理一段，并按顺序处理。</li>
+        <li><b>A3 依赖：</b>第 i 段 KV 全部进入显存后，才能计算第 i 段。</li>
+        <li><b>A4 基准：</b>T<sub>0</sub> 是 KV 全部在显存中的计算时间。</li>
+        <li><b>A5 均匀分段：</b>每段的加载量和计算量各占 1/n。</li>
+        <li><b>A6 读写分摊：</b>多请求时，SSD 的读写按时间分摊。</li>
+      </ul></div>
+  </div>
+</section>
+
+<section class="slide" data-s="2 理论推导">
+  <h2>2.1　计算时间与加载时间</h2>
+  <div class="body fig">
+    {{fig|fig02_compute|760|注意力计算量示意。矩形对应新 token 关注历史前缀，三角形对应新 token 之间的关注。}}
+    <div class="col">
+      <p>第 i 个新 token 关注 H 个前缀 token 和 i 个新 token，因此</p>
+      <div class="eq" data-no="(3)" data-tex="T_{comp}=\sum_{i=1}^{C}(a+c(H+i))\approx cC(H+H^*+\frac{C}{2})"></div>
+      <p>其中 <span data-tex="H^*=a/c"></span>。需要从 SSD 读取 <span data-tex="\varphi H"></span> 个 token 的 KV，两段加载时间为</p>
+      <div class="eq" data-no="(4)" data-tex="T_v=\frac{\varphi Hb}{v},\quad T_u=\frac{\varphi Hb}{u}"></div>
+      <p>定义两个无量纲比值</p>
+      <div class="eq" data-no="(5)" data-tex="\alpha=\frac{T_v}{T_{comp}},\quad\beta=\frac{T_u}{T_{comp}}"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="2 理论推导">
+  <h2>2.2　引理 1：流水车间的完成时间</h2>
+  <div class="body fig">
+    {{fig|fig03_longest_path|770|n = 5 的依赖图。节点 (j, i) 表示第 i 段的第 j 道工序；粗箭头是 GPU 最慢时的最长路径。}}
+    <div class="col">
+      <p>设 <span data-tex="s_1=T_v/n,\ s_2=T_u/n,\ s_3=T_{comp}/n"></span>。由 A2 和 A3 得到递推式</p>
+      <div class="eq" data-no="(6)" data-tex="e_{j,i}=s_j+\max(e_{j-1,i},\ e_{j,i-1})"></div>
+      <div class="thm"><h4>引理 1</h4><div><div class="eq" data-no="(7)" data-tex="T(n)=\sum_{j=1}^{3}s_j+(n-1)\max_j s_j"></div></div></div>
+      <p class="proof"><b>证明。</b>由 (6)，完成时间等于从 (1,1) 到 (3,n) 的最长路径权重。每条路径有 n+2 个节点，向下走 2 步，横向走 n−1 步。若在工序 j 横走 <span data-tex="t_j"></span> 步，路径权重就是 <span data-tex="\sum_j s_j(1+t_j)"></span>，且 <span data-tex="\sum_j t_j=n-1"></span>。横向步全部放在最慢的工序上时，权重最大。∎</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="2 理论推导">
+  <h2>2.3　定理 1：单请求延迟</h2>
+  <div class="body fig">
+    {{fig|fig04_gantt|920|按递推式 (6) 计算的时序。T<sub>0</sub> 取实测平均值，T<sub>v</sub>、T<sub>u</sub> 取实测中位数；虚线为基准 T<sub>0</sub>。}}
+    <div class="col">
+      <div class="thm"><h4>定理 1（单请求延迟）</h4><div style="padding:14px 12px"><div class="eq" style="font-size:31px" data-no="(8)" data-tex="\frac{\Delta(n)}{T_0}=\frac{\alpha+\beta}{n}+\frac{n-1}{n}(\max(\alpha,\beta,1)-1)"></div></div></div>
+      <p class="proof"><b>证明。</b>把 <span data-tex="s_j"></span> 代入 (7)，减去 <span data-tex="T_0"></span>，再除以 <span data-tex="T_0"></span>。∎</p>
+      <ul>
+        <li><b>第一项</b>是填满流水线的开销，随 n 增大而减小。</li>
+        <li><b>第二项</b>是瓶颈错配的开销，只在 max(α, β) &gt; 1 时出现。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="2 理论推导">
+  <h2>2.3　定理 1 的推论</h2>
+  <div class="body fig">
+    {{fig|fig05_theorem1|880|定理 1 给出的相对额外延迟，β = 0.05。α = 1.4 时，Δ/T<sub>0</sub> 趋近 0.4。}}
+    <div class="col" style="gap:30px">
+      <div><h3>推论 1：max(α, β) ≤ 1</h3><div class="eq" data-no="(9)" data-tex="\Delta(n)=\frac{T_v+T_u}{n}\to 0"></div><p>分段越多，额外延迟越接近零。</p></div>
+      <div><h3>推论 2：max(α, β) &gt; 1</h3><div class="eq" data-no="(10)" data-tex="\Delta(\infty)=\max(T_v,T_u)-T_{comp}"></div><p>无论分多少段，都有一个大于零的下限。</p></div>
+      <div><h3>推论 3：不分段</h3><div class="eq" data-no="(11)" data-tex="\Delta(1)=T_v+T_u"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="2 理论推导">
+  <h2>2.4　定理 2：提前加载的收益</h2>
+  <div class="body fig">
+    {{fig|fig06_theorem2|880|提前量对额外延迟的影响，Δ(n) 取自图 4 的模型计算值。}}
+    <div class="col">
+      <div class="thm"><h4>定理 2（提前量）</h4><div><div class="eq" data-no="(12)" data-tex="\Delta(n,W)=(\Delta(n)-W)^{+}"></div></div></div>
+      <p class="proof"><b>证明。</b>加载工序整体提前 W，并加一个虚拟起点，约束计算不早于时刻 0。最长路径只有两类：从虚拟起点出发、只经过计算工序，长度为 <span data-tex="T_0"></span>；从 (1,1) 出发，长度为 <span data-tex="T(n)-W"></span>。因此 <span data-tex="T=\max(T_0,\ T(n)-W)"></span>。∎</p>
+      <p>W 由调度器多早开始加载决定，不一定等于整个排队时间。</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="2 理论推导">
+  <h2>2.5　定理 3：新 token 数门槛的推导</h2>
+  <div class="col" style="flex:1;justify-content:center;gap:18px">
+    <p>把 (3)、(4) 代入 (5)，并令 <span data-tex="C_\infty=\frac{b}{c\,\min(u,v)}"></span>，得到</p>
+    <div class="eq" data-no="(13)" data-tex="\max(\alpha,\beta)=\frac{C_\infty}{C}\,\varphi\,\frac{H}{H+H^*+\frac{C}{2}}"></div>
+    <p>要求 max(α, β) ≤ 1，等价于</p>
+    <div class="eq" data-no="(14)" data-tex="\frac{1}{2}C^2+(H+H^*)C-\varphi C_\infty H\ge 0"></div>
+    <div class="thm"><h4>定理 3（可隐藏条件）</h4><div>
+      <div class="eq" data-no="(15)" data-tex="C\ge C_{\min}=\sqrt{(H+H^*)^2+2\varphi C_\infty H}-(H+H^*)"></div>
+      <div style="display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px"><p>当 C 远小于 H 时，</p><div class="eq" data-no="(16)" data-tex="C_{\min}\approx C_\infty\,\varphi\,\frac{H}{H+H^*}"></div></div></div></div>
+    <p><b>物理含义：</b><span data-tex="C_\infty"></span> 是读入一个历史 token 的 KV 所需的时间，与一个新 token 关注它所需的时间之比。每个历史 token 只需读一次，却会被 C 个新 token 各关注一次。</p>
+  </div>
+</section>
+
+<section class="slide" data-s="2 理论推导">
+  <h2>2.5　定理 3：前缀长度的影响会饱和</h2>
+  <div class="body fig">
+    {{fig|fig07_cmin|920|按 (15) 计算的新 token 数门槛，φ = 1。虚横线为 C<sub>∞</sub>；参数取自 §2.10 的假设。}}
+    <div class="col">
+      <ul style="gap:24px">
+        <li><b>长前缀（H ≫ H*）：</b>门槛趋近 <span data-tex="\varphi C_\infty"></span>，几乎与 H 无关。</li>
+        <li><b>短前缀（H ≪ H*）：</b><span data-tex="\alpha\approx\varphi\frac{H}{C}\cdot\frac{b}{av}"></span>（设 v ≤ u），退化为由读放大 H/C 决定的模型。</li>
+        <li><b>一般情况：</b>门槛随 H 单调上升，但不超过 <span data-tex="\varphi C_\infty"></span>。</li>
+      </ul>
+      <p>典型请求（H ≈ 136K，C ≈ 6K）位于两条曲线之间，能否藏住取决于注意力的实现方式。</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="2 理论推导">
+  <h2>2.6　命中率与模型结构</h2>
+  <div class="body fig">
+    {{fig|fig08_hitrate|880|命中率对 α 的影响，按 (13) 计算，提示词长度 P = 142K，φ = 1，模型参数取自 §2.10。}}
+    <div class="col">
+      <p>设提示词长度为 P、命中率为 h，则 C = (1−h)P。长前缀时</p>
+      <div class="eq" data-no="(17)" data-tex="\max(\alpha,\beta)\approx\frac{\varphi C_\infty}{(1-h)P}"></div>
+      <ul>
+        <li>命中率通过 C 起作用，而 φ 是直接的乘数。</li>
+        <li>b 和 c 都与全注意力层数成正比，因此 <span data-tex="C_\infty"></span> 与层数无关。</li>
+        <li>全注意力层越少，H* 越大，要到更长的前缀才会饱和。</li>
+        <li>线性注意力的状态检查点会增加一项固定加载时间 S/v。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="2 理论推导">
+  <h2>2.7　固定 I/O 开销与分段上限</h2>
+  <div class="body fig">
+    {{fig|fig09_nmax|880|考虑固定开销时的额外延迟（示意）。参数：α = 0.5，β = 0.05，τ/T<sub>0</sub> = 0.02，忽略 τ<sub>u</sub>。}}
+    <div class="col">
+      <p>设每次 I/O 有固定开销 τ。要让计算仍是瓶颈，需要</p>
+      <div class="eq" data-no="(18)" data-tex="\frac{T_v}{n}+\tau\le\frac{T_{comp}}{n}"></div>
+      <div class="thm"><h4>分段上限</h4><div><div class="eq" data-no="(19)" data-tex="n\le n_{\max}=\frac{(1-\alpha)T_{comp}}{\tau}"></div></div></div>
+      <p>在这个范围内，额外延迟约为 <span data-tex="\frac{T_v+T_u}{n}+\tau+\tau_u"></span>，最优分段数是 <span data-tex="n^*=\min(n_{\max},\ L)"></span>。</p>
+      <p>α 越接近 1，可用的分段数就越少。</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="2 理论推导">
+  <h2>2.8　定理 4：多请求下的 SSD 负载</h2>
+  <div class="body fig">
+    {{fig|fig10_kingman|860|Kingman 近似给出的加载时间放大倍数，取 (c<sub>a</sub>² + c<sub>s</sub>²)/2 = 1。阴影为 §2.10 的理论估算区间，不是实测值。}}
+    <div class="col">
+      <div class="thm"><h4>定理 4（长前缀下的 SSD 预算）</h4><div><div class="eq" data-no="(20)" data-tex="\rho_{SSD}\approx\frac{\bar{\varphi}C_\infty}{\bar{C}_H}+\frac{C^{(w)}_\infty}{\bar{H}_C}<1"></div></div></div>
+      <p>其中 <span data-tex="\bar{C}_H=\frac{E[CH]}{E[H]}"></span>，<span data-tex="\bar{H}_C=\frac{E[CH]}{E[C]}"></span>，<span data-tex="\bar{\varphi}=\frac{E[\varphi H]}{E[H]}"></span>，<span data-tex="C^{(w)}_\infty=\frac{b}{cv_w}"></span>。两项分别对应读和写。</p>
+      <p>排队时，加载的平均逗留时间约为</p>
+      <div class="eq" style="font-size:32px" data-no="(21)" data-tex="E[S]\approx s(1+\frac{\rho}{1-\rho}\cdot\frac{c_a^2+c_s^2}{2})"></div>
+      <p>ρ ≥ 1 时读积压会持续增长；ρ &lt; 1 只是必要条件，实际部署还要留余量。</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="2 理论推导">
+  <h2>2.9　写缓冲与池子容量</h2>
+  <div class="body fig">
+    {{fig|fig11_writebuffer|860|突发写入示意。阴影面积是写缓冲需要吸收的数据量。}}
+    <div class="col">
+      <p>设峰值写入速率为 <span data-tex="k_p"></span>，持续 θ 秒，SSD 剩余写能力为 <span data-tex="c_w=v_w(1-\rho_{read})"></span>，则</p>
+      <div class="eq" data-no="(22)" data-tex="B_{\max}\ge(k_p-c_w)\theta"></div>
+      <p>设平均写入速率为 <span data-tex="k_w"></span>，按近似先进先出淘汰，保留时长为</p>
+      <div class="eq" data-no="(23)" data-tex="T_{ret}=\frac{C_{pool}}{k_w}"></div>
+      <p>复用间隔 δt 满足 <span data-tex="T_{GPU}<\delta t<T_{ret}"></span> 时，才会从 SSD 命中，所以 <b>φ 受池子容量约束</b>。</p>
+      <p>池子占满整盘时，<span data-tex="DWPD=24h/T_{ret}"></span>。</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="2 理论推导">
+  <h2>2.10　数值示例：典型 agent 请求处于临界区</h2>
+  <div class="body" style="grid-template-columns:1.35fr 1fr">
+    <table><caption><b>表 2</b>　理论示例（不是实测）。H = 136K，C = 6K，φ = 1，b = 27.6 KB，v = 13.6 GB/s，u = 50 GB/s</caption>
+      <tr><th>量</th><th class="n">吸收写法</th><th class="n">不吸收写法</th></tr>
+      <tr><td>c（ns/对）</td><td class="n">0.41</td><td class="n">0.125</td></tr>
+      <tr><td>H*</td><td class="n">19.5K</td><td class="n">64K</td></tr>
+      <tr><td>C<sub>∞</sub></td><td class="n">5.0K</td><td class="n">16.3K</td></tr>
+      <tr><td>C<sub>min</sub>，按 (15)</td><td class="n">4.3K</td><td class="n">10.8K</td></tr>
+      <tr><td>T<sub>v</sub> / T<sub>comp</sub>（s）</td><td class="n">0.28 / 0.39</td><td class="n">0.28 / 0.15</td></tr>
+      <tr class="sep"><td><b>α</b></td><td class="n"><b>0.71</b></td><td class="n"><b>1.82</b></td></tr>
+      <tr><td>Δ(1)（ms）</td><td class="n">352</td><td class="n">352</td></tr>
+      <tr><td>Δ(24)（ms）</td><td class="n">15</td><td class="n">134</td></tr>
+      <tr><td>ρ<sub>SSD</sub>（<span data-tex="\bar{\varphi}\approx 0.17"></span>）</td><td class="n">0.19</td><td class="n">0.61</td></tr>
+    </table>
+    <div class="col">
+      <p>C = 6K 高于吸收写法的门槛 4.3K，低于不吸收写法的 10.8K。因此前者可以藏住，后者不能。</p>
+      <p>α = 1.82 时，分 24 段后仍剩 134 ms，其中大部分是 (8) 中的瓶颈错配项。</p>
+      <p class="small">这里的 a、b、c、u 和有效算力都是假设值，只能用来判断数量级。实验使用的模型和硬件不同，不能与表中数值直接比较。</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="3 实验设计">
+  <h2>3.1　实验设置与对照</h2>
+  <div class="body two" style="align-items:start">
+    <table class="nw"><caption><b>表 3</b>　实验配置</caption>
+      <tr><th>项目</th><th>配置</th></tr>
+      <tr><td>硬件</td><td>RTX 5090；微基准 1 张，端到端 2 张。1 块共享的 PCIe 4.0 NVMe，与所用 GPU 在同一 NUMA 节点</td></tr>
+      <tr class="sep"><td>微基准</td><td>仿 DeepSeek-V4-Flash 的 43 层 KV，64K 前缀，共 352 MB（对齐后 441 MB）；用矩阵乘法模拟计算</td></tr>
+      <tr><td>重复方式</td><td>每组新建 5 个文件，每个文件测 4 轮，配置顺序随机</td></tr>
+      <tr class="sep"><td>端到端</td><td>vLLM，Qwen3.6-27B-NVFP4，双卡；每块 1568 个 token</td></tr>
+      <tr><td>重复方式</td><td>10 个场景各测 10 轮，场景顺序随机；突发测试 10 轮</td></tr>
+      <tr class="sep"><td>四种模式</td><td><code>dram_cache</code>（内存对照）、<code>sync_bulk</code>（n = 1）、<code>sync_layerwise</code>（n = 8）、<code>async_prefetch</code></td></tr>
+    </table>
+    <div><h3>控制方法</h3>
+      <ul>
+        <li><b>输入一致：</b>直接发送 token ID，用 SHA-256 确认四种模式的提示词相同。</li>
+        <li><b>重算量准确：</b>前缀按块对齐，每次计时都用新的后缀，实际重算量等于设定的 C。</li>
+        <li><b>配对计算 Δ：</b>每轮先测卸载命中，再测显存命中，两者的 H 和 C 相同。</li>
+        <li><b>核对命中：</b>同时检查服务端报告的命中 token 数和实际加载的块数。</li>
+        <li><b>减少干扰：</b>暂停了同一块 SSD 上正在进行的模型下载；各阶段开始前采样 60 秒，其他写入都是 0。</li>
+      </ul></div>
+  </div>
+</section>
+
+<section class="slide" data-s="3 实验设计">
+  <h2>3.2　数据有效性与统计方法</h2>
+  <div class="body two lg" style="align-items:start">
+    <table><caption><b>表 4</b>　有效性检查</caption>
+      <tr><th>检查项</th><th class="n">通过 / 总数</th></tr>
+      <tr><td>微基准：计时轮次逐字节一致</td><td class="n">400 / 400</td></tr>
+      <tr><td>端到端：单请求配对计时有效</td><td class="n">400 / 400</td></tr>
+      <tr><td>端到端：突发测试有效</td><td class="n">40 / 40</td></tr>
+      <tr><td>卸载输出与显存输出一致</td><td class="n">40 / 40</td></tr>
+      <tr><td>对照：显存连续两次输出一致</td><td class="n">40 / 40</td></tr>
+      <tr><td>四种模式的提示词哈希一致</td><td class="n">全部一致</td></tr>
+    </table>
+    <div class="col">
+      <div><h3>统计方法</h3><ul>
+        <li><b>微基准：</b>每个文件的 4 轮先取平均，以文件为独立单位。图中标出全部 5 个文件和中位数，<b>不剔除异常值</b>。</li>
+        <li><b>端到端：</b>对 10 轮结果报告均值和 95% bootstrap 置信区间。</li>
+        <li><b>T<sub>u</sub>：</b>传输 352 MB 连续数据，测 20 次，中位数为 6.71 ms（均值 7.58 ms）。</li>
+      </ul></div>
+      <div><h3>解读范围</h3><p>每种模式只启动了一次服务。置信区间只反映同一次运行中各轮之间的波动，不包含重启服务带来的差异。输出比对用了 2 条不同的提示词，每种模式各重复 5 次，并非 40 条不同的提示词。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="4 实验结果">
+  <h2>4.1　微基准（α &lt; 1）：实测与定理 1 接近</h2>
+  <div class="body fig">
+    {{fig|fig12_micro_A|930|T<sub>0</sub> ≈ 164 ms 时的额外延迟，纵轴为对数刻度。每个灰圈是一个文件，所有文件都已画出。}}
+    <div class="col">
+      <table><caption><b>表 5</b>　额外延迟的中位数与预测值（ms）</caption>
+        <tr><th>n</th><th class="n">1</th><th class="n">4</th><th class="n">8</th><th class="n">16</th><th class="n">32</th><th class="n">43</th></tr>
+        <tr><td>实测</td><td class="n">75.3</td><td class="n">18.0</td><td class="n">9.4</td><td class="n">7.0</td><td class="n">4.3</td><td class="n">3.7</td></tr>
+        <tr><td>定理 1</td><td class="n">73.7</td><td class="n">17.9</td><td class="n">9.4</td><td class="n">5.4</td><td class="n">3.1</td><td class="n">2.6</td></tr>
+      </table>
+      <ul>
+        <li>分 8 段使额外延迟的中位数减少 <b>87%</b>。</li>
+        <li>n ≥ 16 时，实测比预测高 0.5–1.6 ms，说明有少量开销没有计入模型。</li>
+        <li>n = 43 时，4 个文件的 Δ 为 3.2–3.8 ms，1 个文件为 <b>48.4 ms</b>，因此均值升到 12.5 ms。</li>
+      </ul>
+      <p class="small">预测使用各 n 的实测 T<sub>v</sub>，检验的是流水线重叠关系，没有独立预测 SSD 带宽。</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="4 实验结果">
+  <h2>4.2　微基准（α &gt; 1）：存在无法消除的延迟</h2>
+  <div class="body fig">
+    {{fig|fig13_micro_B|930|T<sub>0</sub> ≈ 27 ms 时的额外延迟。每个灰圈是一个文件，所有文件都已画出。}}
+    <div class="col">
+      <ul style="gap:22px">
+        <li>α 的中位数为 2.4–3.7，读取时间远长于计算时间。</li>
+        <li>n = 4 时中位数最低，为 <b>54.1 ms</b>，比不分段的 76.7 ms 低 <b>29%</b>。此时由 (10) 得到的下限是 38.4 ms。</li>
+        <li>n 继续增大时，T<sub>v</sub> 变长，延迟下限也随之升高。到 n = 43 时，中位数为 87.1 ms，比不分段还高。</li>
+        <li>n ≥ 2 时，实测比定理 1 高 <b>8%–21%</b>。变化趋势一致，但模型低估了实际开销。</li>
+        <li>n = 32 时，有一个文件的 Δ 达到 217 ms。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="4 实验结果">
+  <h2>4.3　读取时间随分段数上升，并有少数异常值</h2>
+  <div class="body one" style="gap:22px">
+    {{fig|fig14_tv|1240|SSD 读取时间。每个灰圈是一个文件 4 轮的平均值。(a) T<sub>0</sub> ≈ 164 ms；(b) T<sub>0</sub> ≈ 27 ms。}}
+    <div class="body two" style="width:100%;align-items:start;gap:60px">
+      <ul>
+        <li>n 从 4 增至 43，T<sub>v</sub> 的中位数从约 65 ms 升到 100–104 ms，等效带宽从约 6.8 降到 4.2–4.4 GB/s。<b>带宽与 n 有关</b>，不完全满足 A1。</li>
+        <li>n ≥ 4 时，每多一段，T<sub>v</sub> 约增加 0.9 ms（探索性线性拟合）。</li>
+      </ul>
+      <ul>
+        <li>T<sub>0</sub> ≈ 164 ms 时，外推到 n ≈ 113，T<sub>v</sub> 才会达到 T<sub>0</sub>，已超过 43 层，也超出测量范围。<b>没有测到分段上限。</b></li>
+        <li>360 轮读取中有 21 轮明显变慢，涉及 8 个文件。计时期间的其他写入最多只有 0.2 MB，<b>变慢的原因尚不清楚</b>。</li>
+      </ul>
+    </div>
+    <p class="small" style="width:100%">“明显变慢”指 T<sub>v</sub> 超过同模式、同分段数所有轮次中位数的 1.25 倍。</p>
+  </div>
+</section>
+
+<section class="slide" data-s="4 实验结果">
+  <h2>4.4　端到端：分段加载的额外延迟在 SSD 模式中最低</h2>
+  <div class="body one" style="gap:22px">
+    {{fig|fig15_e2e_c|1260|H = 12,544 时的端到端结果（10 轮均值，误差线为 95% 置信区间）。(a) 各点略微左右错开，避免误差线重叠；(b) 不含 Mamba 状态的预加载。}}
+    <div class="body two" style="width:100%;align-items:start;gap:60px">
+      <ul>
+        <li>在 8 个场景中，Δ 的均值依次为：内存对照 4–13 ms，<b>分段 46–58 ms</b>，不分段 80–104 ms，异步预取 129–145 ms。</li>
+        <li>不分段在 C = 256 时有一轮 Δ 为 287 ms，使均值升到 104 ms；这组的中位数是 85 ms。数据保留了这一轮。</li>
+      </ul>
+      <ul>
+        <li>分段模式的 Δ 没有随 C 明显变化。按读取时间与 T<sub>0</sub> 之比估算，α 为 0.14–0.54，始终小于 1，因此<b>不能检验定理 3 的门槛</b>。</li>
+        <li>C = 16 时 T<sub>0</sub> 已有 128 ms，说明还有较大的固定开销，而 (3) 没有计入这一项。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="4 实验结果">
+  <h2>4.5　端到端：等待几乎消失，但额外延迟仍在</h2>
+  <div class="body one" style="gap:22px">
+    {{fig|fig16_e2e_h|1220|C = 1024 时两种前缀长度的对比（10 轮均值，误差线为 95% 置信区间）。layer_wait 为 Rank 0 的数据。}}
+    <div class="body two" style="width:100%;align-items:start;gap:60px">
+      <ul>
+        <li>与不分段相比，分段使 Δ 分别降低 <b>38%</b>（H = 12,544）和 <b>53%</b>（H = 21,952）。</li>
+        <li>GPU 层等待从 52 ms 降到 0.5 ms，从 99 ms 降到 3.0 ms，说明<b>读取大多被计算掩盖</b>。</li>
+      </ul>
+      <ul>
+        <li>H = 12,544 时，只按 T<sub>v</sub>/n 估算，额外延迟约 8.5 ms，实测为 51 ms。<b>约 42 ms 的差距没有体现在层等待中。</b></li>
+        <li>计算前同步加载 Mamba 状态（每卡 77 MB）可能是原因之一，但这一步没有单独计时，目前无法确定各部分占比。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="4 实验结果">
+  <h2>4.6　突发请求：预取缩短总耗时，但首个请求更慢</h2>
+  <div class="body fig" style="gap:44px">
+    {{fig|fig17_burst|1000|4 个请求每隔 40 ms 到达一个，H = 9,408，C = 1,024（10 轮均值，误差线为 95% 置信区间）。}}
+    <div class="col">
+      <table style="font-size:24px"><caption><b>表 6</b>　突发测试结果（ms，10 轮均值）</caption>
+        <tr><th>模式</th><th class="n">首个</th><th class="n">平均</th><th class="n">最大</th><th class="n">总耗时</th></tr>
+        <tr><td>dram_cache</td><td class="n">248</td><td class="n">550</td><td class="n">845</td><td class="n">1166</td></tr>
+        <tr><td>sync_bulk</td><td class="n">301</td><td class="n">691</td><td class="n">1075</td><td class="n">1391</td></tr>
+        <tr><td>sync_layerwise</td><td class="n">283</td><td class="n">682</td><td class="n">1077</td><td class="n">1396</td></tr>
+        <tr><td>async_prefetch</td><td class="n">400</td><td class="n">706</td><td class="n">1010</td><td class="n">1330</td></tr>
+      </table>
+      <ul>
+        <li>分段与不分段的总耗时<b>没有明显差别</b>，置信区间重叠。</li>
+        <li>异步预取的总耗时比另外两种 SSD 模式低 <b>4%–5%</b>，最大 TTFT 低 6%；但首个请求和平均 TTFT 更高。</li>
+        <li>方向与定理 2 一致，但没有直接测量 W，不能定量验证。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="5 讨论">
+  <h2>5.1　理论与实验的对应关系</h2>
+  <div class="body">
+    <table style="font-size:27px"><caption><b>表 7</b>　目前的实验对各项理论的支持程度</caption>
+      <tr><th style="width:20%">理论</th><th style="width:14%">结论</th><th>实验依据</th><th style="width:27%">不足</th></tr>
+      <tr><td>定理 1，α ≤ 1</td><td><b>支持</b></td><td>微基准 n ≤ 12 时，实测中位数与预测相差不到 2 ms</td><td>n 更大时有额外开销；端到端差距较大</td></tr>
+      <tr class="sep"><td>定理 1，α &gt; 1</td><td><b>趋势支持</b></td><td>微基准中出现延迟下限，变化趋势一致</td><td>n ≥ 2 时低估 8%–21%</td></tr>
+      <tr class="sep"><td>定理 2</td><td><b>方向一致</b></td><td>突发测试中，预取的总耗时和最大 TTFT 更低</td><td>没有直接测量 W</td></tr>
+      <tr class="sep"><td>定理 3</td><td><b>未检验</b></td><td>端到端场景的 α 估算值均小于 1</td><td>需要跨过 α = 1，并计入固定开销</td></tr>
+      <tr class="sep"><td>分段上限</td><td><b>未观察到</b></td><td>T<sub>0</sub> ≈ 164 ms 时，n 增至 43，中位数总体仍在下降</td><td>需要更大的 n 或更高的 α</td></tr>
+      <tr class="sep"><td>定理 4</td><td><b>未检验</b></td><td>突发测试的读利用率 ρ ≈ 0.20–0.21</td><td>需要接近饱和，并持续写入</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="slide" data-s="5 讨论">
+  <h2>5.2　局限性</h2>
+  <div class="body two lg" style="align-items:start">
+    <div class="col">
+      <h3>实验范围</h3>
+      <ul>
+        <li>微基准用矩阵乘法模拟计算，没有运行真实的注意力计算。</li>
+        <li>端到端只测了一个混合线性注意力模型和双卡配置。</li>
+        <li>每种模式只启动一次服务，并按固定顺序依次测试，因此模式间的差异可能包含启动或时间因素。</li>
+        <li>没有测试碎片化前缀、多轮对话和持续写入。</li>
+        <li>输出一致性只检查了两条提示词，每次生成 16 个 token。</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>模型与测量</h3>
+      <ul>
+        <li>T<sub>0</sub> 以显存命中的 TTFT 近似，其中包含调度和通信开销。由此得到的 α 只是估算值。</li>
+        <li>模型没有计入固定计算开销，也没有计入带宽随 n 的变化。</li>
+        <li>没有单独测量 Mamba 状态的预加载时间，因此无法拆解端到端剩余的延迟。</li>
+        <li>T<sub>u</sub> 由一次连续传输测得，不包含多次 DMA 提交的开销；测量时模型下载已恢复。</li>
+        <li>少数读取变慢的原因尚不清楚，可能与 SSD 内部状态或文件位置有关，但都没有验证。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-s="6 结论">
+  <h2>6　结论与后续工作</h2>
+  <div class="body two lg" style="align-items:start">
+    <div><h3>结论</h3>
+      <ol>
+        <li><b>流水线模型有效。</b>α &lt; 1 时，定理 1 能较准确地预测微基准结果；分 8 段使额外延迟降低 87%。</li>
+        <li><b>分段不能消除所有开销。</b>α &gt; 1 时存在延迟下限；继续增加分段数，还会因有效带宽下降而变慢。</li>
+        <li><b>单请求收益明确。</b>C = 1024 时，端到端的额外延迟降低 38%–53%，但仍剩 51–61 ms。</li>
+        <li><b>突发时各有取舍。</b>分段没有缩短总耗时；异步预取缩短了总耗时和最大 TTFT，但首个请求更慢。</li>
+      </ol></div>
+    <div><h3>后续工作</h3>
+      <ol>
+        <li>单独测量 Mamba 预加载、调度和 DMA 提交的时间，解释剩余的约 42 ms。</li>
+        <li>在模型中加入固定计算开销和带宽函数 v(n)。</li>
+        <li>使用更长的前缀或计算更快的模型，跨过 α = 1，检验定理 3。</li>
+        <li>多副本共享一块 SSD 并持续写入，把 ρ 提高到 0.8 以上，检验定理 4。</li>
+        <li>多次重启服务，并随机安排模式顺序；同时排查读取异常变慢的原因。</li>
+      </ol></div>
+  </div>
+</section>
+</main>
+
+<script>
+/* 公式：LaTeX 子集转 MathML，离线可用 */
+const SYM={alpha:'α',beta:'β',varphi:'φ',tau:'τ',rho:'ρ',theta:'θ',delta:'δ',Delta:'Δ',infty:'∞'};
+const OPS={approx:'≈',le:'≤',ge:'≥',to:'→',cdot:'·'};
+function tex(src,display){
+  let i=0;const mo=(s,a='')=>`<mo${a}>${s}</mo>`,esc=c=>c==='<'?'&lt;':c==='>'?'&gt;':c;
+  const seq=stop=>{let o='';while(i<src.length&&src[i]!==stop)o+=scripts();return o};
+  function group(){while(src[i]===' ')i++;if(src[i]==='{'){i++;const r=seq('}');i++;return`<mrow>${r}</mrow>`}return atom()}
+  function atom(){
+    const ch=src[i];
+    if(ch===' '){i++;return''} if(ch==='{')return group();
+    if(ch==='\\'){
+      i++;if(src[i]===','){i++;return'<mspace width=".17em"/>'}if(src[i]===' '){i++;return'<mspace width=".3em"/>'}
+      let n='';while(/[a-zA-Z]/.test(src[i]||''))n+=src[i++];
+      if(n==='frac'){const a=group(),b=group();return`<mfrac>${a}${b}</mfrac>`}
+      if(n==='sqrt')return`<msqrt>${group()}</msqrt>`;
+      if(n==='bar')return`<mrow class="bar">${group()}</mrow>`;
+      if(n==='quad')return'<mspace width="1em"/>';
+      if(n==='max'||n==='min')return`<mi mathvariant="normal" data-op="1">${n}</mi>`;
+      if(n==='sum')return'<mo data-sum="1" movablelimits="false">∑</mo>';
+      if(SYM[n])return n==='infty'||n==='Delta'?`<mi mathvariant="normal">${SYM[n]}</mi>`:`<mi>${SYM[n]}</mi>`;
+      if(OPS[n])return mo(OPS[n]);
+      throw Error('未知命令 '+n);
+    }
+    if(/[0-9.]/.test(ch)){let n='';while(/[0-9.]/.test(src[i]||''))n+=src[i++];return`<mn>${n}</mn>`}
+    if(/[a-zA-Z]/.test(ch)){
+      const m=src.slice(i).match(/^(comp|SSD|read|ret|pool|GPU|DWPD)/);
+      if(m){i+=m[0].length;return`<mi mathvariant="normal">${m[0]}</mi>`}
+      i++;return`<mi>${ch}</mi>`;
+    }
+    i++;
+    if(ch==='['||ch===']')return mo(ch,' stretchy="false"');
+    return mo(ch==='-'?'−':ch==='*'?'∗':esc(ch));
+  }
+  function scripts(){
+    let base,sub,sup;
+    if(src[i]==='('){i++;const inner=seq(')');i++;base=`<mrow>${mo('(',' form="prefix" stretchy="true"')}${inner}${mo(')',' form="postfix" stretchy="true"')}</mrow>`}
+    else base=atom();
+    while(src[i]==='_'||src[i]==='^'){if(src[i++]==='_')sub=group();else sup=group()}
+    if(!sub&&!sup)return base;
+    if(display&&sub&&!sup&&base.includes('data-op'))return`<munder>${base}${sub}</munder><mspace width=".17em"/>`;
+    if(display&&base.startsWith('<mo data-sum'))return`<munderover>${base}${sub||'<mrow/>'}${sup||'<mrow/>'}</munderover>`;
+    if(sub&&sup)return`<msubsup>${base}${sub}${sup}</msubsup>`;
+    return sub?`<msub>${base}${sub}</msub>`:`<msup>${base}${sup}</msup>`;
+  }
+  return`<math ${display?'display="block"':''}><mrow>${seq()}</mrow></math>`;
+}
+document.querySelectorAll('[data-tex]').forEach(e=>e.innerHTML=tex(e.dataset.tex,e.classList.contains('eq')));
+
+/* 翻页：方向键、空格、PageUp/PageDown、Home/End；F 全屏；点击右半边或左半边；触屏左右滑动 */
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+slides.forEach((s,k)=>{if(k)s.insertAdjacentHTML('beforeend',`<div class="foot"><span>DRAM-Free KV-Cache 卸载</span><span>${s.dataset.s}</span><span>${k+1} / ${slides.length}</span></div>`)});
+function go(k,push=true){cur=Math.max(0,Math.min(slides.length-1,k));slides.forEach((s,i)=>s.classList.toggle('on',i===cur));if(push)history.replaceState(null,'','#'+(cur+1))}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
+const fromHash=()=>go((parseInt(location.hash.slice(1))||1)-1,false);
+addEventListener('resize',fit);addEventListener('hashchange',fromHash);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})}
+});
+addEventListener('click',e=>{if(String(getSelection()))return;go(cur+(e.clientX>innerWidth/2?1:-1))});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){e.preventDefault();go(cur+(d<0?1:-1))}},{passive:false});
+fit();fromHash();
+</script>
+</body>
+</html>

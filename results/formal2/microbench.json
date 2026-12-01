@@ -1,0 +1,5009 @@
+{
+ "schema": 2,
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "trials_per_file": 4,
+ "replicates": 5,
+ "runs": [
+  {
+   "replicate": 0,
+   "position": 1,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 32,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 161.4079992286861,
+     "wall_ms": 165.7000328414142,
+     "delta_ms": 4.292033612728119,
+     "ssd_io_ms": 88.09710294008255,
+     "h2d_launch_ms": 3.8972669281065464,
+     "layer_wait_ms": 94.21970834955573,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.06299390271306,
+     "wall_ms": 169.7863028384745,
+     "delta_ms": 6.723308935761452,
+     "ssd_io_ms": 89.7491448558867,
+     "h2d_launch_ms": 3.9097280241549015,
+     "layer_wait_ms": 96.10729990527034,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.1979076191783,
+     "wall_ms": 169.36968499794602,
+     "delta_ms": 6.171777378767729,
+     "ssd_io_ms": 90.83105670288205,
+     "h2d_launch_ms": 3.9260308258235455,
+     "layer_wait_ms": 96.9689441844821,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.328823633492,
+     "wall_ms": 168.29725913703442,
+     "delta_ms": 4.968435503542423,
+     "ssd_io_ms": 88.4397029876709,
+     "h2d_launch_ms": 3.929462283849716,
+     "layer_wait_ms": 94.54932436347008,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 2,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.11627300456166,
+     "wall_ms": 166.3493551313877,
+     "delta_ms": 3.233082126826048,
+     "ssd_io_ms": 95.40934674441814,
+     "h2d_launch_ms": 4.201692529022694,
+     "layer_wait_ms": 102.34658606350422,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.4186147712171,
+     "wall_ms": 168.5414961539209,
+     "delta_ms": 5.122881382703781,
+     "ssd_io_ms": 96.52124252170324,
+     "h2d_launch_ms": 4.2146178893744946,
+     "layer_wait_ms": 103.04454527795315,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.62620098516345,
+     "wall_ms": 166.04345617815852,
+     "delta_ms": 2.4172551929950714,
+     "ssd_io_ms": 96.48511931300163,
+     "h2d_launch_ms": 4.121720790863037,
+     "layer_wait_ms": 103.2923785969615,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.20823987573385,
+     "wall_ms": 166.21812479570508,
+     "delta_ms": 2.0098849199712276,
+     "ssd_io_ms": 97.42579841986299,
+     "h2d_launch_ms": 4.217671230435371,
+     "layer_wait_ms": 104.20965356752276,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 3,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 4,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 162.77091577649117,
+     "wall_ms": 180.79728307202458,
+     "delta_ms": 18.02636729553342,
+     "ssd_io_ms": 64.38438408076763,
+     "h2d_launch_ms": 1.8576784059405327,
+     "layer_wait_ms": 67.93890986591578,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 162.86369413137436,
+     "wall_ms": 181.1499879695475,
+     "delta_ms": 18.28629383817315,
+     "ssd_io_ms": 64.7840672172606,
+     "h2d_launch_ms": 1.9666594453155994,
+     "layer_wait_ms": 68.5249431990087,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 162.97273058444262,
+     "wall_ms": 181.18509510532022,
+     "delta_ms": 18.2123645208776,
+     "ssd_io_ms": 64.40558936446905,
+     "h2d_launch_ms": 1.9126194529235363,
+     "layer_wait_ms": 68.02172167226672,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.66020310670137,
+     "wall_ms": 181.63069570437074,
+     "delta_ms": 17.970492597669363,
+     "ssd_io_ms": 64.37327526509762,
+     "h2d_launch_ms": 1.9192514009773731,
+     "layer_wait_ms": 67.98706715926528,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 4,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 16,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 162.50395169481635,
+     "wall_ms": 173.54128370061517,
+     "delta_ms": 11.037332005798817,
+     "ssd_io_ms": 76.8737243488431,
+     "h2d_launch_ms": 3.577547613531351,
+     "layer_wait_ms": 82.23257958889008,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 162.6435238867998,
+     "wall_ms": 169.33092195540667,
+     "delta_ms": 6.6873980686068535,
+     "ssd_io_ms": 78.02157802507281,
+     "h2d_launch_ms": 3.6167758516967297,
+     "layer_wait_ms": 83.51962687447667,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.22280203551054,
+     "wall_ms": 169.24008168280125,
+     "delta_ms": 5.017279647290707,
+     "ssd_io_ms": 78.61388847231865,
+     "h2d_launch_ms": 3.540951292961836,
+     "layer_wait_ms": 83.83790217339993,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.1936502419412,
+     "wall_ms": 169.80577260255814,
+     "delta_ms": 5.612122360616922,
+     "ssd_io_ms": 79.00208188220859,
+     "h2d_launch_ms": 3.583264537155628,
+     "layer_wait_ms": 84.40241357311606,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 5,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 24,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.10047404840589,
+     "wall_ms": 166.44795518368483,
+     "delta_ms": 3.34748113527894,
+     "ssd_io_ms": 84.41723138093948,
+     "h2d_launch_ms": 3.823039121925831,
+     "layer_wait_ms": 90.24291718378663,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.6329679749906,
+     "wall_ms": 170.42050370946527,
+     "delta_ms": 6.787535734474659,
+     "ssd_io_ms": 84.90900276228786,
+     "h2d_launch_ms": 3.9788554422557354,
+     "layer_wait_ms": 91.15250548347831,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.6916850693524,
+     "wall_ms": 167.44305891916156,
+     "delta_ms": 3.7513738498091698,
+     "ssd_io_ms": 84.85104748979211,
+     "h2d_launch_ms": 3.960106521844864,
+     "layer_wait_ms": 90.83731938153505,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.97204995155334,
+     "wall_ms": 167.60651394724846,
+     "delta_ms": 3.634463995695114,
+     "ssd_io_ms": 84.78375477716327,
+     "h2d_launch_ms": 3.8823969662189484,
+     "layer_wait_ms": 90.78657627105713,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 6,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 4,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.940485928207636,
+     "wall_ms": 80.64178377389908,
+     "delta_ms": 53.70129784569144,
+     "ssd_io_ms": 65.23677054792643,
+     "h2d_launch_ms": 1.9915373995900154,
+     "layer_wait_ms": 71.18570944294333,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.94810088723898,
+     "wall_ms": 80.61932120472193,
+     "delta_ms": 53.67122031748295,
+     "ssd_io_ms": 65.16331061720848,
+     "h2d_launch_ms": 1.8929662182927132,
+     "layer_wait_ms": 71.12240884453058,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.93885564804077,
+     "wall_ms": 80.56967798620462,
+     "delta_ms": 53.63082233816385,
+     "ssd_io_ms": 65.05283573642373,
+     "h2d_launch_ms": 1.9652652554214,
+     "layer_wait_ms": 71.03151874616742,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.950997300446033,
+     "wall_ms": 80.15800174325705,
+     "delta_ms": 53.20700444281101,
+     "ssd_io_ms": 64.97335759922862,
+     "h2d_launch_ms": 1.8513365648686886,
+     "layer_wait_ms": 70.6268697977066,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 7,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 12,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.16230921074748,
+     "wall_ms": 169.66970171779394,
+     "delta_ms": 6.507392507046461,
+     "ssd_io_ms": 73.18976754322648,
+     "h2d_launch_ms": 3.1442991457879543,
+     "layer_wait_ms": 77.91401026770473,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.57349697500467,
+     "wall_ms": 170.0343256816268,
+     "delta_ms": 6.460828706622124,
+     "ssd_io_ms": 73.75908643007278,
+     "h2d_launch_ms": 3.14851151779294,
+     "layer_wait_ms": 78.49031127989292,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.7441897764802,
+     "wall_ms": 170.60975031927228,
+     "delta_ms": 6.865560542792082,
+     "ssd_io_ms": 73.00278032198548,
+     "h2d_launch_ms": 3.265559673309326,
+     "layer_wait_ms": 77.97895791009068,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.17453840747476,
+     "wall_ms": 170.37196783348918,
+     "delta_ms": 7.197429426014423,
+     "ssd_io_ms": 73.79616564139724,
+     "h2d_launch_ms": 3.1496514566242695,
+     "layer_wait_ms": 78.5435326397419,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 8,
+   "regime": "A_compute_bound",
+   "mode": "dram_cache",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.34833297878504,
+     "wall_ms": 165.17932573333383,
+     "delta_ms": 1.830992754548788,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.520193208009005,
+     "layer_wait_ms": 1.1080531403422356,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.86274993419647,
+     "wall_ms": 168.74176496639848,
+     "delta_ms": 4.879015032202005,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 3.3457595854997635,
+     "layer_wait_ms": 4.311037715524435,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.98468799889088,
+     "wall_ms": 165.9801029600203,
+     "delta_ms": 1.995414961129427,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.437464755028486,
+     "layer_wait_ms": 1.0182671248912811,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.51082192361355,
+     "wall_ms": 166.12661303952336,
+     "delta_ms": 1.6157911159098148,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.3921503238379955,
+     "layer_wait_ms": 1.0035219602286816,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 9,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 8,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.942346710711718,
+     "wall_ms": 82.56421610713005,
+     "delta_ms": 55.62186939641833,
+     "ssd_io_ms": 69.23405081033707,
+     "h2d_launch_ms": 2.670044545084238,
+     "layer_wait_ms": 76.30220102146268,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.94161282852292,
+     "wall_ms": 82.78604596853256,
+     "delta_ms": 55.84443314000964,
+     "ssd_io_ms": 69.62259393185377,
+     "h2d_launch_ms": 2.6474352926015854,
+     "layer_wait_ms": 76.59716857597232,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.96298575028777,
+     "wall_ms": 83.25069583952427,
+     "delta_ms": 56.2877100892365,
+     "ssd_io_ms": 69.8862848803401,
+     "h2d_launch_ms": 2.7122111059725285,
+     "layer_wait_ms": 77.01436709612608,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.975030079483986,
+     "wall_ms": 83.36851792410016,
+     "delta_ms": 56.393487844616175,
+     "ssd_io_ms": 70.32068772241473,
+     "h2d_launch_ms": 2.606217749416828,
+     "layer_wait_ms": 77.15037604793906,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 10,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 2,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 162.97588916495442,
+     "wall_ms": 200.52711898460984,
+     "delta_ms": 37.55122981965542,
+     "ssd_io_ms": 65.71179442107677,
+     "h2d_launch_ms": 3.091818653047085,
+     "layer_wait_ms": 72.00712896883488,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.4036460891366,
+     "wall_ms": 200.85086626932025,
+     "delta_ms": 37.44722018018365,
+     "ssd_io_ms": 66.41826825216413,
+     "h2d_launch_ms": 2.917942591011524,
+     "layer_wait_ms": 72.20829371362925,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.7524040415883,
+     "wall_ms": 200.58572106063366,
+     "delta_ms": 36.83331701904535,
+     "ssd_io_ms": 66.01721374318004,
+     "h2d_launch_ms": 3.0197123996913433,
+     "layer_wait_ms": 71.95421913638711,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.8968801125884,
+     "wall_ms": 201.0062886402011,
+     "delta_ms": 37.109408527612686,
+     "ssd_io_ms": 65.73041062802076,
+     "h2d_launch_ms": 3.015876282006502,
+     "layer_wait_ms": 71.93407230079174,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 11,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 2,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.944314129650593,
+     "wall_ms": 88.13708601519465,
+     "delta_ms": 61.19277188554406,
+     "ssd_io_ms": 66.74516759812832,
+     "h2d_launch_ms": 2.784768119454384,
+     "layer_wait_ms": 74.07799549400806,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.03065611422062,
+     "wall_ms": 87.9105981439352,
+     "delta_ms": 60.879942029714584,
+     "ssd_io_ms": 66.43140781670809,
+     "h2d_launch_ms": 2.8686211444437504,
+     "layer_wait_ms": 73.88183986768126,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.031708974391222,
+     "wall_ms": 87.10024831816554,
+     "delta_ms": 60.06853934377432,
+     "ssd_io_ms": 65.67033845931292,
+     "h2d_launch_ms": 2.764758188277483,
+     "layer_wait_ms": 73.02624266594648,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.050957083702087,
+     "wall_ms": 86.76548302173615,
+     "delta_ms": 59.71452593803406,
+     "ssd_io_ms": 65.24459598585963,
+     "h2d_launch_ms": 2.8940089978277683,
+     "layer_wait_ms": 72.75033043697476,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 12,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 16,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.952963322401047,
+     "wall_ms": 91.68148599565029,
+     "delta_ms": 64.72852267324924,
+     "ssd_io_ms": 78.48837599158287,
+     "h2d_launch_ms": 3.581573721021414,
+     "layer_wait_ms": 86.78747434169054,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.947978883981705,
+     "wall_ms": 90.8949039876461,
+     "delta_ms": 63.9469251036644,
+     "ssd_io_ms": 77.49856729060411,
+     "h2d_launch_ms": 3.6597512662410736,
+     "layer_wait_ms": 85.81023057922721,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.932716835290194,
+     "wall_ms": 91.34001098573208,
+     "delta_ms": 64.40729415044188,
+     "ssd_io_ms": 78.19641381502151,
+     "h2d_launch_ms": 3.5281232558190823,
+     "layer_wait_ms": 86.35618165135384,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.958242990076542,
+     "wall_ms": 91.01033257320523,
+     "delta_ms": 64.05208958312869,
+     "ssd_io_ms": 77.91945384815335,
+     "h2d_launch_ms": 3.5435985773801804,
+     "layer_wait_ms": 86.10887313261628,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 13,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 12,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.938609778881073,
+     "wall_ms": 87.18065172433853,
+     "delta_ms": 60.24204194545746,
+     "ssd_io_ms": 74.23111516982317,
+     "h2d_launch_ms": 3.126868512481451,
+     "layer_wait_ms": 81.89554698765278,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.958667673170567,
+     "wall_ms": 89.09445302560925,
+     "delta_ms": 62.13578535243869,
+     "ssd_io_ms": 76.29018137231469,
+     "h2d_launch_ms": 3.076313529163599,
+     "layer_wait_ms": 83.73996149748564,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.95012092590332,
+     "wall_ms": 86.60924294963479,
+     "delta_ms": 59.65912202373147,
+     "ssd_io_ms": 73.64637171849608,
+     "h2d_launch_ms": 3.1486693769693375,
+     "layer_wait_ms": 81.3584066927433,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.952759362757206,
+     "wall_ms": 87.31696009635925,
+     "delta_ms": 60.36420073360205,
+     "ssd_io_ms": 74.41214192658663,
+     "h2d_launch_ms": 3.108298871666193,
+     "layer_wait_ms": 82.00933365151286,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 14,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 24,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.933197863399982,
+     "wall_ms": 103.76037890091538,
+     "delta_ms": 76.8271810375154,
+     "ssd_io_ms": 89.47956655174494,
+     "h2d_launch_ms": 4.122861661016941,
+     "layer_wait_ms": 98.91066048294306,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.933857705444098,
+     "wall_ms": 103.05347479879856,
+     "delta_ms": 76.11961709335446,
+     "ssd_io_ms": 89.32828437536955,
+     "h2d_launch_ms": 4.0180678479373455,
+     "layer_wait_ms": 98.37210224941373,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.927343104034662,
+     "wall_ms": 102.93588368222117,
+     "delta_ms": 76.00854057818651,
+     "ssd_io_ms": 89.4599799066782,
+     "h2d_launch_ms": 4.043499007821083,
+     "layer_wait_ms": 98.54389075189829,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.9584390334785,
+     "wall_ms": 102.21322812139988,
+     "delta_ms": 75.25478908792138,
+     "ssd_io_ms": 88.71410228312016,
+     "h2d_launch_ms": 4.016517661511898,
+     "layer_wait_ms": 97.81664004549384,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 15,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.962411124259233,
+     "wall_ms": 114.80403691530228,
+     "delta_ms": 87.84162579104304,
+     "ssd_io_ms": 100.67195072770119,
+     "h2d_launch_ms": 4.330579191446304,
+     "layer_wait_ms": 110.71446118876338,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.929799932986498,
+     "wall_ms": 113.65839978680015,
+     "delta_ms": 86.72859985381365,
+     "ssd_io_ms": 99.98913435265422,
+     "h2d_launch_ms": 4.330528434365988,
+     "layer_wait_ms": 109.83875906094909,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.942939963191748,
+     "wall_ms": 112.9250437952578,
+     "delta_ms": 85.98210383206606,
+     "ssd_io_ms": 99.53628061339259,
+     "h2d_launch_ms": 4.287478979676962,
+     "layer_wait_ms": 109.30614126846194,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.950750034302473,
+     "wall_ms": 114.6304439753294,
+     "delta_ms": 87.67969394102693,
+     "ssd_io_ms": 100.68644862622023,
+     "h2d_launch_ms": 4.363096319139004,
+     "layer_wait_ms": 110.53936323150992,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 16,
+   "regime": "B_io_bound",
+   "mode": "sync_bulk",
+   "n": 1,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.94664429873228,
+     "wall_ms": 125.06930995732546,
+     "delta_ms": 98.12266565859318,
+     "ssd_io_ms": 86.33971866220236,
+     "h2d_launch_ms": 3.767441026866436,
+     "layer_wait_ms": 97.86883182823658,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.954481843858957,
+     "wall_ms": 126.4061569236219,
+     "delta_ms": 99.45167507976294,
+     "ssd_io_ms": 87.60226145386696,
+     "h2d_launch_ms": 3.5930215381085873,
+     "layer_wait_ms": 99.1973071359098,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 29.25324020907283,
+     "wall_ms": 130.22850127890706,
+     "delta_ms": 100.97526106983423,
+     "ssd_io_ms": 89.73805466666818,
+     "h2d_launch_ms": 3.705474082380533,
+     "layer_wait_ms": 103.03266998380423,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.037426829338074,
+     "wall_ms": 128.37271485477686,
+     "delta_ms": 101.33528802543879,
+     "ssd_io_ms": 88.59739964827895,
+     "h2d_launch_ms": 3.906568046659231,
+     "layer_wait_ms": 101.05822328478098,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 17,
+   "regime": "B_io_bound",
+   "mode": "dram_cache",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.954165194183588,
+     "wall_ms": 28.058442752808332,
+     "delta_ms": 1.1042775586247444,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 5.2844444289803505,
+     "layer_wait_ms": 4.173345863819122,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.043929789215326,
+     "wall_ms": 27.962494175881147,
+     "delta_ms": 0.9185643866658211,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.527857061475515,
+     "layer_wait_ms": 2.4000820703804493,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.044042944908142,
+     "wall_ms": 27.96682994812727,
+     "delta_ms": 0.9227870032191277,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 5.2976892329752445,
+     "layer_wait_ms": 4.130189307034016,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.999407913535833,
+     "wall_ms": 27.919297106564045,
+     "delta_ms": 0.9198891930282116,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.202113952487707,
+     "layer_wait_ms": 2.410029526799917,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 18,
+   "regime": "A_compute_bound",
+   "mode": "sync_bulk",
+   "n": 1,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 162.90017822757363,
+     "wall_ms": 238.73419081792235,
+     "delta_ms": 75.83401259034872,
+     "ssd_io_ms": 67.18399934470654,
+     "h2d_launch_ms": 3.7425877526402473,
+     "layer_wait_ms": 76.28282206133008,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.20922877639532,
+     "wall_ms": 238.62035619094968,
+     "delta_ms": 75.41112741455436,
+     "ssd_io_ms": 66.99379393830895,
+     "h2d_launch_ms": 3.8713994435966015,
+     "layer_wait_ms": 76.13883493468165,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.49148424342275,
+     "wall_ms": 238.83675364777446,
+     "delta_ms": 75.34526940435171,
+     "ssd_io_ms": 66.53761211782694,
+     "h2d_launch_ms": 3.843864891678095,
+     "layer_wait_ms": 75.93773771077394,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.80847804248333,
+     "wall_ms": 239.45602029561996,
+     "delta_ms": 75.64754225313663,
+     "ssd_io_ms": 67.38458760082722,
+     "h2d_launch_ms": 3.841852769255638,
+     "layer_wait_ms": 76.65202859789133,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 19,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 32,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.940019335597754,
+     "wall_ms": 104.79270899668336,
+     "delta_ms": 77.8526896610856,
+     "ssd_io_ms": 91.16303827613592,
+     "h2d_launch_ms": 4.12423349916935,
+     "layer_wait_ms": 100.46773822978139,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.950834784656763,
+     "wall_ms": 104.01946492493153,
+     "delta_ms": 77.06863014027476,
+     "ssd_io_ms": 90.5502992682159,
+     "h2d_launch_ms": 3.9444700814783573,
+     "layer_wait_ms": 99.75496539846063,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.950538624078035,
+     "wall_ms": 106.1601834371686,
+     "delta_ms": 79.20964481309056,
+     "ssd_io_ms": 92.43273036554456,
+     "h2d_launch_ms": 4.122451413422823,
+     "layer_wait_ms": 101.81776527315378,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.96389891207218,
+     "wall_ms": 105.75554380193353,
+     "delta_ms": 78.79164488986135,
+     "ssd_io_ms": 92.15991385281086,
+     "h2d_launch_ms": 4.086469300091267,
+     "layer_wait_ms": 101.08829801902175,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 0,
+   "position": 20,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 8,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 162.9370478913188,
+     "wall_ms": 174.8979720287025,
+     "delta_ms": 11.9609241373837,
+     "ssd_io_ms": 94.77471839636564,
+     "h2d_launch_ms": 2.7611912228167057,
+     "layer_wait_ms": 101.50428721681237,
+     "num_extents": 125,
+     "background_write_bytes": 176128
+    },
+    {
+     "t0_ms": 163.75238029286265,
+     "wall_ms": 174.90925174206495,
+     "delta_ms": 11.1568714492023,
+     "ssd_io_ms": 70.490135345608,
+     "h2d_launch_ms": 2.642193343490362,
+     "layer_wait_ms": 75.98069123923779,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.2178068868816,
+     "wall_ms": 173.8049928098917,
+     "delta_ms": 9.58718592301011,
+     "ssd_io_ms": 70.67430904135108,
+     "h2d_launch_ms": 2.7031819336116314,
+     "layer_wait_ms": 75.05986979231238,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.69778010994196,
+     "wall_ms": 173.56989160180092,
+     "delta_ms": 9.87211149185896,
+     "ssd_io_ms": 70.00879384577274,
+     "h2d_launch_ms": 2.6323413476347923,
+     "layer_wait_ms": 74.19171836227179,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 21,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 8,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.2777159102261,
+     "wall_ms": 173.3993669040501,
+     "delta_ms": 10.121650993824005,
+     "ssd_io_ms": 69.30254772305489,
+     "h2d_launch_ms": 2.577441278845072,
+     "layer_wait_ms": 73.36787600070238,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 167.738638818264,
+     "wall_ms": 172.71149810403585,
+     "delta_ms": 4.972859285771847,
+     "ssd_io_ms": 68.66674730554223,
+     "h2d_launch_ms": 2.666001208126545,
+     "layer_wait_ms": 72.95020716264844,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.19669426977634,
+     "wall_ms": 173.92392782494426,
+     "delta_ms": 9.727233555167913,
+     "ssd_io_ms": 69.94521711021662,
+     "h2d_launch_ms": 2.6700920425355434,
+     "layer_wait_ms": 74.20601323246956,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.4713249988854,
+     "wall_ms": 174.04725402593613,
+     "delta_ms": 9.575929027050734,
+     "ssd_io_ms": 68.29424947500229,
+     "h2d_launch_ms": 2.631913870573044,
+     "layer_wait_ms": 72.31516717001796,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 22,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 4,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.956974994391203,
+     "wall_ms": 81.3137567602098,
+     "delta_ms": 54.356781765818596,
+     "ssd_io_ms": 65.4713399708271,
+     "h2d_launch_ms": 2.0456546917557716,
+     "layer_wait_ms": 71.77195232361555,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.003697119653225,
+     "wall_ms": 80.92222595587373,
+     "delta_ms": 53.9185288362205,
+     "ssd_io_ms": 65.28448779135942,
+     "h2d_launch_ms": 2.0291930995881557,
+     "layer_wait_ms": 71.40696980059147,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.055808808654547,
+     "wall_ms": 82.31400093063712,
+     "delta_ms": 55.258192121982574,
+     "ssd_io_ms": 66.75397139042616,
+     "h2d_launch_ms": 1.9642212428152561,
+     "layer_wait_ms": 72.82268162816763,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.05284394323826,
+     "wall_ms": 81.09681867063046,
+     "delta_ms": 54.0439747273922,
+     "ssd_io_ms": 65.36708679050207,
+     "h2d_launch_ms": 2.011160831898451,
+     "layer_wait_ms": 71.64626056328416,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 23,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 24,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.33498572930694,
+     "wall_ms": 168.38278528302908,
+     "delta_ms": 5.047799553722143,
+     "ssd_io_ms": 86.76836406812072,
+     "h2d_launch_ms": 3.9666532538831234,
+     "layer_wait_ms": 93.37423648685217,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.3872088752687,
+     "wall_ms": 168.6848602257669,
+     "delta_ms": 4.2976513504981995,
+     "ssd_io_ms": 87.24351087585092,
+     "h2d_launch_ms": 4.005380906164646,
+     "layer_wait_ms": 93.6038251966238,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.55422714352608,
+     "wall_ms": 168.52672398090363,
+     "delta_ms": 3.972496837377548,
+     "ssd_io_ms": 86.2855757586658,
+     "h2d_launch_ms": 3.878614865243435,
+     "layer_wait_ms": 92.30173891410232,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.68289867043495,
+     "wall_ms": 168.95541083067656,
+     "delta_ms": 4.272512160241604,
+     "ssd_io_ms": 87.55989838391542,
+     "h2d_launch_ms": 4.036635160446167,
+     "layer_wait_ms": 94.0436040982604,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 24,
+   "regime": "B_io_bound",
+   "mode": "sync_bulk",
+   "n": 1,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.03525312244892,
+     "wall_ms": 103.14878728240728,
+     "delta_ms": 76.11353415995836,
+     "ssd_io_ms": 66.98342924937606,
+     "h2d_launch_ms": 3.6149700172245502,
+     "layer_wait_ms": 75.90006897225976,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.03701425343752,
+     "wall_ms": 102.60951286181808,
+     "delta_ms": 75.57249860838056,
+     "ssd_io_ms": 66.26051757484674,
+     "h2d_launch_ms": 3.6449478939175606,
+     "layer_wait_ms": 75.35538170486689,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.047004085034132,
+     "wall_ms": 106.62395786494017,
+     "delta_ms": 79.57695377990603,
+     "ssd_io_ms": 67.50540994107723,
+     "h2d_launch_ms": 3.6268308758735657,
+     "layer_wait_ms": 76.30314119160175,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.06892415881157,
+     "wall_ms": 102.19652811065316,
+     "delta_ms": 75.12760395184159,
+     "ssd_io_ms": 65.9840852022171,
+     "h2d_launch_ms": 3.6359201185405254,
+     "layer_wait_ms": 74.92581102997065,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 25,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 24,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.944713201373816,
+     "wall_ms": 97.79139002785087,
+     "delta_ms": 70.84667682647705,
+     "ssd_io_ms": 84.18936422094703,
+     "h2d_launch_ms": 4.0261950343847275,
+     "layer_wait_ms": 93.14338536933064,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.95647021755576,
+     "wall_ms": 97.97688107937574,
+     "delta_ms": 71.02041086181998,
+     "ssd_io_ms": 84.32774618268013,
+     "h2d_launch_ms": 4.047592170536518,
+     "layer_wait_ms": 93.36891444399953,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.968687307089567,
+     "wall_ms": 98.36106095463037,
+     "delta_ms": 71.39237364754081,
+     "ssd_io_ms": 84.66753037646413,
+     "h2d_launch_ms": 4.114329814910889,
+     "layer_wait_ms": 93.85428205132484,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.950411032885313,
+     "wall_ms": 98.09456393122673,
+     "delta_ms": 71.14415289834142,
+     "ssd_io_ms": 84.51291779056191,
+     "h2d_launch_ms": 4.047350957989693,
+     "layer_wait_ms": 93.56987476348877,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 26,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.4379606693983,
+     "wall_ms": 167.01819002628326,
+     "delta_ms": 3.5802293568849564,
+     "ssd_io_ms": 98.13899220898747,
+     "h2d_launch_ms": 4.446379374712706,
+     "layer_wait_ms": 105.63521273434162,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.5011631771922,
+     "wall_ms": 167.15106181800365,
+     "delta_ms": 2.6498986408114433,
+     "ssd_io_ms": 98.9287793636322,
+     "h2d_launch_ms": 4.487508442252874,
+     "layer_wait_ms": 106.25186283141375,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.06891820952296,
+     "wall_ms": 167.06405580043793,
+     "delta_ms": 2.9951375909149647,
+     "ssd_io_ms": 100.55163688957691,
+     "h2d_launch_ms": 4.565518349409103,
+     "layer_wait_ms": 107.96894552186131,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.74970895797014,
+     "wall_ms": 170.7864929921925,
+     "delta_ms": 6.036784034222364,
+     "ssd_io_ms": 98.80100330337882,
+     "h2d_launch_ms": 4.450366832315922,
+     "layer_wait_ms": 105.98509479314089,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 27,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 30.590731650590897,
+     "wall_ms": 108.59659314155579,
+     "delta_ms": 78.00586149096489,
+     "ssd_io_ms": 94.73249129951,
+     "h2d_launch_ms": 4.234887193888426,
+     "layer_wait_ms": 104.52417936176062,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.963969226926565,
+     "wall_ms": 110.18840270116925,
+     "delta_ms": 83.22443347424269,
+     "ssd_io_ms": 96.82286996394396,
+     "h2d_launch_ms": 4.327504895627499,
+     "layer_wait_ms": 106.63907462731004,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.019253931939602,
+     "wall_ms": 108.53577218949795,
+     "delta_ms": 81.51651825755835,
+     "ssd_io_ms": 95.51138570532203,
+     "h2d_launch_ms": 4.1365656070411205,
+     "layer_wait_ms": 104.75473804399371,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.976641733199358,
+     "wall_ms": 108.5406756028533,
+     "delta_ms": 81.56403386965394,
+     "ssd_io_ms": 95.57581692934036,
+     "h2d_launch_ms": 4.123436287045479,
+     "layer_wait_ms": 104.97451946139336,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 28,
+   "regime": "B_io_bound",
+   "mode": "dram_cache",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.03513903543353,
+     "wall_ms": 27.939366176724434,
+     "delta_ms": 0.9042271412909031,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 5.096227396279573,
+     "layer_wait_ms": 3.698210697621107,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.053088881075382,
+     "wall_ms": 27.887310832738876,
+     "delta_ms": 0.8342219516634941,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.975651390850544,
+     "layer_wait_ms": 8.159632328897715,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.04655285924673,
+     "wall_ms": 27.904811780899763,
+     "delta_ms": 0.8582589216530323,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 5.084686446934938,
+     "layer_wait_ms": 3.7898696027696133,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.07902994006872,
+     "wall_ms": 28.001831844449043,
+     "delta_ms": 0.9228019043803215,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 5.146238021552563,
+     "layer_wait_ms": 3.656206652522087,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 29,
+   "regime": "A_compute_bound",
+   "mode": "sync_bulk",
+   "n": 1,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.16217696294188,
+     "wall_ms": 238.1744720041752,
+     "delta_ms": 75.0122950412333,
+     "ssd_io_ms": 65.92487217858434,
+     "h2d_launch_ms": 3.804917447268963,
+     "layer_wait_ms": 75.2608347684145,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.80530269816518,
+     "wall_ms": 238.06732892990112,
+     "delta_ms": 74.26202623173594,
+     "ssd_io_ms": 65.88023016229272,
+     "h2d_launch_ms": 3.878024872392416,
+     "layer_wait_ms": 75.06175199523568,
+     "num_extents": 375,
+     "background_write_bytes": 196608
+    },
+    {
+     "t0_ms": 163.88250328600407,
+     "wall_ms": 237.75810422375798,
+     "delta_ms": 73.87560093775392,
+     "ssd_io_ms": 65.50386501476169,
+     "h2d_launch_ms": 3.724869340658188,
+     "layer_wait_ms": 74.57939581945539,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.04295386746526,
+     "wall_ms": 237.79943212866783,
+     "delta_ms": 73.75647826120257,
+     "ssd_io_ms": 65.43134246021509,
+     "h2d_launch_ms": 3.7609999999403954,
+     "layer_wait_ms": 74.55115392804146,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 30,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 12,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.94355370476842,
+     "wall_ms": 87.19377079978585,
+     "delta_ms": 60.25021709501743,
+     "ssd_io_ms": 74.07915638759732,
+     "h2d_launch_ms": 3.20378877222538,
+     "layer_wait_ms": 81.71272510662675,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.988663710653782,
+     "wall_ms": 87.32582814991474,
+     "delta_ms": 60.33716443926096,
+     "ssd_io_ms": 74.52811812981963,
+     "h2d_launch_ms": 3.0820174142718315,
+     "layer_wait_ms": 82.07470923662186,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.95948863402009,
+     "wall_ms": 87.66755741089582,
+     "delta_ms": 60.708068776875734,
+     "ssd_io_ms": 74.6969603933394,
+     "h2d_launch_ms": 3.2111117616295815,
+     "layer_wait_ms": 82.4025827459991,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.030942030251026,
+     "wall_ms": 88.03377114236355,
+     "delta_ms": 61.00282911211252,
+     "ssd_io_ms": 74.91887174546719,
+     "h2d_launch_ms": 3.2658358104526997,
+     "layer_wait_ms": 82.6972690410912,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 31,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 8,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.94472996518016,
+     "wall_ms": 84.17544420808554,
+     "delta_ms": 57.23071424290538,
+     "ssd_io_ms": 71.09070289880037,
+     "h2d_launch_ms": 2.5714277289807796,
+     "layer_wait_ms": 77.88483053445816,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.96084976196289,
+     "wall_ms": 85.16381494700909,
+     "delta_ms": 58.202965185046196,
+     "ssd_io_ms": 72.04942498356104,
+     "h2d_launch_ms": 2.5472277775406837,
+     "layer_wait_ms": 78.91408586874604,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.956375688314438,
+     "wall_ms": 83.51227408275008,
+     "delta_ms": 56.555898394435644,
+     "ssd_io_ms": 70.42008778080344,
+     "h2d_launch_ms": 2.6123523712158203,
+     "layer_wait_ms": 77.29534851387143,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.94573486223817,
+     "wall_ms": 83.75043794512749,
+     "delta_ms": 56.80470308288932,
+     "ssd_io_ms": 70.46574028208852,
+     "h2d_launch_ms": 2.641539555042982,
+     "layer_wait_ms": 77.47633708640933,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 32,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 12,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.64687075838447,
+     "wall_ms": 170.69683875888586,
+     "delta_ms": 7.049968000501394,
+     "ssd_io_ms": 74.14646213874221,
+     "h2d_launch_ms": 3.3300919458270073,
+     "layer_wait_ms": 79.1601175442338,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.30815495550632,
+     "wall_ms": 170.88044807314873,
+     "delta_ms": 6.572293117642403,
+     "ssd_io_ms": 74.12139326334,
+     "h2d_launch_ms": 3.2309312373399734,
+     "layer_wait_ms": 78.97069677710533,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.4691601395607,
+     "wall_ms": 170.98397994413972,
+     "delta_ms": 6.5148198045790195,
+     "ssd_io_ms": 74.53901506960392,
+     "h2d_launch_ms": 3.4064464271068573,
+     "layer_wait_ms": 79.60352627560496,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.6194439381361,
+     "wall_ms": 170.92237202450633,
+     "delta_ms": 6.30292808637023,
+     "ssd_io_ms": 74.70434904098511,
+     "h2d_launch_ms": 3.2862210646271706,
+     "layer_wait_ms": 79.62517254054546,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 33,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 2,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.01660292223096,
+     "wall_ms": 112.5049889087677,
+     "delta_ms": 85.48838598653674,
+     "ssd_io_ms": 90.68823046982288,
+     "h2d_launch_ms": 2.9097902588546276,
+     "layer_wait_ms": 98.3842802233994,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.049466967582703,
+     "wall_ms": 123.90851695090532,
+     "delta_ms": 96.85904998332262,
+     "ssd_io_ms": 98.49410597234964,
+     "h2d_launch_ms": 2.9549626633524895,
+     "layer_wait_ms": 109.84533745795488,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.041544672101736,
+     "wall_ms": 110.25278130546212,
+     "delta_ms": 83.21123663336039,
+     "ssd_io_ms": 88.51613383740187,
+     "h2d_launch_ms": 3.0413945205509663,
+     "layer_wait_ms": 96.15435497835279,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.06193970516324,
+     "wall_ms": 108.45732921734452,
+     "delta_ms": 81.39538951218128,
+     "ssd_io_ms": 86.44463028758764,
+     "h2d_launch_ms": 2.868977375328541,
+     "layer_wait_ms": 94.39481468871236,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 34,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 16,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.13938004896045,
+     "wall_ms": 176.10180005431175,
+     "delta_ms": 12.962420005351305,
+     "ssd_io_ms": 85.2023446932435,
+     "h2d_launch_ms": 3.70126124471426,
+     "layer_wait_ms": 93.99910876527429,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.05288875102997,
+     "wall_ms": 170.38662591949105,
+     "delta_ms": 6.333737168461084,
+     "ssd_io_ms": 79.83611896634102,
+     "h2d_launch_ms": 3.5380045883357525,
+     "layer_wait_ms": 85.1319469511509,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.58352422341704,
+     "wall_ms": 170.29122821986675,
+     "delta_ms": 5.707703996449709,
+     "ssd_io_ms": 79.2875443585217,
+     "h2d_launch_ms": 3.6218934692442417,
+     "layer_wait_ms": 84.7425484098494,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.78539304807782,
+     "wall_ms": 170.59713788330555,
+     "delta_ms": 5.811744835227728,
+     "ssd_io_ms": 81.43248222768307,
+     "h2d_launch_ms": 3.626256249845028,
+     "layer_wait_ms": 86.78881824016571,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 35,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 4,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.53198001161218,
+     "wall_ms": 181.56260112300515,
+     "delta_ms": 18.030621111392975,
+     "ssd_io_ms": 64.87036915495992,
+     "h2d_launch_ms": 1.889396458864212,
+     "layer_wait_ms": 68.49155249074101,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.1066689044237,
+     "wall_ms": 181.40198290348053,
+     "delta_ms": 17.295313999056816,
+     "ssd_io_ms": 64.56538429483771,
+     "h2d_launch_ms": 1.8899398855865002,
+     "layer_wait_ms": 68.2217855937779,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.15005503222346,
+     "wall_ms": 181.98575917631388,
+     "delta_ms": 17.835704144090414,
+     "ssd_io_ms": 65.62538677826524,
+     "h2d_launch_ms": 1.865224912762642,
+     "layer_wait_ms": 69.15045250207186,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.10501301288605,
+     "wall_ms": 181.67751608416438,
+     "delta_ms": 17.572503071278334,
+     "ssd_io_ms": 65.05906628444791,
+     "h2d_launch_ms": 1.8912586383521557,
+     "layer_wait_ms": 68.6125005595386,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 36,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 32,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.956557296216488,
+     "wall_ms": 231.4008823595941,
+     "delta_ms": 204.44432506337762,
+     "ssd_io_ms": 199.2287738248706,
+     "h2d_launch_ms": 6.461490411311388,
+     "layer_wait_ms": 224.86316179856658,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.990557089447975,
+     "wall_ms": 259.985338896513,
+     "delta_ms": 232.994781807065,
+     "ssd_io_ms": 221.95343161001801,
+     "h2d_launch_ms": 6.559520959854126,
+     "layer_wait_ms": 253.23419040068984,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.948015205562115,
+     "wall_ms": 238.5800676420331,
+     "delta_ms": 211.63205243647099,
+     "ssd_io_ms": 217.45988493785262,
+     "h2d_launch_ms": 6.408369168639183,
+     "layer_wait_ms": 232.06359473988414,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.96374198421836,
+     "wall_ms": 246.50283018127084,
+     "delta_ms": 219.53908819705248,
+     "ssd_io_ms": 225.16720555722713,
+     "h2d_launch_ms": 6.545226089656353,
+     "layer_wait_ms": 239.65347278863192,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 37,
+   "regime": "A_compute_bound",
+   "mode": "dram_cache",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.84949116036296,
+     "wall_ms": 166.10799124464393,
+     "delta_ms": 2.2585000842809677,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.74744476377964,
+     "layer_wait_ms": 1.1870795860886574,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.76161126047373,
+     "wall_ms": 172.5625558756292,
+     "delta_ms": 7.8009446151554585,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.4842856004834175,
+     "layer_wait_ms": 1.0923808440566063,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.96495699882507,
+     "wall_ms": 166.1715041846037,
+     "delta_ms": 2.206547185778618,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.584465641528368,
+     "layer_wait_ms": 1.1271177791059017,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.80662114918232,
+     "wall_ms": 166.47097561508417,
+     "delta_ms": 1.6643544659018517,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.721829202026129,
+     "layer_wait_ms": 1.0507539846003056,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 38,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 16,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.955154724419117,
+     "wall_ms": 93.18271279335022,
+     "delta_ms": 66.2275580689311,
+     "ssd_io_ms": 79.78281145915389,
+     "h2d_launch_ms": 3.6389539018273354,
+     "layer_wait_ms": 88.14451191574335,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.044853195548058,
+     "wall_ms": 93.42491207644343,
+     "delta_ms": 66.38005888089538,
+     "ssd_io_ms": 80.18503105267882,
+     "h2d_launch_ms": 3.60495550557971,
+     "layer_wait_ms": 88.27814320102334,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.955705601722002,
+     "wall_ms": 92.71921310573816,
+     "delta_ms": 65.76350750401616,
+     "ssd_io_ms": 79.42699315026402,
+     "h2d_launch_ms": 3.584199119359255,
+     "layer_wait_ms": 87.70805550739169,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.06544380635023,
+     "wall_ms": 94.27266288548708,
+     "delta_ms": 67.20721907913685,
+     "ssd_io_ms": 80.82249574363232,
+     "h2d_launch_ms": 3.6095664836466312,
+     "layer_wait_ms": 89.08943133428693,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 39,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 2,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.57876313850284,
+     "wall_ms": 203.96236795932055,
+     "delta_ms": 40.38360482081771,
+     "ssd_io_ms": 65.62525127083063,
+     "h2d_launch_ms": 2.8477292507886887,
+     "layer_wait_ms": 73.72323796153069,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.90640009194613,
+     "wall_ms": 202.61506317183375,
+     "delta_ms": 38.70866307988763,
+     "ssd_io_ms": 67.67535861581564,
+     "h2d_launch_ms": 2.9064719565212727,
+     "layer_wait_ms": 73.3899618498981,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.10576598718762,
+     "wall_ms": 202.09493301808834,
+     "delta_ms": 37.98916703090072,
+     "ssd_io_ms": 65.97878085449338,
+     "h2d_launch_ms": 2.8989813290536404,
+     "layer_wait_ms": 71.85713900253177,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.18692003935575,
+     "wall_ms": 201.3847609050572,
+     "delta_ms": 37.19784086570144,
+     "ssd_io_ms": 66.27336982637644,
+     "h2d_launch_ms": 2.9117767699062824,
+     "layer_wait_ms": 72.26309087127447,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 1,
+   "position": 40,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 32,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.30003894492984,
+     "wall_ms": 168.4726169332862,
+     "delta_ms": 4.172577988356352,
+     "ssd_io_ms": 93.05079746991396,
+     "h2d_launch_ms": 4.094794392585754,
+     "layer_wait_ms": 100.27869371697307,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.69436278566718,
+     "wall_ms": 168.5857498086989,
+     "delta_ms": 3.8913870230317116,
+     "ssd_io_ms": 91.93401644006371,
+     "h2d_launch_ms": 4.083123989403248,
+     "layer_wait_ms": 98.79592806100845,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.80296989902854,
+     "wall_ms": 168.3636330999434,
+     "delta_ms": 3.5606632009148598,
+     "ssd_io_ms": 91.5451911278069,
+     "h2d_launch_ms": 3.9701354689896107,
+     "layer_wait_ms": 97.87662047892809,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.9096729233861,
+     "wall_ms": 168.511763215065,
+     "delta_ms": 3.6020902916789055,
+     "ssd_io_ms": 91.4174560457468,
+     "h2d_launch_ms": 3.932461142539978,
+     "layer_wait_ms": 98.0247026309371,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 41,
+   "regime": "B_io_bound",
+   "mode": "sync_bulk",
+   "n": 1,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.073558885604143,
+     "wall_ms": 105.11181922629476,
+     "delta_ms": 78.03826034069061,
+     "ssd_io_ms": 66.35993719100952,
+     "h2d_launch_ms": 4.0668947622179985,
+     "layer_wait_ms": 75.92034805566072,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.089233975857496,
+     "wall_ms": 106.2534200027585,
+     "delta_ms": 79.164186026901,
+     "ssd_io_ms": 67.3745097592473,
+     "h2d_launch_ms": 3.9989729411900043,
+     "layer_wait_ms": 76.89936691895127,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.06455485895276,
+     "wall_ms": 101.97567008435726,
+     "delta_ms": 74.9111152254045,
+     "ssd_io_ms": 65.3220652602613,
+     "h2d_launch_ms": 3.892375621944666,
+     "layer_wait_ms": 74.71733214333653,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.084405068308115,
+     "wall_ms": 102.4408875964582,
+     "delta_ms": 75.35648252815008,
+     "ssd_io_ms": 65.74480189010501,
+     "h2d_launch_ms": 3.982819151133299,
+     "layer_wait_ms": 75.14178613200784,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 42,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 8,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.95172280073166,
+     "wall_ms": 125.1583257690072,
+     "delta_ms": 98.20660296827555,
+     "ssd_io_ms": 106.73045925796032,
+     "h2d_launch_ms": 2.6188394986093044,
+     "layer_wait_ms": 119.32218587026,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.963718235492706,
+     "wall_ms": 104.77955965325236,
+     "delta_ms": 77.81584141775966,
+     "ssd_io_ms": 89.60506785660982,
+     "h2d_launch_ms": 2.6753833517432213,
+     "layer_wait_ms": 98.46960799768567,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.97607409209013,
+     "wall_ms": 124.50008606538177,
+     "delta_ms": 97.52401197329164,
+     "ssd_io_ms": 100.93427589163184,
+     "h2d_launch_ms": 2.628717105835676,
+     "layer_wait_ms": 118.07964416220784,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.044174261391163,
+     "wall_ms": 124.76422777399421,
+     "delta_ms": 97.72005351260304,
+     "ssd_io_ms": 108.39230054989457,
+     "h2d_launch_ms": 2.657093573361635,
+     "layer_wait_ms": 115.04540173336864,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 43,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 4,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.96061786264181,
+     "wall_ms": 81.40389388427138,
+     "delta_ms": 54.44327602162957,
+     "ssd_io_ms": 65.8613657578826,
+     "h2d_launch_ms": 1.8992838449776173,
+     "layer_wait_ms": 71.88719511032104,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.997333392500877,
+     "wall_ms": 82.39737106487155,
+     "delta_ms": 55.40003767237067,
+     "ssd_io_ms": 66.8505858629942,
+     "h2d_launch_ms": 2.0228330977261066,
+     "layer_wait_ms": 72.89066212251782,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.977588888257742,
+     "wall_ms": 80.88121097534895,
+     "delta_ms": 53.90362208709121,
+     "ssd_io_ms": 65.2345740236342,
+     "h2d_launch_ms": 1.8656989559531212,
+     "layer_wait_ms": 71.30011450499296,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.073811274021864,
+     "wall_ms": 81.07261778786778,
+     "delta_ms": 53.99880651384592,
+     "ssd_io_ms": 65.69197913631797,
+     "h2d_launch_ms": 1.8650819547474384,
+     "layer_wait_ms": 71.53616612777114,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 44,
+   "regime": "A_compute_bound",
+   "mode": "sync_bulk",
+   "n": 1,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.5092101059854,
+     "wall_ms": 237.71023796871305,
+     "delta_ms": 74.20102786272764,
+     "ssd_io_ms": 65.44600706547499,
+     "h2d_launch_ms": 3.922161180526018,
+     "layer_wait_ms": 74.70180466771126,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.88093633577228,
+     "wall_ms": 237.79460927471519,
+     "delta_ms": 73.91367293894291,
+     "ssd_io_ms": 65.61997253447771,
+     "h2d_launch_ms": 3.6973338574171066,
+     "layer_wait_ms": 74.63382929563522,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.05812231823802,
+     "wall_ms": 237.46851226314902,
+     "delta_ms": 73.410389944911,
+     "ssd_io_ms": 64.96338779106736,
+     "h2d_launch_ms": 3.9400747045874596,
+     "layer_wait_ms": 74.3440049700439,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.98931900039315,
+     "wall_ms": 238.08831302449107,
+     "delta_ms": 74.09899402409792,
+     "ssd_io_ms": 65.82746235653758,
+     "h2d_launch_ms": 3.6902353167533875,
+     "layer_wait_ms": 74.83375910669565,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 45,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 16,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.2391881905496,
+     "wall_ms": 170.3221662901342,
+     "delta_ms": 6.0829780995845795,
+     "ssd_io_ms": 82.53809297457337,
+     "h2d_launch_ms": 3.7180501967668533,
+     "layer_wait_ms": 88.08702370151877,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.6433249115944,
+     "wall_ms": 170.44473625719547,
+     "delta_ms": 5.801411345601082,
+     "ssd_io_ms": 81.87039662152529,
+     "h2d_launch_ms": 3.630975726991892,
+     "layer_wait_ms": 87.08169218152761,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.76638987660408,
+     "wall_ms": 170.4644886776805,
+     "delta_ms": 5.698098801076412,
+     "ssd_io_ms": 81.21538674458861,
+     "h2d_launch_ms": 3.6229961551725864,
+     "layer_wait_ms": 86.82755893096328,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.82282616198063,
+     "wall_ms": 172.625913284719,
+     "delta_ms": 7.803087122738361,
+     "ssd_io_ms": 81.90107485279441,
+     "h2d_launch_ms": 3.6807944998145103,
+     "layer_wait_ms": 87.63427892699838,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 46,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 4,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.89581793919206,
+     "wall_ms": 182.53334611654282,
+     "delta_ms": 18.63752817735076,
+     "ssd_io_ms": 67.0442427508533,
+     "h2d_launch_ms": 1.8979497253894806,
+     "layer_wait_ms": 70.59666607528925,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.11647386848927,
+     "wall_ms": 181.92555801942945,
+     "delta_ms": 17.80908415094018,
+     "ssd_io_ms": 65.39883650839329,
+     "h2d_launch_ms": 1.976102590560913,
+     "layer_wait_ms": 69.0794475376606,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.23530643805861,
+     "wall_ms": 181.80523300543427,
+     "delta_ms": 17.56992656737566,
+     "ssd_io_ms": 65.60853496193886,
+     "h2d_launch_ms": 1.8509747460484505,
+     "layer_wait_ms": 69.19218506664038,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.24813168123364,
+     "wall_ms": 182.41188768297434,
+     "delta_ms": 18.163756001740694,
+     "ssd_io_ms": 65.9297606907785,
+     "h2d_launch_ms": 1.8792510963976383,
+     "layer_wait_ms": 69.42891422659159,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 47,
+   "regime": "B_io_bound",
+   "mode": "dram_cache",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.093143668025732,
+     "wall_ms": 28.001307975500822,
+     "delta_ms": 0.90816430747509,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 5.237170960754156,
+     "layer_wait_ms": 3.8937823846936226,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.089189272373915,
+     "wall_ms": 28.010164853185415,
+     "delta_ms": 0.9209755808115005,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 5.218002945184708,
+     "layer_wait_ms": 7.71873677149415,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.073771227151155,
+     "wall_ms": 28.054562862962484,
+     "delta_ms": 0.9807916358113289,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 5.339807830750942,
+     "layer_wait_ms": 4.054370801895857,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.141692116856575,
+     "wall_ms": 28.112817090004683,
+     "delta_ms": 0.9711249731481075,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 5.197790917009115,
+     "layer_wait_ms": 3.773223143070936,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 48,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 162.80308412387967,
+     "wall_ms": 337.36232994124293,
+     "delta_ms": 174.55924581736326,
+     "ssd_io_ms": 287.9031258635223,
+     "h2d_launch_ms": 8.072371128946543,
+     "layer_wait_ms": 323.2888928614557,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 162.83417120575905,
+     "wall_ms": 176.16312019526958,
+     "delta_ms": 13.328948989510536,
+     "ssd_io_ms": 108.51525934413075,
+     "h2d_launch_ms": 4.497607238590717,
+     "layer_wait_ms": 119.58181066438556,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.2130292020738,
+     "wall_ms": 167.39147808402777,
+     "delta_ms": 3.1784488819539547,
+     "ssd_io_ms": 98.67749735713005,
+     "h2d_launch_ms": 4.250091500580311,
+     "layer_wait_ms": 105.61865335330367,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 165.24121211841702,
+     "wall_ms": 167.82548697665334,
+     "delta_ms": 2.584274858236313,
+     "ssd_io_ms": 101.5849863179028,
+     "h2d_launch_ms": 4.31040721014142,
+     "layer_wait_ms": 108.47875336185098,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 49,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 2,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.096800971776247,
+     "wall_ms": 89.28673295304179,
+     "delta_ms": 62.189931981265545,
+     "ssd_io_ms": 67.59073166176677,
+     "h2d_launch_ms": 2.846773713827133,
+     "layer_wait_ms": 75.05347207188606,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.07770699635148,
+     "wall_ms": 88.8018081896007,
+     "delta_ms": 61.724101193249226,
+     "ssd_io_ms": 67.26839486509562,
+     "h2d_launch_ms": 2.811448648571968,
+     "layer_wait_ms": 74.696552939713,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.10252907127142,
+     "wall_ms": 88.8717919588089,
+     "delta_ms": 61.76926288753748,
+     "ssd_io_ms": 67.2548245638609,
+     "h2d_launch_ms": 2.8412137180566788,
+     "layer_wait_ms": 74.75208258256316,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.079811319708824,
+     "wall_ms": 88.3203879930079,
+     "delta_ms": 61.240576673299074,
+     "ssd_io_ms": 66.7260317131877,
+     "h2d_launch_ms": 2.83679086714983,
+     "layer_wait_ms": 74.21048078685999,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 50,
+   "regime": "A_compute_bound",
+   "mode": "dram_cache",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.48702523484826,
+     "wall_ms": 166.3190140388906,
+     "delta_ms": 1.8319888040423393,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.499621223658323,
+     "layer_wait_ms": 1.0432275012135506,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.82301522046328,
+     "wall_ms": 166.34940775111318,
+     "delta_ms": 1.5263925306499004,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.529155325144529,
+     "layer_wait_ms": 1.0777735151350498,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 165.04552029073238,
+     "wall_ms": 166.64237808436155,
+     "delta_ms": 1.5968577936291695,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 9.331554174423218,
+     "layer_wait_ms": 1.2222612276673317,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 165.4839850962162,
+     "wall_ms": 166.51035519316792,
+     "delta_ms": 1.026370096951723,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.176904913038015,
+     "layer_wait_ms": 1.0572872124612331,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 51,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 24,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.950177270919085,
+     "wall_ms": 99.21270282939076,
+     "delta_ms": 72.26252555847168,
+     "ssd_io_ms": 85.41244361549616,
+     "h2d_launch_ms": 4.1513158939778805,
+     "layer_wait_ms": 94.84480135142803,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.994991581887007,
+     "wall_ms": 98.84120617061853,
+     "delta_ms": 71.84621458873153,
+     "ssd_io_ms": 85.22815397009254,
+     "h2d_launch_ms": 4.070214461535215,
+     "layer_wait_ms": 94.45349453017116,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.11089327931404,
+     "wall_ms": 97.79125265777111,
+     "delta_ms": 70.68035937845707,
+     "ssd_io_ms": 84.09525454044342,
+     "h2d_launch_ms": 4.09326795488596,
+     "layer_wait_ms": 93.39479776099324,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.06714393571019,
+     "wall_ms": 99.22256274148822,
+     "delta_ms": 72.15541880577803,
+     "ssd_io_ms": 85.88561089709401,
+     "h2d_launch_ms": 3.9019673131406307,
+     "layer_wait_ms": 94.81753967702389,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 52,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 16,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.975521817803383,
+     "wall_ms": 93.67016889154911,
+     "delta_ms": 66.69464707374573,
+     "ssd_io_ms": 80.41655458509922,
+     "h2d_launch_ms": 3.5369773395359516,
+     "layer_wait_ms": 88.58581678941846,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.051413897424936,
+     "wall_ms": 92.81483991071582,
+     "delta_ms": 65.76342601329088,
+     "ssd_io_ms": 79.52339388430119,
+     "h2d_launch_ms": 3.5479366779327393,
+     "layer_wait_ms": 87.6585035584867,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.955749839544296,
+     "wall_ms": 93.05960964411497,
+     "delta_ms": 66.10385980457067,
+     "ssd_io_ms": 79.52560158446431,
+     "h2d_launch_ms": 3.6953440867364407,
+     "layer_wait_ms": 87.90244488045573,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.077771723270416,
+     "wall_ms": 93.54135394096375,
+     "delta_ms": 66.46358221769333,
+     "ssd_io_ms": 80.19230887293816,
+     "h2d_launch_ms": 3.574466332793236,
+     "layer_wait_ms": 88.39742606505752,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 53,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 12,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.10957602784038,
+     "wall_ms": 170.85137078538537,
+     "delta_ms": 6.741794757544994,
+     "ssd_io_ms": 74.66640463098884,
+     "h2d_launch_ms": 3.3106664195656776,
+     "layer_wait_ms": 79.59720306098461,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.54690601676702,
+     "wall_ms": 171.23867524787784,
+     "delta_ms": 6.691769231110811,
+     "ssd_io_ms": 74.75376036018133,
+     "h2d_launch_ms": 3.188828006386757,
+     "layer_wait_ms": 79.60887579247355,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.76533189415932,
+     "wall_ms": 170.9322202950716,
+     "delta_ms": 6.166888400912285,
+     "ssd_io_ms": 74.62779246270657,
+     "h2d_launch_ms": 3.1809359788894653,
+     "layer_wait_ms": 79.35684965923429,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.86181318759918,
+     "wall_ms": 171.10199574381113,
+     "delta_ms": 6.240182556211948,
+     "ssd_io_ms": 74.61699517443776,
+     "h2d_launch_ms": 3.167050424963236,
+     "layer_wait_ms": 79.24067974090576,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 54,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 12,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.962725911289454,
+     "wall_ms": 86.43491100519896,
+     "delta_ms": 59.4721850939095,
+     "ssd_io_ms": 73.29983310773969,
+     "h2d_launch_ms": 3.1998446211218834,
+     "layer_wait_ms": 81.05054451152682,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.04047178849578,
+     "wall_ms": 86.3766991533339,
+     "delta_ms": 59.33622736483812,
+     "ssd_io_ms": 73.59706657007337,
+     "h2d_launch_ms": 3.085327334702015,
+     "layer_wait_ms": 80.9870264492929,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.09238277748227,
+     "wall_ms": 87.52323919907212,
+     "delta_ms": 60.43085642158985,
+     "ssd_io_ms": 74.27238393574953,
+     "h2d_launch_ms": 3.232613205909729,
+     "layer_wait_ms": 82.1719546802342,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.065644040703773,
+     "wall_ms": 86.45105501636863,
+     "delta_ms": 59.385410975664854,
+     "ssd_io_ms": 73.59464699402452,
+     "h2d_launch_ms": 3.0204709619283676,
+     "layer_wait_ms": 81.07954589650035,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 55,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 24,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.34155404567719,
+     "wall_ms": 171.455891802907,
+     "delta_ms": 7.114337757229805,
+     "ssd_io_ms": 86.9299010373652,
+     "h2d_launch_ms": 4.059384576976299,
+     "layer_wait_ms": 93.04205281659961,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.62723957374692,
+     "wall_ms": 167.87852067500353,
+     "delta_ms": 3.251281101256609,
+     "ssd_io_ms": 87.0913378894329,
+     "h2d_launch_ms": 4.038670565932989,
+     "layer_wait_ms": 93.30722270533442,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.89522298797965,
+     "wall_ms": 170.41209619492292,
+     "delta_ms": 5.5168732069432735,
+     "ssd_io_ms": 84.65231722220778,
+     "h2d_launch_ms": 3.9020515978336334,
+     "layer_wait_ms": 90.85137443616986,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.92759715765715,
+     "wall_ms": 167.98829706385732,
+     "delta_ms": 3.0606999062001705,
+     "ssd_io_ms": 86.76411118358374,
+     "h2d_launch_ms": 3.9269737899303436,
+     "layer_wait_ms": 92.95448660850525,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 56,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.9560138694942,
+     "wall_ms": 116.52387585490942,
+     "delta_ms": 89.56786198541522,
+     "ssd_io_ms": 102.74581471458077,
+     "h2d_launch_ms": 4.349138587713242,
+     "layer_wait_ms": 112.29436239227653,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.98181988671422,
+     "wall_ms": 114.97025191783905,
+     "delta_ms": 87.98843203112483,
+     "ssd_io_ms": 101.49049945175648,
+     "h2d_launch_ms": 4.269960336387157,
+     "layer_wait_ms": 110.84177298471332,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.983501855283976,
+     "wall_ms": 119.04495023190975,
+     "delta_ms": 92.06144837662578,
+     "ssd_io_ms": 104.93152914568782,
+     "h2d_launch_ms": 4.414814058691263,
+     "layer_wait_ms": 115.11898599565029,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.071226853877306,
+     "wall_ms": 117.64199705794454,
+     "delta_ms": 90.57077020406723,
+     "ssd_io_ms": 103.71459880843759,
+     "h2d_launch_ms": 4.2887800373137,
+     "layer_wait_ms": 113.70452074334025,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 57,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 2,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.85672567412257,
+     "wall_ms": 202.03878032043576,
+     "delta_ms": 38.18205464631319,
+     "ssd_io_ms": 67.43970327079296,
+     "h2d_launch_ms": 2.871245611459017,
+     "layer_wait_ms": 73.34554707631469,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.99754909798503,
+     "wall_ms": 202.34678778797388,
+     "delta_ms": 38.34923868998885,
+     "ssd_io_ms": 67.67751323059201,
+     "h2d_launch_ms": 2.9291710816323757,
+     "layer_wait_ms": 73.43826303258538,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.27123174071312,
+     "wall_ms": 201.90794207155704,
+     "delta_ms": 37.636710330843925,
+     "ssd_io_ms": 66.06629071757197,
+     "h2d_launch_ms": 2.8803013265132904,
+     "layer_wait_ms": 71.95933582261205,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.26943894475698,
+     "wall_ms": 201.96497021242976,
+     "delta_ms": 37.69553126767278,
+     "ssd_io_ms": 67.72981071844697,
+     "h2d_launch_ms": 2.8261155821383,
+     "layer_wait_ms": 73.55944393202662,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 58,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 8,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.5494506917894,
+     "wall_ms": 173.31163585186005,
+     "delta_ms": 9.762185160070658,
+     "ssd_io_ms": 68.03626893088222,
+     "h2d_launch_ms": 2.6732608675956726,
+     "layer_wait_ms": 72.25583354011178,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.48858100920916,
+     "wall_ms": 173.89094410464168,
+     "delta_ms": 9.40236309543252,
+     "ssd_io_ms": 69.37094824388623,
+     "h2d_launch_ms": 2.603112254291773,
+     "layer_wait_ms": 73.18629371002316,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.1847682185471,
+     "wall_ms": 173.81077678874135,
+     "delta_ms": 9.626008570194244,
+     "ssd_io_ms": 69.2163654603064,
+     "h2d_launch_ms": 2.6480425149202347,
+     "layer_wait_ms": 73.38890805840492,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.70718290656805,
+     "wall_ms": 173.86991484090686,
+     "delta_ms": 9.162731934338808,
+     "ssd_io_ms": 68.85281298309565,
+     "h2d_launch_ms": 2.662703860551119,
+     "layer_wait_ms": 73.17822612822056,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 59,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 32,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.009932789951563,
+     "wall_ms": 105.80940311774611,
+     "delta_ms": 78.79947032779455,
+     "ssd_io_ms": 91.364870313555,
+     "h2d_launch_ms": 4.105611704289913,
+     "layer_wait_ms": 100.9766673669219,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.083177119493484,
+     "wall_ms": 105.13657983392477,
+     "delta_ms": 78.05340271443129,
+     "ssd_io_ms": 91.40823595225811,
+     "h2d_launch_ms": 4.024693742394447,
+     "layer_wait_ms": 100.78066634014249,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.068187948316336,
+     "wall_ms": 104.92830211296678,
+     "delta_ms": 77.86011416465044,
+     "ssd_io_ms": 91.21107356622815,
+     "h2d_launch_ms": 4.082154016941786,
+     "layer_wait_ms": 100.55983299389482,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 28.572922106832266,
+     "wall_ms": 104.83420779928565,
+     "delta_ms": 76.26128569245338,
+     "ssd_io_ms": 91.45851572975516,
+     "h2d_launch_ms": 3.957482520490885,
+     "layer_wait_ms": 100.52212933078408,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 2,
+   "position": 60,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 32,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.16115825995803,
+     "wall_ms": 167.8893268108368,
+     "delta_ms": 3.728168550878763,
+     "ssd_io_ms": 91.98452439159155,
+     "h2d_launch_ms": 4.121179226785898,
+     "layer_wait_ms": 98.93440501764417,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.7770688869059,
+     "wall_ms": 171.09548998996615,
+     "delta_ms": 6.3184211030602455,
+     "ssd_io_ms": 91.13775519654155,
+     "h2d_launch_ms": 4.049013834446669,
+     "layer_wait_ms": 97.55225758999586,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.83252216130495,
+     "wall_ms": 168.22383599355817,
+     "delta_ms": 3.3913138322532177,
+     "ssd_io_ms": 90.79365525394678,
+     "h2d_launch_ms": 4.01723338291049,
+     "layer_wait_ms": 97.25844208151102,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 165.00163404271007,
+     "wall_ms": 168.31375192850828,
+     "delta_ms": 3.312117885798216,
+     "ssd_io_ms": 91.37488482519984,
+     "h2d_launch_ms": 4.097225144505501,
+     "layer_wait_ms": 98.10403501614928,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 61,
+   "regime": "B_io_bound",
+   "mode": "dram_cache",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.108123991638422,
+     "wall_ms": 27.978813275694847,
+     "delta_ms": 0.8706892840564251,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.465093836188316,
+     "layer_wait_ms": 6.660370156168938,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.101355139166117,
+     "wall_ms": 28.021566104143858,
+     "delta_ms": 0.9202109649777412,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 5.326021928340197,
+     "layer_wait_ms": 4.070520866662264,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.097299695014954,
+     "wall_ms": 27.942993212491274,
+     "delta_ms": 0.8456935174763203,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 5.257104989141226,
+     "layer_wait_ms": 3.976756241172552,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.087224181741476,
+     "wall_ms": 28.240640182048082,
+     "delta_ms": 1.1534160003066063,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.479597322642803,
+     "layer_wait_ms": 2.594341989606619,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 62,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.9836587831378,
+     "wall_ms": 110.12218706309795,
+     "delta_ms": 83.13852827996016,
+     "ssd_io_ms": 96.76310047507286,
+     "h2d_launch_ms": 4.155393224209547,
+     "layer_wait_ms": 106.15068348124623,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.970370672643185,
+     "wall_ms": 111.16445111110806,
+     "delta_ms": 84.19408043846488,
+     "ssd_io_ms": 97.68629632890224,
+     "h2d_launch_ms": 4.259458277374506,
+     "layer_wait_ms": 107.29680210351944,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.07718499004841,
+     "wall_ms": 111.15859029814601,
+     "delta_ms": 84.0814053080976,
+     "ssd_io_ms": 97.88575256243348,
+     "h2d_launch_ms": 4.162860568612814,
+     "layer_wait_ms": 107.43344947695732,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.077340986579657,
+     "wall_ms": 110.55169720202684,
+     "delta_ms": 83.47435621544719,
+     "ssd_io_ms": 97.43799408897758,
+     "h2d_launch_ms": 4.199629183858633,
+     "layer_wait_ms": 106.75711650401354,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 63,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 12,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.09228602424264,
+     "wall_ms": 175.6902039051056,
+     "delta_ms": 11.597917880862951,
+     "ssd_io_ms": 74.67732997611165,
+     "h2d_launch_ms": 3.262607380747795,
+     "layer_wait_ms": 84.30666150525212,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.4716691225767,
+     "wall_ms": 171.2311403825879,
+     "delta_ms": 6.759471260011196,
+     "ssd_io_ms": 74.87681414932013,
+     "h2d_launch_ms": 3.201965242624283,
+     "layer_wait_ms": 79.69551207497716,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.76560570299625,
+     "wall_ms": 171.60060722380877,
+     "delta_ms": 6.8350015208125114,
+     "ssd_io_ms": 75.54814266040921,
+     "h2d_launch_ms": 3.4482465125620365,
+     "layer_wait_ms": 80.83877107128501,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.81733601540327,
+     "wall_ms": 171.90955579280853,
+     "delta_ms": 7.092219777405262,
+     "ssd_io_ms": 75.20827511325479,
+     "h2d_launch_ms": 3.466641064733267,
+     "layer_wait_ms": 80.49024594947696,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 64,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 32,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.38132291659713,
+     "wall_ms": 171.67313303798437,
+     "delta_ms": 7.291810121387243,
+     "ssd_io_ms": 98.03716884925961,
+     "h2d_launch_ms": 4.305928014218807,
+     "layer_wait_ms": 104.47979997843504,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.6992419846356,
+     "wall_ms": 167.92026301845908,
+     "delta_ms": 3.22102103382349,
+     "ssd_io_ms": 97.1343470737338,
+     "h2d_launch_ms": 4.30596387013793,
+     "layer_wait_ms": 103.93685614690185,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.95671402662992,
+     "wall_ms": 168.21466805413365,
+     "delta_ms": 3.257954027503729,
+     "ssd_io_ms": 98.09309057891369,
+     "h2d_launch_ms": 4.2921253480017185,
+     "layer_wait_ms": 104.98183919116855,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 165.040859952569,
+     "wall_ms": 168.37860085070133,
+     "delta_ms": 3.337740898132324,
+     "ssd_io_ms": 97.58409624919295,
+     "h2d_launch_ms": 4.262183792889118,
+     "layer_wait_ms": 104.44366466253996,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 65,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 24,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.057792991399765,
+     "wall_ms": 106.91696405410767,
+     "delta_ms": 79.8591710627079,
+     "ssd_io_ms": 93.08509808033705,
+     "h2d_launch_ms": 4.155864007771015,
+     "layer_wait_ms": 102.28368546813726,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.95603808388114,
+     "wall_ms": 106.93271597847342,
+     "delta_ms": 79.97667789459229,
+     "ssd_io_ms": 93.15476194024086,
+     "h2d_launch_ms": 4.072799347341061,
+     "layer_wait_ms": 102.28341072797775,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.068897150456905,
+     "wall_ms": 107.74294007569551,
+     "delta_ms": 80.67404292523861,
+     "ssd_io_ms": 93.65483140572906,
+     "h2d_launch_ms": 4.261326510459185,
+     "layer_wait_ms": 102.94752661138773,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.064780704677105,
+     "wall_ms": 107.73531906306744,
+     "delta_ms": 80.67053835839033,
+     "ssd_io_ms": 93.71072566136718,
+     "h2d_launch_ms": 4.267076030373573,
+     "layer_wait_ms": 102.91441017761827,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 66,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.1497230157256,
+     "wall_ms": 167.96363703906536,
+     "delta_ms": 3.8139140233397484,
+     "ssd_io_ms": 103.95203856751323,
+     "h2d_launch_ms": 4.480887670069933,
+     "layer_wait_ms": 111.39163048937917,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.80983467772603,
+     "wall_ms": 167.96530410647392,
+     "delta_ms": 3.1554694287478924,
+     "ssd_io_ms": 104.38722744584084,
+     "h2d_launch_ms": 4.498381167650223,
+     "layer_wait_ms": 111.97389522567391,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 165.009000338614,
+     "wall_ms": 168.08033408597112,
+     "delta_ms": 3.07133374735713,
+     "ssd_io_ms": 104.07145554199815,
+     "h2d_launch_ms": 5.030905827879906,
+     "layer_wait_ms": 112.66603693366051,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 165.0648219510913,
+     "wall_ms": 168.1074807420373,
+     "delta_ms": 3.0426587909460068,
+     "ssd_io_ms": 103.97154465317726,
+     "h2d_launch_ms": 4.405870568007231,
+     "layer_wait_ms": 111.2276897765696,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 67,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 2,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.098502963781357,
+     "wall_ms": 88.25563313439488,
+     "delta_ms": 61.15713017061353,
+     "ssd_io_ms": 66.65620114654303,
+     "h2d_launch_ms": 2.878208179026842,
+     "layer_wait_ms": 74.16844088584185,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.03637769445777,
+     "wall_ms": 88.57196988537908,
+     "delta_ms": 61.53559219092131,
+     "ssd_io_ms": 66.94891769438982,
+     "h2d_launch_ms": 2.866518683731556,
+     "layer_wait_ms": 74.49080934748054,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.05545024946332,
+     "wall_ms": 87.61337073519826,
+     "delta_ms": 60.55792048573494,
+     "ssd_io_ms": 66.13336503505707,
+     "h2d_launch_ms": 2.930156420916319,
+     "layer_wait_ms": 73.50339507684112,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 29.029496014118195,
+     "wall_ms": 87.45844569057226,
+     "delta_ms": 58.42894967645407,
+     "ssd_io_ms": 65.89874252676964,
+     "h2d_launch_ms": 2.8348141349852085,
+     "layer_wait_ms": 73.23068100959063,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 68,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 32,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.95610700175166,
+     "wall_ms": 103.76518638804555,
+     "delta_ms": 76.80907938629389,
+     "ssd_io_ms": 90.17866151407361,
+     "h2d_launch_ms": 4.053276963531971,
+     "layer_wait_ms": 99.49663421139121,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.99476992711425,
+     "wall_ms": 104.38528982922435,
+     "delta_ms": 77.3905199021101,
+     "ssd_io_ms": 90.81153990700841,
+     "h2d_launch_ms": 4.076410084962845,
+     "layer_wait_ms": 100.13312101364136,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.087493799626827,
+     "wall_ms": 104.36118114739656,
+     "delta_ms": 77.27368734776974,
+     "ssd_io_ms": 90.97927436232567,
+     "h2d_launch_ms": 3.9870403707027435,
+     "layer_wait_ms": 100.05796840414405,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.099452912807465,
+     "wall_ms": 104.3780161999166,
+     "delta_ms": 77.27856328710914,
+     "ssd_io_ms": 90.49147460609674,
+     "h2d_launch_ms": 4.171223379671574,
+     "layer_wait_ms": 99.66718638315797,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 69,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 2,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.92811387777328,
+     "wall_ms": 202.0624759607017,
+     "delta_ms": 38.13436208292842,
+     "ssd_io_ms": 67.12452229112387,
+     "h2d_launch_ms": 2.948928624391556,
+     "layer_wait_ms": 73.06893076747656,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.9778479002416,
+     "wall_ms": 201.51518005877733,
+     "delta_ms": 37.53733215853572,
+     "ssd_io_ms": 65.98900025710464,
+     "h2d_launch_ms": 2.8666057623922825,
+     "layer_wait_ms": 71.85023184865713,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.2177221365273,
+     "wall_ms": 201.33718522265553,
+     "delta_ms": 37.119463086128235,
+     "ssd_io_ms": 65.52206678315997,
+     "h2d_launch_ms": 2.928593195974827,
+     "layer_wait_ms": 71.57205557450652,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.312943816185,
+     "wall_ms": 201.36643294245005,
+     "delta_ms": 37.05348912626505,
+     "ssd_io_ms": 65.47766970470548,
+     "h2d_launch_ms": 2.9015280306339264,
+     "layer_wait_ms": 71.3401222601533,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 70,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 12,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.04704087227583,
+     "wall_ms": 87.1808030642569,
+     "delta_ms": 60.13376219198108,
+     "ssd_io_ms": 74.25588741898537,
+     "h2d_launch_ms": 3.108438104391098,
+     "layer_wait_ms": 81.84332447126508,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.00425824150443,
+     "wall_ms": 87.18192763626575,
+     "delta_ms": 60.177669394761324,
+     "ssd_io_ms": 74.27850319072604,
+     "h2d_launch_ms": 3.149658441543579,
+     "layer_wait_ms": 81.7705956287682,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.065569069236517,
+     "wall_ms": 87.14484423398972,
+     "delta_ms": 60.0792751647532,
+     "ssd_io_ms": 74.34121705591679,
+     "h2d_launch_ms": 3.125689923763275,
+     "layer_wait_ms": 81.68646181002259,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.083790861070156,
+     "wall_ms": 87.34426507726312,
+     "delta_ms": 60.26047421619296,
+     "ssd_io_ms": 74.44937014952302,
+     "h2d_launch_ms": 3.1443475745618343,
+     "layer_wait_ms": 82.05588907003403,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 71,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 16,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.2544660717249,
+     "wall_ms": 170.00213032588363,
+     "delta_ms": 5.747664254158735,
+     "ssd_io_ms": 79.3436006642878,
+     "h2d_launch_ms": 3.6500818096101284,
+     "layer_wait_ms": 84.65502876788378,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.58575101569295,
+     "wall_ms": 170.3529036603868,
+     "delta_ms": 5.7671526446938515,
+     "ssd_io_ms": 79.2395188473165,
+     "h2d_launch_ms": 3.6729988642036915,
+     "layer_wait_ms": 84.64113483205438,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.87912414595485,
+     "wall_ms": 170.4675480723381,
+     "delta_ms": 5.588423926383257,
+     "ssd_io_ms": 79.6074173413217,
+     "h2d_launch_ms": 3.646107390522957,
+     "layer_wait_ms": 85.17405344173312,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.93878467008471,
+     "wall_ms": 170.44537607580423,
+     "delta_ms": 5.506591405719519,
+     "ssd_io_ms": 79.00705188512802,
+     "h2d_launch_ms": 3.5293796099722385,
+     "layer_wait_ms": 84.2548655346036,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 72,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 8,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.06144005060196,
+     "wall_ms": 83.57423916459084,
+     "delta_ms": 56.512799113988876,
+     "ssd_io_ms": 70.31760737299919,
+     "h2d_launch_ms": 2.6344237849116325,
+     "layer_wait_ms": 77.29497691616416,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.071178890764713,
+     "wall_ms": 83.12349813058972,
+     "delta_ms": 56.05231923982501,
+     "ssd_io_ms": 70.0243846513331,
+     "h2d_launch_ms": 2.526051364839077,
+     "layer_wait_ms": 76.80515944957733,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.078264858573675,
+     "wall_ms": 83.8074623607099,
+     "delta_ms": 56.72919750213623,
+     "ssd_io_ms": 70.60230057686567,
+     "h2d_launch_ms": 2.641436643898487,
+     "layer_wait_ms": 77.4061600677669,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.062978595495224,
+     "wall_ms": 83.51453812792897,
+     "delta_ms": 56.45155953243375,
+     "ssd_io_ms": 70.47076988965273,
+     "h2d_launch_ms": 2.563721965998411,
+     "layer_wait_ms": 77.20256922766566,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 73,
+   "regime": "B_io_bound",
+   "mode": "sync_bulk",
+   "n": 1,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.06844126805663,
+     "wall_ms": 102.09713131189346,
+     "delta_ms": 75.02869004383683,
+     "ssd_io_ms": 65.7416763715446,
+     "h2d_launch_ms": 3.7103346548974514,
+     "layer_wait_ms": 74.81054309755564,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.075407095253468,
+     "wall_ms": 101.27980727702379,
+     "delta_ms": 74.20440018177032,
+     "ssd_io_ms": 64.81527909636497,
+     "h2d_launch_ms": 3.8008680567145348,
+     "layer_wait_ms": 73.98997992277145,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.081420179456472,
+     "wall_ms": 101.79997282102704,
+     "delta_ms": 74.71855264157057,
+     "ssd_io_ms": 65.27620553970337,
+     "h2d_launch_ms": 3.849764820188284,
+     "layer_wait_ms": 74.5464051142335,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.083327993750572,
+     "wall_ms": 102.61896578595042,
+     "delta_ms": 75.53563779219985,
+     "ssd_io_ms": 65.19422680139542,
+     "h2d_launch_ms": 3.691683989018202,
+     "layer_wait_ms": 74.2216701619327,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 74,
+   "regime": "A_compute_bound",
+   "mode": "dram_cache",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.38089311122894,
+     "wall_ms": 166.19038209319115,
+     "delta_ms": 1.809488981962204,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.5348540879786015,
+     "layer_wait_ms": 1.1212998069822788,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.70445087179542,
+     "wall_ms": 166.50474583730102,
+     "delta_ms": 1.8002949655056,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 3.6637908779084682,
+     "layer_wait_ms": 1.0300157591700554,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.90630386397243,
+     "wall_ms": 166.6770218871534,
+     "delta_ms": 1.7707180231809616,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 9.000865276902914,
+     "layer_wait_ms": 3.1754267401993275,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 165.03046825528145,
+     "wall_ms": 166.6963049210608,
+     "delta_ms": 1.6658366657793522,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.180904943495989,
+     "layer_wait_ms": 1.026964746415615,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 75,
+   "regime": "A_compute_bound",
+   "mode": "sync_bulk",
+   "n": 1,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.84670976549387,
+     "wall_ms": 238.65722957998514,
+     "delta_ms": 74.81051981449127,
+     "ssd_io_ms": 66.20880495756865,
+     "h2d_launch_ms": 3.830031957477331,
+     "layer_wait_ms": 75.4153709858656,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.1706358641386,
+     "wall_ms": 239.98441500589252,
+     "delta_ms": 75.81377914175391,
+     "ssd_io_ms": 67.64573650434613,
+     "h2d_launch_ms": 3.7973816506564617,
+     "layer_wait_ms": 76.7770349048078,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.17200583964586,
+     "wall_ms": 239.6656908094883,
+     "delta_ms": 75.49368496984243,
+     "ssd_io_ms": 67.39702075719833,
+     "h2d_launch_ms": 3.785695880651474,
+     "layer_wait_ms": 76.43580995500088,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.23911368474364,
+     "wall_ms": 239.3126292154193,
+     "delta_ms": 75.07351553067565,
+     "ssd_io_ms": 66.87430012971163,
+     "h2d_launch_ms": 3.7922682240605354,
+     "layer_wait_ms": 76.07267703860998,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 76,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 24,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.11637794226408,
+     "wall_ms": 167.97839617356658,
+     "delta_ms": 3.8620182313024998,
+     "ssd_io_ms": 89.55451473593712,
+     "h2d_launch_ms": 4.449034109711647,
+     "layer_wait_ms": 96.74740582704544,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.82459474354982,
+     "wall_ms": 168.21038210764527,
+     "delta_ms": 3.3857873640954494,
+     "ssd_io_ms": 89.43617390468717,
+     "h2d_launch_ms": 4.295121878385544,
+     "layer_wait_ms": 96.25324374064803,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 165.05536017939448,
+     "wall_ms": 168.3595720678568,
+     "delta_ms": 3.304211888462305,
+     "ssd_io_ms": 90.94844618812203,
+     "h2d_launch_ms": 4.449778236448765,
+     "layer_wait_ms": 97.84584725275636,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 165.06924387067556,
+     "wall_ms": 168.52323804050684,
+     "delta_ms": 3.453994169831276,
+     "ssd_io_ms": 89.03244137763977,
+     "h2d_launch_ms": 4.4108484871685505,
+     "layer_wait_ms": 95.96641827374697,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 77,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 4,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.070367243140936,
+     "wall_ms": 81.04757219552994,
+     "delta_ms": 53.977204952389,
+     "ssd_io_ms": 65.25782542303205,
+     "h2d_launch_ms": 2.0646899938583374,
+     "layer_wait_ms": 71.58355414867401,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.07245573401451,
+     "wall_ms": 81.03158790618181,
+     "delta_ms": 53.9591321721673,
+     "ssd_io_ms": 65.3292047791183,
+     "h2d_launch_ms": 2.0047761499881744,
+     "layer_wait_ms": 71.50741573423147,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.076239231973886,
+     "wall_ms": 81.8635169416666,
+     "delta_ms": 54.78727770969272,
+     "ssd_io_ms": 66.13745540380478,
+     "h2d_launch_ms": 1.988769043236971,
+     "layer_wait_ms": 72.3297200165689,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.080480009317398,
+     "wall_ms": 80.94732509925961,
+     "delta_ms": 53.86684508994222,
+     "ssd_io_ms": 65.20821806043386,
+     "h2d_launch_ms": 2.1262182854115963,
+     "layer_wait_ms": 71.48679345846176,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 78,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 4,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.3426700718701,
+     "wall_ms": 193.58439836651087,
+     "delta_ms": 30.24172829464078,
+     "ssd_io_ms": 84.79953370988369,
+     "h2d_launch_ms": 2.079523168504238,
+     "layer_wait_ms": 91.69094637036324,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.17241469025612,
+     "wall_ms": 188.1098710000515,
+     "delta_ms": 23.93745630979538,
+     "ssd_io_ms": 77.04783882945776,
+     "h2d_launch_ms": 1.9491189159452915,
+     "layer_wait_ms": 83.65341927856207,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.2945478670299,
+     "wall_ms": 192.71144922822714,
+     "delta_ms": 28.416901361197233,
+     "ssd_io_ms": 81.99719758704305,
+     "h2d_launch_ms": 1.9687660969793797,
+     "layer_wait_ms": 92.78867673128843,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.30427599698305,
+     "wall_ms": 185.59762788936496,
+     "delta_ms": 21.293351892381907,
+     "ssd_io_ms": 65.79771218821406,
+     "h2d_launch_ms": 2.0004617981612682,
+     "layer_wait_ms": 72.99156067892909,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 79,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 8,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.1610157676041,
+     "wall_ms": 173.6307074315846,
+     "delta_ms": 9.469691663980484,
+     "ssd_io_ms": 67.91405333206058,
+     "h2d_launch_ms": 2.700905781239271,
+     "layer_wait_ms": 72.03733082860708,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.63365964591503,
+     "wall_ms": 173.70185488834977,
+     "delta_ms": 9.06819524243474,
+     "ssd_io_ms": 68.47182009369135,
+     "h2d_launch_ms": 2.5534266605973244,
+     "layer_wait_ms": 72.48350884765387,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.73197098821402,
+     "wall_ms": 173.82248910143971,
+     "delta_ms": 9.090518113225698,
+     "ssd_io_ms": 68.09990759938955,
+     "h2d_launch_ms": 2.630249597132206,
+     "layer_wait_ms": 72.19827268272638,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.82915263623,
+     "wall_ms": 174.3522989563644,
+     "delta_ms": 9.523146320134401,
+     "ssd_io_ms": 68.99970257654786,
+     "h2d_launch_ms": 2.589842304587364,
+     "layer_wait_ms": 73.18819686770439,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 3,
+   "position": 80,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 16,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.094547636806965,
+     "wall_ms": 91.60289308056235,
+     "delta_ms": 64.50834544375539,
+     "ssd_io_ms": 77.76745548471808,
+     "h2d_launch_ms": 3.8338140584528446,
+     "layer_wait_ms": 86.5505444817245,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.086216025054455,
+     "wall_ms": 91.33354015648365,
+     "delta_ms": 64.2473241314292,
+     "ssd_io_ms": 77.69042393192649,
+     "h2d_launch_ms": 3.7723942659795284,
+     "layer_wait_ms": 86.38983080163598,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.079857885837555,
+     "wall_ms": 92.20268065109849,
+     "delta_ms": 65.12282276526093,
+     "ssd_io_ms": 78.30661395564675,
+     "h2d_launch_ms": 3.92352556809783,
+     "layer_wait_ms": 87.1512028388679,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.082569897174835,
+     "wall_ms": 93.02459005266428,
+     "delta_ms": 65.94202015548944,
+     "ssd_io_ms": 79.1568630374968,
+     "h2d_launch_ms": 3.8595939986407757,
+     "layer_wait_ms": 87.98909513279796,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 81,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 24,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.35895797237754,
+     "wall_ms": 196.46778982132673,
+     "delta_ms": 33.108831848949194,
+     "ssd_io_ms": 171.2305285036564,
+     "h2d_launch_ms": 5.3881024941802025,
+     "layer_wait_ms": 180.51856011152267,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.46198320388794,
+     "wall_ms": 171.53722187504172,
+     "delta_ms": 8.075238671153784,
+     "ssd_io_ms": 85.83688782528043,
+     "h2d_launch_ms": 3.9281933568418026,
+     "layer_wait_ms": 92.04204985871911,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.66065729036927,
+     "wall_ms": 168.15686877816916,
+     "delta_ms": 3.496211487799883,
+     "ssd_io_ms": 84.41796572878957,
+     "h2d_launch_ms": 3.872592467814684,
+     "layer_wait_ms": 86.77123626694083,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 165.0371109135449,
+     "wall_ms": 168.1772731244564,
+     "delta_ms": 3.1401622109115124,
+     "ssd_io_ms": 83.00283458083868,
+     "h2d_launch_ms": 3.8088816218078136,
+     "layer_wait_ms": 85.8238898217678,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 82,
+   "regime": "A_compute_bound",
+   "mode": "sync_bulk",
+   "n": 1,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.02463661506772,
+     "wall_ms": 239.4904368557036,
+     "delta_ms": 75.46580024063587,
+     "ssd_io_ms": 67.08691082894802,
+     "h2d_launch_ms": 3.801328130066395,
+     "layer_wait_ms": 76.34134823456407,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.22126395627856,
+     "wall_ms": 240.61382189393044,
+     "delta_ms": 76.39255793765187,
+     "ssd_io_ms": 68.02858738228679,
+     "h2d_launch_ms": 3.840184770524502,
+     "layer_wait_ms": 77.34472723677754,
+     "num_extents": 375,
+     "background_write_bytes": 86016
+    },
+    {
+     "t0_ms": 164.22884818166494,
+     "wall_ms": 241.2437479943037,
+     "delta_ms": 77.01489981263876,
+     "ssd_io_ms": 68.53469042107463,
+     "h2d_launch_ms": 3.8196388632059097,
+     "layer_wait_ms": 77.84498482942581,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.34141201898456,
+     "wall_ms": 239.72821095958352,
+     "delta_ms": 75.38679894059896,
+     "ssd_io_ms": 67.35093565657735,
+     "h2d_launch_ms": 3.728601150214672,
+     "layer_wait_ms": 76.38566475361586,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 83,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 8,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.21673633158207,
+     "wall_ms": 173.80659375339746,
+     "delta_ms": 9.589857421815395,
+     "ssd_io_ms": 67.13213957846165,
+     "h2d_launch_ms": 2.659733407199383,
+     "layer_wait_ms": 69.83811035752296,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.58708280697465,
+     "wall_ms": 173.95717417821288,
+     "delta_ms": 9.370091371238232,
+     "ssd_io_ms": 68.27824842184782,
+     "h2d_launch_ms": 2.6061697863042355,
+     "layer_wait_ms": 71.02237781509757,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.78597605600953,
+     "wall_ms": 174.25335897132754,
+     "delta_ms": 9.467382915318012,
+     "ssd_io_ms": 68.3185481466353,
+     "h2d_launch_ms": 2.68505048006773,
+     "layer_wait_ms": 71.16411998867989,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.84802309423685,
+     "wall_ms": 174.1736880503595,
+     "delta_ms": 9.325664956122637,
+     "ssd_io_ms": 68.10798170045018,
+     "h2d_launch_ms": 2.658282406628132,
+     "layer_wait_ms": 70.7731838338077,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 84,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 32,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.062068693339825,
+     "wall_ms": 103.2668761909008,
+     "delta_ms": 76.20480749756098,
+     "ssd_io_ms": 89.22160509973764,
+     "h2d_launch_ms": 3.9429510943591595,
+     "layer_wait_ms": 98.72309351339936,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.082346379756927,
+     "wall_ms": 102.98741422593594,
+     "delta_ms": 75.90506784617901,
+     "ssd_io_ms": 89.51395563781261,
+     "h2d_launch_ms": 4.018930252641439,
+     "layer_wait_ms": 98.63874129951,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.08691405132413,
+     "wall_ms": 101.52583988383412,
+     "delta_ms": 74.43892583251,
+     "ssd_io_ms": 88.30325957387686,
+     "h2d_launch_ms": 3.8714976981282234,
+     "layer_wait_ms": 97.1310492604971,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.096414007246494,
+     "wall_ms": 102.92314877733588,
+     "delta_ms": 75.82673477008939,
+     "ssd_io_ms": 89.45407811552286,
+     "h2d_launch_ms": 4.023650661110878,
+     "layer_wait_ms": 98.40274695307016,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 85,
+   "regime": "B_io_bound",
+   "mode": "dram_cache",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.06751087680459,
+     "wall_ms": 27.998357079923153,
+     "delta_ms": 0.9308462031185627,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.370912443846464,
+     "layer_wait_ms": 7.726483512669802,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.093301992863417,
+     "wall_ms": 28.004706371575594,
+     "delta_ms": 0.9114043787121773,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 5.11583685874939,
+     "layer_wait_ms": 3.7744874134659767,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.10254304111004,
+     "wall_ms": 28.05374376475811,
+     "delta_ms": 0.9512007236480713,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.891273099929094,
+     "layer_wait_ms": 8.16988805308938,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.1129640750587,
+     "wall_ms": 28.024964965879917,
+     "delta_ms": 0.9120008908212185,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 5.16852829605341,
+     "layer_wait_ms": 3.8556549698114395,
+     "num_extents": 0,
+     "background_write_bytes": 69632
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 86,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 32,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.37145695090294,
+     "wall_ms": 170.7144803367555,
+     "delta_ms": 6.343023385852575,
+     "ssd_io_ms": 91.07923042029142,
+     "h2d_launch_ms": 4.109728615731001,
+     "layer_wait_ms": 97.38080389797688,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.94618898630142,
+     "wall_ms": 167.86645725369453,
+     "delta_ms": 3.920268267393112,
+     "ssd_io_ms": 91.67865989729762,
+     "h2d_launch_ms": 4.071446601301432,
+     "layer_wait_ms": 98.27610524371266,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.96858792379498,
+     "wall_ms": 170.72379915043712,
+     "delta_ms": 5.755211226642132,
+     "ssd_io_ms": 91.09561378136277,
+     "h2d_launch_ms": 4.029347095638514,
+     "layer_wait_ms": 97.5489467382431,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 165.0284738279879,
+     "wall_ms": 168.3934209868312,
+     "delta_ms": 3.364947158843279,
+     "ssd_io_ms": 90.25253262370825,
+     "h2d_launch_ms": 4.050739575177431,
+     "layer_wait_ms": 96.75099095329642,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 87,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 8,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.962924748659134,
+     "wall_ms": 83.04542629048228,
+     "delta_ms": 56.08250154182315,
+     "ssd_io_ms": 69.70156403258443,
+     "h2d_launch_ms": 2.637929283082485,
+     "layer_wait_ms": 76.71881187707186,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.08192588761449,
+     "wall_ms": 82.78885204344988,
+     "delta_ms": 55.70692615583539,
+     "ssd_io_ms": 69.49744606390595,
+     "h2d_launch_ms": 2.6248740032315254,
+     "layer_wait_ms": 76.4832659624517,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.95041725039482,
+     "wall_ms": 82.02966302633286,
+     "delta_ms": 54.079245775938034,
+     "ssd_io_ms": 68.94919415935874,
+     "h2d_launch_ms": 2.519013360142708,
+     "layer_wait_ms": 75.70093031972647,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.08179596811533,
+     "wall_ms": 83.5336078889668,
+     "delta_ms": 56.45181192085147,
+     "ssd_io_ms": 70.15300216153264,
+     "h2d_launch_ms": 2.6715584099292755,
+     "layer_wait_ms": 77.27820100262761,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 88,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 24,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.97969228029251,
+     "wall_ms": 100.44033685699105,
+     "delta_ms": 73.46064457669854,
+     "ssd_io_ms": 86.80434850975871,
+     "h2d_launch_ms": 4.150703549385071,
+     "layer_wait_ms": 95.99751466885209,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 33.60469127073884,
+     "wall_ms": 99.12480693310499,
+     "delta_ms": 65.52011566236615,
+     "ssd_io_ms": 85.75441967695951,
+     "h2d_launch_ms": 4.053191747516394,
+     "layer_wait_ms": 94.8310955427587,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.075273916125298,
+     "wall_ms": 99.44631112739444,
+     "delta_ms": 72.37103721126914,
+     "ssd_io_ms": 85.87371138855815,
+     "h2d_launch_ms": 4.049709532409906,
+     "layer_wait_ms": 95.03328613936901,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.072031050920486,
+     "wall_ms": 99.93501286953688,
+     "delta_ms": 72.86298181861639,
+     "ssd_io_ms": 86.40803955495358,
+     "h2d_launch_ms": 4.001636058092117,
+     "layer_wait_ms": 95.59200471267104,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 89,
+   "regime": "B_io_bound",
+   "mode": "sync_bulk",
+   "n": 1,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.10273489356041,
+     "wall_ms": 106.0234410688281,
+     "delta_ms": 78.9207061752677,
+     "ssd_io_ms": 66.59720279276371,
+     "h2d_launch_ms": 3.662861417979002,
+     "layer_wait_ms": 75.5031481385231,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.085689827799797,
+     "wall_ms": 102.74884477257729,
+     "delta_ms": 75.66315494477749,
+     "ssd_io_ms": 66.48976728320122,
+     "h2d_launch_ms": 3.735113888978958,
+     "layer_wait_ms": 75.45764930546284,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.10240799933672,
+     "wall_ms": 103.2754760235548,
+     "delta_ms": 76.17306802421808,
+     "ssd_io_ms": 66.77142530679703,
+     "h2d_launch_ms": 3.6799469962716103,
+     "layer_wait_ms": 75.9491641074419,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.0808101631701,
+     "wall_ms": 102.97265509143472,
+     "delta_ms": 75.89184492826462,
+     "ssd_io_ms": 66.60705991089344,
+     "h2d_launch_ms": 3.6910874769091606,
+     "layer_wait_ms": 75.66055981442332,
+     "num_extents": 375,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 90,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 12,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.97020908817649,
+     "wall_ms": 88.69786933064461,
+     "delta_ms": 61.72766024246812,
+     "ssd_io_ms": 75.62726316973567,
+     "h2d_launch_ms": 3.1764712184667587,
+     "layer_wait_ms": 83.30331929028034,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.06948295235634,
+     "wall_ms": 88.57254590839148,
+     "delta_ms": 61.50306295603514,
+     "ssd_io_ms": 75.61644027009606,
+     "h2d_launch_ms": 3.1685195863246918,
+     "layer_wait_ms": 83.334029186517,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.086968068033457,
+     "wall_ms": 88.1932657212019,
+     "delta_ms": 61.10629765316844,
+     "ssd_io_ms": 75.24313312023878,
+     "h2d_launch_ms": 3.1508104875683784,
+     "layer_wait_ms": 82.8656735830009,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.073914650827646,
+     "wall_ms": 88.14573520794511,
+     "delta_ms": 61.07182055711746,
+     "ssd_io_ms": 75.12883236631751,
+     "h2d_launch_ms": 3.1375926919281483,
+     "layer_wait_ms": 82.74694811552763,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 91,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.974466163665056,
+     "wall_ms": 114.53103134408593,
+     "delta_ms": 87.55656518042088,
+     "ssd_io_ms": 101.0821396484971,
+     "h2d_launch_ms": 4.308002069592476,
+     "layer_wait_ms": 110.55730143561959,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.986487675458193,
+     "wall_ms": 113.21408906951547,
+     "delta_ms": 86.22760139405727,
+     "ssd_io_ms": 99.76937482133508,
+     "h2d_launch_ms": 4.249923396855593,
+     "layer_wait_ms": 109.67605421319604,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 26.957604102790356,
+     "wall_ms": 115.8242872916162,
+     "delta_ms": 88.86668318882585,
+     "ssd_io_ms": 102.40545636042953,
+     "h2d_launch_ms": 4.2386166751384735,
+     "layer_wait_ms": 111.9921519421041,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.018459979444742,
+     "wall_ms": 115.13120261952281,
+     "delta_ms": 88.11274264007807,
+     "ssd_io_ms": 101.28168342635036,
+     "h2d_launch_ms": 4.3094586580991745,
+     "layer_wait_ms": 111.40422197058797,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 92,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 4,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.809051271528,
+     "wall_ms": 181.73193000257015,
+     "delta_ms": 17.922878731042147,
+     "ssd_io_ms": 64.83194697648287,
+     "h2d_launch_ms": 1.9695269875228405,
+     "layer_wait_ms": 68.59124545007944,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 163.96357398480177,
+     "wall_ms": 181.9389071315527,
+     "delta_ms": 17.975333146750927,
+     "ssd_io_ms": 65.06146071478724,
+     "h2d_launch_ms": 1.928840298205614,
+     "layer_wait_ms": 68.49981471896172,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.20118790119886,
+     "wall_ms": 182.0129407569766,
+     "delta_ms": 17.81175285577774,
+     "ssd_io_ms": 64.54509636387229,
+     "h2d_launch_ms": 1.9860132597386837,
+     "layer_wait_ms": 68.36458714678884,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.2912239767611,
+     "wall_ms": 181.84455716982484,
+     "delta_ms": 17.553333193063736,
+     "ssd_io_ms": 65.27471635490656,
+     "h2d_launch_ms": 1.924219075590372,
+     "layer_wait_ms": 68.9790602773428,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 93,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 2,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.058545034378767,
+     "wall_ms": 87.56853314116597,
+     "delta_ms": 60.509988106787205,
+     "ssd_io_ms": 65.98049169406295,
+     "h2d_launch_ms": 2.8422847390174866,
+     "layer_wait_ms": 73.38407170027494,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.079842053353786,
+     "wall_ms": 87.63110591098666,
+     "delta_ms": 60.551263857632875,
+     "ssd_io_ms": 66.03963067755103,
+     "h2d_launch_ms": 2.9564471915364265,
+     "layer_wait_ms": 73.58203176409006,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.051921002566814,
+     "wall_ms": 88.56396097689867,
+     "delta_ms": 61.512039974331856,
+     "ssd_io_ms": 67.20823468640447,
+     "h2d_launch_ms": 2.7192202396690845,
+     "layer_wait_ms": 74.49705107137561,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.06235321238637,
+     "wall_ms": 87.73127011954784,
+     "delta_ms": 60.668916907161474,
+     "ssd_io_ms": 66.07503537088633,
+     "h2d_launch_ms": 2.9449202120304108,
+     "layer_wait_ms": 73.61906534060836,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 94,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 4,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 27.009504847228527,
+     "wall_ms": 81.6754368133843,
+     "delta_ms": 54.66593196615577,
+     "ssd_io_ms": 66.0453480668366,
+     "h2d_launch_ms": 1.9482113420963287,
+     "layer_wait_ms": 72.08652794361115,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.006158139556646,
+     "wall_ms": 80.3435449488461,
+     "delta_ms": 53.337386809289455,
+     "ssd_io_ms": 64.75620064884424,
+     "h2d_launch_ms": 1.925269141793251,
+     "layer_wait_ms": 70.81762235611677,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.09922380745411,
+     "wall_ms": 81.52196137234569,
+     "delta_ms": 54.42273756489158,
+     "ssd_io_ms": 65.96359331160784,
+     "h2d_launch_ms": 1.8769390881061554,
+     "layer_wait_ms": 71.973389480263,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.062948793172836,
+     "wall_ms": 80.83960739895701,
+     "delta_ms": 53.77665860578418,
+     "ssd_io_ms": 65.39638014510274,
+     "h2d_launch_ms": 1.8837624229490757,
+     "layer_wait_ms": 71.25813979655504,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 95,
+   "regime": "A_compute_bound",
+   "mode": "dram_cache",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.4441313110292,
+     "wall_ms": 166.29710234701633,
+     "delta_ms": 1.8529710359871387,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.547204356640577,
+     "layer_wait_ms": 1.0411678813397884,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.87019509077072,
+     "wall_ms": 166.48629819974303,
+     "delta_ms": 1.616103108972311,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.504963755607605,
+     "layer_wait_ms": 1.1572674848139286,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.9834280833602,
+     "wall_ms": 166.5383530780673,
+     "delta_ms": 1.5549249947071075,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.5513249933719635,
+     "layer_wait_ms": 1.0886755771934986,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 165.0913772173226,
+     "wall_ms": 166.68084869161248,
+     "delta_ms": 1.589471474289894,
+     "ssd_io_ms": 0.0,
+     "h2d_launch_ms": 4.544659052044153,
+     "layer_wait_ms": 1.119833905249834,
+     "num_extents": 0,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 96,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 12,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.22596527263522,
+     "wall_ms": 170.96932791173458,
+     "delta_ms": 6.7433626390993595,
+     "ssd_io_ms": 76.75073342397809,
+     "h2d_launch_ms": 3.1373114325106144,
+     "layer_wait_ms": 81.60028513520956,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.64790189638734,
+     "wall_ms": 171.1335862055421,
+     "delta_ms": 6.485684309154749,
+     "ssd_io_ms": 76.49689959362149,
+     "h2d_launch_ms": 3.15410690382123,
+     "layer_wait_ms": 81.15661470219493,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.85028713941574,
+     "wall_ms": 171.26333573833108,
+     "delta_ms": 6.4130485989153385,
+     "ssd_io_ms": 76.04665728285909,
+     "h2d_launch_ms": 3.125603776425123,
+     "layer_wait_ms": 80.97388641908765,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 167.17903967946768,
+     "wall_ms": 170.82800902426243,
+     "delta_ms": 3.64896934479475,
+     "ssd_io_ms": 75.89133037254214,
+     "h2d_launch_ms": 3.183587919920683,
+     "layer_wait_ms": 80.78525215387344,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 97,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 16,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.81830675527453,
+     "wall_ms": 172.69578902050853,
+     "delta_ms": 8.877482265233994,
+     "ssd_io_ms": 81.05285931378603,
+     "h2d_launch_ms": 3.6089373752474785,
+     "layer_wait_ms": 89.53434834256768,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.4816012121737,
+     "wall_ms": 170.14457192271948,
+     "delta_ms": 5.662970710545778,
+     "ssd_io_ms": 79.93319118395448,
+     "h2d_launch_ms": 3.701428882777691,
+     "layer_wait_ms": 85.7186745852232,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.89334171637893,
+     "wall_ms": 172.75601718574762,
+     "delta_ms": 7.862675469368696,
+     "ssd_io_ms": 79.40850779414177,
+     "h2d_launch_ms": 3.505879081785679,
+     "layer_wait_ms": 84.89429065957665,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.86418806016445,
+     "wall_ms": 170.4715327359736,
+     "delta_ms": 5.607344675809145,
+     "ssd_io_ms": 79.29517002776265,
+     "h2d_launch_ms": 3.653443418443203,
+     "layer_wait_ms": 84.70563823357224,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 98,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 43,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 164.17508386075497,
+     "wall_ms": 167.56151663139462,
+     "delta_ms": 3.386432770639658,
+     "ssd_io_ms": 104.75350404158235,
+     "h2d_launch_ms": 4.412239883095026,
+     "layer_wait_ms": 112.23291512578726,
+     "num_extents": 125,
+     "background_write_bytes": 98304
+    },
+    {
+     "t0_ms": 164.85010227188468,
+     "wall_ms": 167.49224066734314,
+     "delta_ms": 2.64213839545846,
+     "ssd_io_ms": 106.14256141707301,
+     "h2d_launch_ms": 4.6339379623532295,
+     "layer_wait_ms": 113.97795332595706,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.53926917165518,
+     "wall_ms": 167.53991972655058,
+     "delta_ms": 3.000650554895401,
+     "ssd_io_ms": 104.51195109635592,
+     "h2d_launch_ms": 4.51735220849514,
+     "layer_wait_ms": 112.06003231927752,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 165.09974002838135,
+     "wall_ms": 170.9981826134026,
+     "delta_ms": 5.898442585021257,
+     "ssd_io_ms": 103.71759906411171,
+     "h2d_launch_ms": 4.44388622418046,
+     "layer_wait_ms": 110.76039588078856,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 99,
+   "regime": "B_io_bound",
+   "mode": "sync_layerwise",
+   "n": 16,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 26.997214648872614,
+     "wall_ms": 94.32033495977521,
+     "delta_ms": 67.3231203109026,
+     "ssd_io_ms": 80.54328383877873,
+     "h2d_launch_ms": 3.849300555884838,
+     "layer_wait_ms": 89.3354145810008,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.07498800009489,
+     "wall_ms": 94.61756702512503,
+     "delta_ms": 67.54257902503014,
+     "ssd_io_ms": 80.66727640107274,
+     "h2d_launch_ms": 3.865987528115511,
+     "layer_wait_ms": 89.53492809087038,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.0814117975533,
+     "wall_ms": 94.41981092095375,
+     "delta_ms": 67.33839912340045,
+     "ssd_io_ms": 80.6785156019032,
+     "h2d_launch_ms": 3.8635898381471634,
+     "layer_wait_ms": 89.35598423704505,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 27.106542140245438,
+     "wall_ms": 93.70259661227465,
+     "delta_ms": 66.59605447202921,
+     "ssd_io_ms": 79.94015980511904,
+     "h2d_launch_ms": 3.8147703744471073,
+     "layer_wait_ms": 88.63323926925659,
+     "num_extents": 125,
+     "background_write_bytes": 0
+    }
+   ]
+  },
+  {
+   "replicate": 4,
+   "position": 100,
+   "regime": "A_compute_bound",
+   "mode": "sync_layerwise",
+   "n": 2,
+   "disk_bytes": 441450496,
+   "trials": [
+    {
+     "t0_ms": 163.96991908550262,
+     "wall_ms": 202.38384511321783,
+     "delta_ms": 38.413926027715206,
+     "ssd_io_ms": 67.05331150442362,
+     "h2d_launch_ms": 3.2885242253541946,
+     "layer_wait_ms": 73.51050898432732,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.10988895222545,
+     "wall_ms": 201.9664030522108,
+     "delta_ms": 37.85651409998536,
+     "ssd_io_ms": 66.41971645876765,
+     "h2d_launch_ms": 2.8527798131108284,
+     "layer_wait_ms": 72.18342507258058,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.26688060164452,
+     "wall_ms": 201.7305949702859,
+     "delta_ms": 37.46371436864138,
+     "ssd_io_ms": 67.1510249376297,
+     "h2d_launch_ms": 2.815371844917536,
+     "layer_wait_ms": 72.90484011173248,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    },
+    {
+     "t0_ms": 164.27003033459187,
+     "wall_ms": 201.55797014012933,
+     "delta_ms": 37.28793980553746,
+     "ssd_io_ms": 66.52429141104221,
+     "h2d_launch_ms": 2.9132524505257607,
+     "layer_wait_ms": 72.41196418181062,
+     "num_extents": 250,
+     "background_write_bytes": 0
+    }
+   ]
+  }
+ ],
+ "complete": true
+}
