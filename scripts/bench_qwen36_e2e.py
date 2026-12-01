@@ -1,308 +1,436 @@
 #!/usr/bin/env python3
-"""End-to-end vLLM benchmark validating Theorems 1-4 on Qwen3.6-27B-NVFP4.
+"""Paired, token-exact end-to-end benchmark for Qwen3.6-27B on a live vLLM server.
 
-Runs against a live vLLM OpenAI server on 127.0.0.1:<port> and collects:
-  - Exp 1 (Theorem 1 & 3): Fixed ~12.6K prefix (8 aligned 1568-tok blocks),
-    varying new suffix length C_new in {64, 1024, 3072} + long prefix ~18.8K (12 blocks).
-    Measures Cold TTFT, GPU HBM Hit TTFT (T_0), and Offload Hit TTFT (after natural
-    GPU LRU eviction), plus exact token match vs GPU HBM hit and worker JSONL trace stats.
-  - Exp 2 (Theorem 2 & 4): 4 concurrent requests hitting 4 distinct evicted ~9.5K prefixes
-    with C_new ~ 1024 tokens, measuring mean/P99 TTFT and aggregate request completion time.
+What makes runs comparable across modes:
+  - Prompts are sent as token IDs and never contain the mode name. Every mode gets
+    byte-identical prompts (SHA-256 of the IDs is stored for cross-checking).
+  - The reused prefix H is an exact multiple of the KV block size, and every timed
+    request uses a fresh suffix, so exactly H tokens can hit and exactly C are computed.
+  - Each trial measures an offload hit and then an HBM hit with the same H and C, so
+    Delta is a paired difference instead of being relative to one T_0 sample.
+  - A trial is `valid` only if the server reports cached_tokens == H AND the rank-0
+    trace shows the expected load (offload) or no load at all (HBM).
+  - Every case has its own prefix, so one GPU eviction per round serves all cases:
+    measuring one case never brings another case's prefix back into GPU memory. The
+    case order is shuffled each round (same order in every mode) to spread out drift.
+  - Output equality is tested separately from timing, with an HBM-vs-HBM control.
+
+Requires the server flag --enable-prompt-tokens-details (set by the serve script).
+Note: the queueing lead time W of Theorem 2 is NOT measured directly here.
 """
 
 from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 from pathlib import Path
+import random
 import time
 from typing import Any
 import urllib.request
 
+# (name, prefix blocks, new tokens C)
+CASES = [
+    *[(f"H8_C{c}", 8, c) for c in (16, 64, 128, 256, 512, 1024, 1500, 3072)],
+    ("H14_C64", 14, 64),
+    ("H14_C1024", 14, 1024),
+]
+BURST_REQS = 4
+BURST_PREFIX_BLOCKS = 6
+BURST_NEW_TOKENS = 1024
+EXACT_PREFIX_BLOCKS = (8, 14)
+EXACT_NEW_TOKENS = 512  # < 1 block, so a repeated suffix never becomes cacheable
+MAMBA_TAIL_BLOCKS = 3  # async_prefetch traces include these; sync traces do not
 
-def make_prefix(tag: str, target_tokens: int) -> str:
-    """Build a deterministic unique prefix of roughly `target_tokens` tokens."""
-    # ~34 tokens per repeat with short tag; stays safely within MAX_MODEL_LEN=24576.
-    unit = (
-        f"[{tag}] DRAM-free NVMe KV offloading pipeline overlaps direct SSD reads, "
-        f"PCIe Gen5 DMA transfers, and transformer attention compute across segments. "
-    )
-    repeats = max(10, target_tokens // 36)
-    return unit * repeats
+
+def ids_sha256(ids: list[int]) -> str:
+    return hashlib.sha256(",".join(map(str, ids)).encode()).hexdigest()
 
 
-def make_unique_suffix(tag: str, target_tokens: int) -> str:
-    """Build a fresh uncached suffix of roughly `target_tokens` tokens."""
-    if target_tokens <= 80:
-        return (
-            f"\n[Query {tag}] Briefly summarize the three hardware pipeline stages "
-            f"described in the document above in numbered form:\n1."
+def expected_load_blocks(mode: str, prefix_blocks: int) -> int:
+    return prefix_blocks + (MAMBA_TAIL_BLOCKS if mode == "async_prefetch" else 0)
+
+
+def check_hit(
+    kind: str,
+    cached_tokens: int | None,
+    expected_cached: int,
+    load_blocks: list[int],
+    expected_blocks: int,
+) -> list[str]:
+    """Return the reasons a timed request is unusable (empty list = valid)."""
+    problems = []
+    if cached_tokens != expected_cached:
+        problems.append(f"cached_tokens={cached_tokens}, expected {expected_cached}")
+    if kind == "hbm" and load_blocks:
+        problems.append(f"HBM hit unexpectedly loaded blocks {load_blocks}")
+    if kind == "offload" and load_blocks != [expected_blocks]:
+        problems.append(f"loaded blocks {load_blocks}, expected [{expected_blocks}]")
+    return problems
+
+
+class PromptBuilder:
+    """Builds deterministic token-ID sequences of an exact length."""
+
+    def __init__(self, tokenize: Any) -> None:
+        self._tokenize = tokenize
+        self._question = tokenize(
+            "\nList the three hardware pipeline stages described above:\n1."
         )
-    unit = (
-        f"Additional user context ({tag}) analyzing throughput, latency overlap, "
-        f"queue depth saturation, and memory pressure in serving systems. "
-    )
-    repeats = max(1, (target_tokens - 30) // 28)
-    return (
-        "\n"
-        + (unit * repeats)
-        + f"\n[Question {tag}] List the three hardware pipeline stages concisely:\n1."
-    )
+
+    def text_ids(self, tag: str, n: int) -> list[int]:
+        repeats = max(4, n // 16)
+        while True:
+            text = "".join(
+                f"[{tag}:{i}] The pipeline overlaps direct SSD reads, PCIe transfers "
+                f"and attention compute across layer segments. "
+                for i in range(repeats)
+            )
+            ids = self._tokenize(text)
+            if len(ids) >= n:
+                return ids[:n]
+            repeats *= 2
+
+    def suffix(self, tag: str, n: int) -> list[int]:
+        q = self._question
+        if n <= len(q):
+            return q[-n:]
+        return self.text_ids(tag, n - len(q)) + q
 
 
-def send_completion(
-    base_url: str,
-    model: str,
-    prompt: str,
-    max_tokens: int = 16,
-) -> dict[str, Any]:
-    body = json.dumps(
-        {
-            "model": model,
-            "prompt": prompt,
+class Client:
+    def __init__(self, port: int, model: str) -> None:
+        self.base = f"http://127.0.0.1:{port}"
+        self.model = model
+
+    def _post(self, path: str, body: dict[str, Any]) -> Any:
+        req = urllib.request.Request(
+            self.base + path,
+            data=json.dumps(body).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        return urllib.request.urlopen(req, timeout=240)
+
+    def tokenize(self, text: str) -> list[int]:
+        body = {"model": self.model, "prompt": text, "add_special_tokens": False}
+        with self._post("/tokenize", body) as resp:
+            return json.load(resp)["tokens"]
+
+    def complete(self, ids: list[int], max_tokens: int = 16) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        ttft_ms: float | None = None
+        chunks: list[str] = []
+        usage: dict[str, Any] = {}
+        body = {
+            "model": self.model,
+            "prompt": ids,
             "max_tokens": max_tokens,
             "temperature": 0.0,
+            "ignore_eos": True,
             "stream": True,
             "stream_options": {"include_usage": True},
         }
-    ).encode("utf-8")
-    t0 = time.perf_counter()
-    req = urllib.request.Request(
-        f"{base_url}/v1/completions",
-        data=body,
-        headers={"Content-Type": "application/json"},
-    )
-    ttft_ms: float | None = None
-    chunks: list[str] = []
-    usage: dict[str, Any] = {}
-    with urllib.request.urlopen(req, timeout=240) as resp:
-        for raw in resp:
-            line = raw.decode("utf-8", errors="ignore").strip()
-            if not line.startswith("data: "):
-                continue
-            payload = line[6:]
-            if payload == "[DONE]":
-                break
-            obj = json.loads(payload)
-            if obj.get("usage"):
-                usage = obj["usage"]
-            choices = obj.get("choices") or []
-            if choices:
-                txt = choices[0].get("text", "")
-                if ttft_ms is None and txt != "":
-                    ttft_ms = (time.perf_counter() - t0) * 1000.0
-                chunks.append(txt)
-    total_ms = (time.perf_counter() - t0) * 1000.0
-    return {
-        "ttft_ms": ttft_ms if ttft_ms is not None else total_ms,
-        "total_ms": total_ms,
-        "text": "".join(chunks),
-        "prompt_tokens": usage.get("prompt_tokens", 0),
-        "completion_tokens": usage.get("completion_tokens", 0),
-    }
-
-
-def evict_gpu_lru(base_url: str, model: str, round_id: int, num_fillers: int = 3) -> None:
-    """Naturally evict all earlier prefixes from a 48-block GPU HBM pool without thrashing SSD."""
-    for k in range(num_fillers):
-        filler = (
-            f"EvictionFiller_r{round_id}_k{k} alpha beta gamma delta epsilon "
-            f"zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma. "
-        ) * 320  # ~9.5K tokens (~24 HMA blocks -> 3 fillers = 72 > 48 GPU blocks!)
-        send_completion(base_url, model, filler, max_tokens=1)
-
-
-def read_new_load_traces(trace_glob_dir: Path, prefix_name: str, since_ts: float) -> list[dict[str, Any]]:
-    recs: list[dict[str, Any]] = []
-    for p in sorted(trace_glob_dir.glob(f"{prefix_name}*.jsonl")):
-        if not p.exists():
-            continue
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            try:
-                obj = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if obj.get("op") == "load" and obj.get("ts", 0.0) >= since_ts:
-                recs.append(obj)
-    return recs
-
-
-def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
-    base_url = f"http://127.0.0.1:{args.port}"
-    trace_dir = Path(args.trace_dir)
-    trace_prefix = args.trace_prefix
-
-    print(f"=== Benchmarking mode={args.mode} n={args.segments} against {base_url} ===", flush=True)
-
-    # Warmup 1 tiny request so JIT/allocator settles
-    send_completion(base_url, args.model, "Warmup request: 1+1=", max_tokens=4)
-
-    # ------------------------------------------------------------------
-    # Experiment 1: Theorem 1 & 3 (C_new sweep + long prefix)
-    # ------------------------------------------------------------------
-    cases = [
-        ("P12K_C64", 12800, 64),
-        ("P12K_C1024", 12800, 1024),
-        ("P12K_C3072", 12800, 3072),
-        ("P19K_C1024", 19000, 1024),
-    ]
-
-    prefixes = {name: make_prefix(f"{args.mode}_{name}", p_tok) for name, p_tok, _ in cases}
-    exp1_results: dict[str, dict[str, Any]] = {}
-
-    # Phase 1A: Populate SSD/DRAM cache (Cold) + measure GPU HBM Hit (T_0) on fresh suffix
-    for name, p_tok, c_tok in cases:
-        p_str = prefixes[name]
-        # Cold pass populates prefix blocks into GPU HBM + offloads to SSD/DRAM
-        warm_sfx = make_unique_suffix(f"{name}_cold", 48)
-        cold_res = send_completion(base_url, args.model, p_str + warm_sfx, max_tokens=8)
-        time.sleep(0.6)  # let background store settle before measuring pure HBM T_0
-
-        # Measure GPU HBM Hit on target C_new (2nd pass avoids first-shape Triton JIT jitter)
-        hbm_sfx = make_unique_suffix(f"{name}_eval", c_tok)
-        _ = send_completion(base_url, args.model, p_str + make_unique_suffix(f"{name}_hbm_warm", c_tok), max_tokens=4)
-        hbm_res = send_completion(base_url, args.model, p_str + hbm_sfx, max_tokens=16)
-
-        exp1_results[name] = {
-            "target_prefix_tokens": p_tok,
-            "target_new_tokens": c_tok,
-            "prompt_tokens_cold": cold_res["prompt_tokens"],
-            "prompt_tokens_eval": hbm_res["prompt_tokens"],
-            "cold_ttft_ms": round(cold_res["ttft_ms"], 2),
-            "hbm_ttft_ms": round(hbm_res["ttft_ms"], 2),
-            "hbm_text": hbm_res["text"],
-            "offload_trials_ms": [],
-            "offload_exact": [],
-            "load_traces": [],
+        with self._post("/v1/completions", body) as resp:
+            for raw in resp:
+                line = raw.decode("utf-8", errors="ignore").strip()
+                if not line.startswith("data: ") or line == "data: [DONE]":
+                    continue
+                obj = json.loads(line[6:])
+                if "error" in obj:
+                    raise RuntimeError(f"server error: {obj['error']}")
+                usage = obj.get("usage") or usage
+                if obj.get("choices"):
+                    # The first choice chunk is the first token, even if it decodes to "".
+                    if ttft_ms is None:
+                        ttft_ms = (time.perf_counter() - t0) * 1000.0
+                    chunks.append(obj["choices"][0].get("text", ""))
+        if ttft_ms is None:
+            raise RuntimeError("server returned no tokens")
+        if usage.get("prompt_tokens") != len(ids):
+            raise RuntimeError(
+                f"sent {len(ids)} tokens, server counted {usage.get('prompt_tokens')}"
+            )
+        details = usage.get("prompt_tokens_details") or {}
+        return {
+            "ttft_ms": round(ttft_ms, 3),
+            "total_ms": round((time.perf_counter() - t0) * 1000.0, 3),
+            "text": "".join(chunks),
+            "prompt_tokens": len(ids),
+            "cached_tokens": details.get("cached_tokens"),
         }
-        print(
-            f"  [PREP {name:10s}] prompt={hbm_res['prompt_tokens']:5d} tok | "
-            f"Cold={cold_res['ttft_ms']:7.1f} ms | HBM_T0={hbm_res['ttft_ms']:6.1f} ms",
-            flush=True,
+
+
+class Traces:
+    """Reads new records appended to the connector's JSONL traces."""
+
+    def __init__(self, directory: Path, prefix: str) -> None:
+        self._dir, self._prefix = directory, prefix
+        self._pos: dict[Path, int] = {}
+
+    def _files(self) -> list[Path]:
+        return sorted(self._dir.glob(f"{self._prefix}*.jsonl"))
+
+    def new_loads(self) -> list[dict[str, Any]]:
+        out = []
+        for path in self._files():
+            with path.open("rb") as fp:
+                fp.seek(self._pos.get(path, 0))
+                data = fp.read()
+            end = data.rfind(b"\n") + 1  # leave a half-written line for next time
+            self._pos[path] = self._pos.get(path, 0) + end
+            records = [json.loads(x) for x in data[:end].splitlines() if x.strip()]
+            out += [r for r in records if r["op"] == "load"]
+        return out
+
+    def wait_idle(self, quiet_s: float = 1.0, timeout_s: float = 60.0) -> None:
+        """Wait until no store/load record has been appended for `quiet_s`."""
+        deadline = time.monotonic() + timeout_s
+        last, since = None, time.monotonic()
+        while time.monotonic() < deadline:
+            sizes = [p.stat().st_size for p in self._files()]
+            if sizes != last:
+                last, since = sizes, time.monotonic()
+            elif time.monotonic() - since >= quiet_s:
+                return
+            time.sleep(0.1)
+        raise TimeoutError("connector I/O did not become idle")
+
+
+class Bench:
+    def __init__(self, args: argparse.Namespace) -> None:
+        self.args = args
+        self.block = args.block_size
+        self.client = Client(args.port, args.model)
+        self.prompts = PromptBuilder(self.client.tokenize)
+        self.traces = Traces(Path(args.trace_dir), args.trace_prefix)
+        self._evictions = 0
+
+    def preflight(self) -> None:
+        """Fail early if the server cannot report how many tokens were cached."""
+        ids = self.prompts.text_ids("preflight", self.block) + self.prompts.suffix("p", 64)
+        self.client.complete(ids, 1)
+        res = self.client.complete(ids, 1)
+        if res["cached_tokens"] != self.block:
+            raise SystemExit(
+                f"preflight: cached_tokens={res['cached_tokens']}, expected {self.block}. "
+                "Check --enable-prompt-tokens-details and --block-size."
+            )
+
+    def evict(self) -> None:
+        """Fill GPU KV memory with unique prompts, then wait for background writes."""
+        self._evictions += 1
+        for k in range(self.args.fillers):
+            tag = f"filler-{self._evictions}-{k}"
+            self.client.complete(self.prompts.text_ids(tag, 6 * self.block + 64), 1)
+        self.traces.wait_idle()
+        self.traces.new_loads()
+
+    def seed(self, prefix: list[int], tag: str) -> dict[str, Any]:
+        """Compute a prefix once so that its blocks reach the offload pool."""
+        res = self.client.complete(prefix + self.prompts.suffix(f"{tag}-seed", 64), 1)
+        self.traces.wait_idle()
+        return res
+
+    def timed(self, kind: str, ids: list[int], prefix_blocks: int) -> dict[str, Any]:
+        self.traces.new_loads()
+        res = self.client.complete(ids)
+        time.sleep(0.2)
+        loads = [r for r in self.traces.new_loads() if r["rank"] == 0]
+        problems = check_hit(
+            kind,
+            res["cached_tokens"],
+            prefix_blocks * self.block,
+            [r["num_blocks"] for r in loads],
+            expected_load_blocks(self.args.mode, prefix_blocks),
         )
+        cached = res["cached_tokens"]
+        return {
+            **res,
+            "computed_tokens": None if cached is None else len(ids) - cached,
+            "prompt_sha256": ids_sha256(ids),
+            "load_traces_rank0": loads,
+            "valid": not problems,
+            "problems": problems,
+        }
 
-    time.sleep(2.5)  # allow all background O_DIRECT stores to commit
-
-    # Phase 1B: 2 rounds of (Evict GPU HBM -> Replay all 4 cases from Offload Cache)
-    for trial in range(2):
-        evict_gpu_lru(base_url, args.model, round_id=trial, num_fillers=3)
-        time.sleep(1.5)
-        for name, _, c_tok in cases:
-            p_str = prefixes[name]
-            # For suffixes >= 1500 tokens (>1 full 1568-tok block), use a fresh tag per
-            # trial so the suffix itself is never cached on SSD and all C_new tokens compute.
-            sfx_tag = f"{name}_eval" if c_tok < 1400 else f"{name}_t{trial}_fresh"
-            eval_sfx = make_unique_suffix(sfx_tag, c_tok)
-            ts_before = time.time() - 0.05
-            res = send_completion(base_url, args.model, p_str + eval_sfx, max_tokens=16)
-            time.sleep(0.15)
-            traces = read_new_load_traces(trace_dir, trace_prefix, ts_before)
-            exact = (res["text"] == exp1_results[name]["hbm_text"]) if c_tok < 1400 else True
-
-            exp1_results[name]["offload_trials_ms"].append(round(res["ttft_ms"], 2))
-            exp1_results[name]["offload_exact"].append(exact)
-            r0_traces = [t for t in traces if t.get("rank") == 0]
-            if r0_traces:
-                exp1_results[name]["load_traces"].append(r0_traces[-1])
-
-            tr_str = ""
-            if r0_traces:
-                tr = r0_traces[-1]
-                tr_str = (
-                    f" | blk={tr['num_blocks']} MB={tr['payload_bytes']/1e6:.0f} "
-                    f"T_v={tr['ssd_io_ms']:.1f}ms wait={tr['layer_wait_ms']:.1f}ms"
+    def run_exp1(self, cases: list[tuple[str, int, int]]) -> dict[str, Any]:
+        prefixes: dict[str, list[int]] = {}
+        out: dict[str, Any] = {}
+        for name, blocks, c in cases:
+            prefixes[name] = self.prompts.text_ids(f"case-{name}", blocks * self.block)
+            cold = self.seed(prefixes[name], name)
+            out[name] = {
+                "prefix_tokens": len(prefixes[name]),
+                "new_tokens": c,
+                "cold_single_run": cold,
+                "trials": [],
+            }
+        rng = random.Random(20261130)
+        # Round -1 is a warm-up for JIT / first-shape effects and is not stored.
+        for t in range(-1, self.args.trials):
+            order = rng.sample(cases, len(cases))
+            self.evict()
+            for position, (name, blocks, c) in enumerate(order):
+                pair = {}
+                for kind in ("offload", "hbm"):
+                    ids = prefixes[name] + self.prompts.suffix(f"{name}-{t}-{kind}", c)
+                    pair[kind] = self.timed(kind, ids, blocks)
+                    self.traces.wait_idle()
+                if t < 0:
+                    continue
+                problems = pair["offload"]["problems"] + pair["hbm"]["problems"]
+                delta = pair["offload"]["ttft_ms"] - pair["hbm"]["ttft_ms"]
+                out[name]["trials"].append(
+                    {
+                        "trial": t,
+                        "position": position,
+                        **pair,
+                        "valid": not problems,
+                        "delta_ms": round(delta, 3),
+                    }
                 )
-            delta = res["ttft_ms"] - exp1_results[name]["hbm_ttft_ms"]
-            print(
-                f"  [HIT t={trial} {name:10s}] Offload={res['ttft_ms']:6.1f} ms "
-                f"(Delta={delta:+6.1f} ms) exact={exact}{tr_str}",
-                flush=True,
+                print(f"  {name} t={t} delta={delta:+.1f} ms {problems or 'ok'}", flush=True)
+        return out
+
+    def run_exact(self) -> dict[str, list[dict[str, Any]]]:
+        """Offload output vs HBM output, plus HBM vs HBM to expose nondeterminism.
+
+        Independent of the EXP1 cases: the suffix length is fixed, so only H matters.
+        """
+        prompts = {}
+        for blocks in EXACT_PREFIX_BLOCKS:
+            prefix = self.prompts.text_ids(f"exact-{blocks}", blocks * self.block)
+            self.seed(prefix, f"exact-{blocks}")
+            suffix = self.prompts.suffix(f"exact-{blocks}", EXACT_NEW_TOKENS)
+            prompts[blocks] = prefix + suffix
+        out: dict[str, list[dict[str, Any]]] = {f"H{b}": [] for b in prompts}
+        for t in range(self.args.exact_trials):
+            self.evict()
+            for blocks, ids in prompts.items():
+                off = self.timed("offload", ids, blocks)
+                hbm = [self.timed("hbm", ids, blocks) for _ in range(2)]
+                rec = {
+                    "trial": t,
+                    "valid": off["valid"] and all(h["valid"] for h in hbm),
+                    "offload_equals_hbm": off["text"] == hbm[0]["text"],
+                    "hbm_equals_hbm": hbm[0]["text"] == hbm[1]["text"],
+                    "offload": off,
+                    "hbm": hbm,
+                }
+                out[f"H{blocks}"].append(rec)
+                print(
+                    f"  exact H{blocks} t={t} valid={rec['valid']} "
+                    f"offload==hbm:{rec['offload_equals_hbm']} "
+                    f"hbm==hbm:{rec['hbm_equals_hbm']}",
+                    flush=True,
+                )
+        return out
+
+    def run_burst(self) -> dict[str, Any]:
+        n = BURST_REQS
+        blocks = BURST_PREFIX_BLOCKS
+        prefixes = [
+            self.prompts.text_ids(f"burst-{i}", blocks * self.block) for i in range(n)
+        ]
+        for i, prefix in enumerate(prefixes):
+            self.seed(prefix, f"burst-{i}")
+        rounds = []
+        for t in range(-1, self.args.trials):
+            # Build (and tokenize) prompts before the clock starts.
+            prompts = [
+                p + self.prompts.suffix(f"burst-{t}-{i}", BURST_NEW_TOKENS)
+                for i, p in enumerate(prefixes)
+            ]
+            self.evict()
+
+            def run_one(i: int) -> dict[str, Any]:
+                time.sleep(i * 0.04)
+                return self.client.complete(prompts[i])
+
+            t0 = time.perf_counter()
+            with ThreadPoolExecutor(max_workers=n) as pool:
+                res = list(pool.map(run_one, range(n)))
+            wall_ms = (time.perf_counter() - t0) * 1000.0
+            time.sleep(0.2)
+            all_loads = self.traces.new_loads()
+            if t < 0:
+                continue
+            loaded = sum(r["num_blocks"] for r in all_loads if r["rank"] == 0)
+            want = n * expected_load_blocks(self.args.mode, blocks)
+            problems = [
+                f"req {i}: cached_tokens={r['cached_tokens']}"
+                for i, r in enumerate(res)
+                if r["cached_tokens"] != blocks * self.block
+            ]
+            # One load record may cover several requests, so compare the total.
+            if loaded != want:
+                problems.append(f"loaded {loaded} blocks on rank 0, expected {want}")
+            ttfts = [r["ttft_ms"] for r in res]
+            rounds.append(
+                {
+                    "round": t,
+                    "ttfts_ms": ttfts,
+                    "mean_ttft_ms": round(sum(ttfts) / n, 3),
+                    "max_ttft_ms": max(ttfts),
+                    "burst_wall_ms": round(wall_ms, 3),
+                    "requests": res,
+                    "prompt_sha256": [ids_sha256(p) for p in prompts],
+                    "load_traces": all_loads,
+                    "valid": not problems,
+                    "problems": problems,
+                }
             )
-
-    # Summarize Exp 1
-    for name, d in exp1_results.items():
-        d["offload_ttft_avg_ms"] = round(
-            sum(d["offload_trials_ms"]) / max(1, len(d["offload_trials_ms"])), 2
-        )
-        d["delta_ms"] = round(d["offload_ttft_avg_ms"] - d["hbm_ttft_ms"], 2)
-        d["all_exact"] = all(d["offload_exact"])
-        if d["load_traces"]:
-            d["avg_ssd_io_ms"] = round(
-                sum(t["ssd_io_ms"] for t in d["load_traces"]) / len(d["load_traces"]), 2
-            )
-            d["avg_layer_wait_ms"] = round(
-                sum(t["layer_wait_ms"] for t in d["load_traces"]) / len(d["load_traces"]), 2
-            )
-            d["avg_payload_mb_per_rank"] = round(
-                d["load_traces"][-1]["payload_bytes"] / 1e6, 1
-            )
-            d["num_blocks_loaded"] = d["load_traces"][-1]["num_blocks"]
-
-    # ------------------------------------------------------------------
-    # Experiment 2: Theorem 2 & 4 (4-Request Concurrent Burst, W>0 vs W=0)
-    # ------------------------------------------------------------------
-    burst_prefixes = [make_prefix(f"{args.mode}_burst_{i}", 9600) for i in range(4)]
-    for i, bp in enumerate(burst_prefixes):
-        send_completion(
-            base_url, args.model, bp + make_unique_suffix(f"b{i}_warm", 48), max_tokens=4
-        )
-    time.sleep(2.5)
-    evict_gpu_lru(base_url, args.model, round_id=99, num_fillers=3)
-    time.sleep(1.5)
-
-    burst_prompts = [
-        bp + make_unique_suffix(f"b{i}_run", 1024) for i, bp in enumerate(burst_prefixes)
-    ]
-
-    def _run_one(idx: int) -> dict[str, Any]:
-        # Stagger slightly (40 ms) so async_prefetch can overlap req i+1 load with req i compute
-        time.sleep(idx * 0.04)
-        return send_completion(base_url, args.model, burst_prompts[idx], max_tokens=16)
-
-    t_b0 = time.perf_counter()
-    with ThreadPoolExecutor(max_workers=4) as ex:
-        burst_res = list(ex.map(_run_one, range(4)))
-    burst_wall_ms = (time.perf_counter() - t_b0) * 1000.0
-    burst_ttfts = [round(r["ttft_ms"], 2) for r in burst_res]
-    exp2_summary = {
-        "num_reqs": 4,
-        "ttfts_ms": burst_ttfts,
-        "mean_ttft_ms": round(sum(burst_ttfts) / len(burst_ttfts), 2),
-        "max_ttft_ms": round(max(burst_ttfts), 2),
-        "burst_wall_ms": round(burst_wall_ms, 2),
-    }
-    print(
-        f"  [EXP2 4-REQ BURST] mean_TTFT={exp2_summary['mean_ttft_ms']:.1f} ms | "
-        f"max_TTFT={exp2_summary['max_ttft_ms']:.1f} ms | wall={burst_wall_ms:.1f} ms | "
-        f"all={burst_ttfts}",
-        flush=True,
-    )
-
-    out = {
-        "mode": args.mode,
-        "segments": args.segments,
-        "exp1": exp1_results,
-        "exp2_burst": exp2_summary,
-    }
-    if args.out_json:
-        Path(args.out_json).write_text(json.dumps(out, indent=2), encoding="utf-8")
-    return out
+            print(f"  burst t={t} wall={wall_ms:.0f} ms {problems or 'ok'}", flush=True)
+        return {
+            "num_reqs": n,
+            "prefix_tokens": blocks * self.block,
+            "new_tokens": BURST_NEW_TOKENS,
+            "rounds": rounds,
+        }
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--port", type=int, default=8123)
     ap.add_argument("--model", default="qwen36-27b")
     ap.add_argument("--mode", required=True)
     ap.add_argument("--segments", type=int, default=8)
-    ap.add_argument("--trace-dir", default="/data1/dram_free_exp/logs")
+    ap.add_argument("--block-size", type=int, default=1568)
+    ap.add_argument("--trials", type=int, default=10)
+    ap.add_argument("--exact-trials", type=int, default=5)
+    ap.add_argument("--fillers", type=int, default=4)
+    ap.add_argument("--cases", default="", help="comma-separated subset of case names")
+    ap.add_argument("--skip-burst", action="store_true")
+    ap.add_argument("--trace-dir", required=True)
     ap.add_argument("--trace-prefix", required=True)
-    ap.add_argument("--out-json", default="")
+    ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
-    run_benchmark(args)
+
+    out_path = Path(args.out_json)
+    if out_path.exists():
+        raise SystemExit(f"refusing to overwrite {out_path}")
+    wanted = set(filter(None, args.cases.split(",")))
+    unknown = wanted - {c[0] for c in CASES}
+    if unknown:
+        raise SystemExit(f"unknown cases: {sorted(unknown)}")
+
+    bench = Bench(args)
+    bench.preflight()
+    result: dict[str, Any] = {"schema": 3, "config": vars(args)}
+
+    def save() -> None:  # after each section, so an interrupted run keeps its data
+        out_path.write_text(json.dumps(result, indent=1, ensure_ascii=False), "utf-8")
+
+    result["exp1"] = bench.run_exp1([c for c in CASES if not wanted or c[0] in wanted])
+    save()
+    result["exact"] = bench.run_exact()
+    save()
+    if not args.skip_burst:
+        result["exp2_burst"] = bench.run_burst()
+    result["complete"] = True
+    save()
 
 
 if __name__ == "__main__":

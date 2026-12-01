@@ -8,7 +8,9 @@ import os
 import tempfile
 import time
 import unittest
+from unittest import mock
 
+from dram_free_ssd import pipeline_backend
 from dram_free_ssd.pipeline_backend import DramFreePipelineBackend
 from dram_free_ssd.scheduler import StandaloneLRUDiskIndex
 
@@ -68,7 +70,14 @@ def _try_odirect_flag(tmpdir: str) -> bool:
 
 
 class TestPipelineAndConnector(unittest.TestCase):
-    def _run_roundtrip_for_mode(self, mode: str, use_cuda: bool = False) -> None:
+    def _run_roundtrip_for_mode(
+        self,
+        mode: str,
+        use_cuda: bool = False,
+        src_gpu_blocks: tuple[int, ...] = (2, 5, 6, 7, 11, 12),
+        disk_slots: tuple[int, ...] = (10, 11, 12, 13, 20, 21),  # contiguous + gap
+        dst_gpu_blocks: tuple[int, ...] = (15, 16, 17, 18, 19, 20),
+    ) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             use_odirect = _try_odirect_flag(tmpdir)
             num_blocks = 24
@@ -93,10 +102,6 @@ class TestPipelineAndConnector(unittest.TestCase):
                 explicit_num_slots=64,
             )
             try:
-                src_gpu_blocks = [2, 5, 6, 7, 11, 12]
-                disk_slots = [10, 11, 12, 13, 20, 21]  # Mixed contiguous + gap!
-                dst_gpu_blocks = [15, 16, 17, 18, 19, 20]
-
                 # Populate source GPU blocks with random bytes.
                 expected: dict[str, list[bytes]] = {}
                 for name, t in caches.items():
@@ -205,6 +210,50 @@ class TestPipelineAndConnector(unittest.TestCase):
         for mode in ("sync_layerwise", "sync_bulk", "async_prefetch", "dram_cache"):
             with self.subTest(mode=mode):
                 self._run_roundtrip_for_mode(mode, use_cuda=True)
+
+    # Scattered and out of order, like block IDs after real LRU eviction.
+    SCATTERED = dict(
+        src_gpu_blocks=(9, 2, 14, 5, 0, 11),
+        disk_slots=(40, 3, 17, 4, 62, 21),
+        dst_gpu_blocks=(23, 1, 16, 8, 19, 6),
+    )
+
+    def test_dram_cache_scattered_blocks_cpu(self) -> None:
+        self._run_roundtrip_for_mode("dram_cache", **self.SCATTERED)
+
+    @unittest.skipUnless(HAS_CUDA, "CUDA GPU not available in local sandbox")
+    def test_all_modes_scattered_blocks_cuda(self) -> None:
+        for mode in ("sync_layerwise", "sync_bulk", "async_prefetch", "dram_cache"):
+            with self.subTest(mode=mode):
+                self._run_roundtrip_for_mode(mode, use_cuda=True, **self.SCATTERED)
+
+    def test_sync_loads_wait_for_compute_stream_before_copy(self) -> None:
+        calls = mock.MagicMock()
+        backend = object.__new__(DramFreePipelineBackend)
+        backend.use_cuda = True
+        backend.device = "cuda:0"
+        backend.load_stream = calls.load_stream
+        backend.layout = mock.Mock(num_segments=2)
+        backend._load_q = calls.queue
+        backend._execute_load_segments = calls.copy
+        calls.copy.return_value = (0.0, 0.0, 0, 0, 0, None)
+
+        with mock.patch.object(pipeline_backend, "torch", mock.MagicMock()):
+            backend.load_blocks_blocking([1], [2])
+            backend.start_sync_load(["r"], [1], [2])
+            backend.submit_async_load(0, ["r"], [1], [2])
+
+        order = [c[0] for c in calls.mock_calls]
+        self.assertEqual(
+            order,
+            [
+                "load_stream.wait_event",
+                "copy",
+                "load_stream.wait_event",
+                "queue.put",
+                "queue.put",  # async prefetch deliberately has no wait
+            ],
+        )
 
     def test_theorem1_layerwise_overlap_beats_bulk(self) -> None:
         """Directly verify Theorem 1: Delta(n) << Delta(1) when alpha <= 1!

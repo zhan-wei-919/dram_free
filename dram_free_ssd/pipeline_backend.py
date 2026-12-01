@@ -736,6 +736,19 @@ class DramFreePipelineBackend:
     # Public Load APIs
     # ------------------------------------------------------------------
 
+    def _order_load_after_compute(self) -> None:
+        """Make load_stream wait for work already queued on the caller's stream.
+
+        Must run on the thread that owns the compute stream, before any H2D copy is
+        queued. Without it, a fast (dram_cache) copy could race earlier writes to the
+        same KV/Mamba blocks. Only the synchronous paths use this: an async prefetch
+        is meant to overlap the forward pass of other requests.
+        """
+        if self.use_cuda and torch is not None:
+            ev = torch.cuda.Event()
+            ev.record(torch.cuda.current_stream(self.device))
+            self.load_stream.wait_event(ev)
+
     def load_blocks_blocking(
         self,
         disk_slots: Sequence[int],
@@ -749,6 +762,7 @@ class DramFreePipelineBackend:
         """
         if not disk_slots:
             return
+        self._order_load_after_compute()
         _, _, _, _, _, last_ev = self._execute_load_segments(
             disk_slots=disk_slots,
             gpu_blocks=gpu_blocks,
@@ -772,6 +786,7 @@ class DramFreePipelineBackend:
             n_segments=self.layout.num_segments,
             start_ts=time.perf_counter(),
         )
+        self._order_load_after_compute()
         self._active_sync_load = handle
         self._load_q.put(("sync", handle))
         return handle
