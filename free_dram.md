@@ -40,7 +40,7 @@
 
 $$
  H^* = \frac{a}{c},\qquad C_\infty = \frac{b}{c,\min(u,v)}
- $$
+$$
 
 ### 1.2 假设
 
@@ -61,7 +61,7 @@ $$
 
 $$
  T_{\text{comp}} = \sum_{i=1}^{C}\big(a + c,(H + i)\big) \approx aC + cCH + \tfrac{c}{2}C^2 = cC\Big(H + H^* + \tfrac{C}{2}\Big)
- $$
+$$
 
 ### 2.2 加载时间
 
@@ -69,13 +69,13 @@ $$
 
 $$
  T_v = \frac{\varphi H b}{v},\qquad T_u = \frac{\varphi H b}{u}
- $$
+$$
 
 ### 2.3 无量纲比值
 
 $$
  \alpha = \frac{T_v}{T_{\text{comp}}},\qquad \beta = \frac{T_u}{T_{\text{comp}}}
- $$
+$$
 
 $\alpha$ 是"SSD 读这次请求所需的时间"与"GPU 算这次请求所需的时间"之比，$\beta$ 是 PCIe 的对应比值。
 
@@ -89,19 +89,19 @@ $\alpha$ 是"SSD 读这次请求所需的时间"与"GPU 算这次请求所需的
 
 $$
  s_1 = \frac{T_v}{n},\qquad s_2 = \frac{T_u}{n},\qquad s_3 = \frac{T_{\text{comp}}}{n}
- $$
+$$
 
 记 $e_{j,i}$ 为第 $i$ 段在第 $j$ 道工序的完成时间。由 (A2)(A3)：
 
 $$
  e_{j,i} = s_j + \max\big(e_{j-1,i},\ e_{j,i-1}\big),\qquad e_{0,i} = e_{j,0} = 0
- $$
+$$
 
 ### 3.2 引理（流水车间完成时间）
 
 $$
  T(n) = e_{3,n} = \sum_{j=1}^{3}s_j + (n-1)\max_j s_j
- $$
+$$
 
 **证明**：把每个 $(j,i)$ 看成权重为 $s_j$ 的节点，从 $(j-1,i)$ 和 $(j,i-1)$ 各连一条边到 $(j,i)$。由递推式，$e_{3,n}$ 等于从 $(1,1)$ 到 $(3,n)$ 的最长路径权重。
 
@@ -113,7 +113,7 @@ $$
 
 $$
  \boxed{\ \frac{\Delta(n)}{T_0} = \frac{\alpha+\beta}{n} + \frac{n-1}{n}\Big(\max(\alpha,\beta,1) - 1\Big)\ }
- $$
+$$
 
 第一项是灌满流水线的开销，第二项是瓶颈错配的开销。
 
@@ -129,7 +129,7 @@ $$
 
 $$
  \boxed{\ \Delta(n, W) = \big(\Delta(n) - W\big)^{+}\ }
- $$
+$$
 
 **证明**：加载工序整体平移 $-W$，并加一个虚拟起点约束"计算不早于 0"。这时最长路径只有两类：一类从虚拟起点出发、只走计算工序，长度 $T_0$；另一类从 $(1,1)$ 出发，长度 $T(n) - W$。所以 $T = \max(T_0,\ T(n) - W)$。$\blacksquare$
 
@@ -146,13 +146,13 @@ $$
 $$
  \alpha = \frac{\varphi H b / v}{cC\big(H + H^* + \frac{C}{2}\big)}
  = \frac{b}{cv}\cdot\frac{1}{C}\cdot\varphi\cdot\frac{H}{H + H^* + \frac{C}{2}}
- $$
+$$
 
 $\beta$ 的形式完全相同，只是把 $v$ 换成 $u$。两者取较紧的那个，就是把带宽换成 $\min(u,v)$：
 
 $$
  \boxed{\ \max(\alpha,\beta) = \frac{C_\infty}{C}\cdot\varphi\cdot\frac{H}{H + H^* + \frac{C}{2}}\ }
- $$
+$$
 
 ### 4.2 定理三（能藏住的条件）
 
@@ -160,26 +160,26 @@ $$
  \max(\alpha,\beta) \le 1
  \iff
  \tfrac{1}{2}C^2 + (H + H^*),C - \varphi,C_\infty H \ \ge\ 0
- $$
+$$
 
 解这个关于 $C$ 的二次不等式：
 
 $$
  C \ \ge\ C_{\min} = \sqrt{(H+H^*)^2 + 2\varphi C_\infty H}\ -\ (H+H^*)
- $$
+$$
 
 当 $C \ll H$ 时（agent 场景的典型情况）：
 
 $$
  \boxed{\ C_{\min} \approx C_\infty\cdot\varphi\cdot\frac{H}{H+H^*}\ }
- $$
+$$
 
 ### 4.3 $C_\infty$ 的物理含义
 
 $$
  C_\infty = \frac{b/\min(u,v)}{c}
  = \frac{\text{读进一个历史 token 的 KV 所需时间}}{\text{一个新 token 对一个历史 token 做注意力所需时间}}
- $$
+$$
 
 每个历史 token 只需读进来一次，但要被 $C$ 个新 token 各看一遍。只要 $C$ 次"看"的总时间不少于"读"的时间，加载就能被藏住。
 
@@ -191,7 +191,7 @@ $$
 
 $$
  \frac{\partial}{\partial H}\Big(\frac{H}{H+H^*}\Big) = \frac{H^*}{(H+H^*)^2} > 0
- $$
+$$
 
 $C_{\min}$ 随 $H$ 单调上升，但有上界 $\varphi C_\infty$。前缀长度的影响是饱和的。
 
@@ -201,7 +201,7 @@ $C_{\min}$ 随 $H$ 单调上升，但有上界 $\varphi C_\infty$。前缀长度
 
 $$
  \max(\alpha,\beta) \approx \frac{\varphi,C_\infty}{(1-h),P}
- $$
+$$
 
 命中率本身不出现在判据里，它通过 $C$ 起作用；而 $\varphi$（前缀里有多少要从 SSD 读）是直接的乘数。
 
@@ -222,13 +222,13 @@ $$
  \frac{T_v}{n} + \tau \le \frac{T_{\text{comp}}}{n}
  \iff
  n \ \le\ n_{\max} = \frac{(1-\alpha),T_{\text{comp}}}{\tau}
- $$
+$$
 
 换成每段新算的 KV 量 $m = Cb/n$，就是：
 
 $$
  m \ \ge\ m_{\min} = \frac{Cb,\tau}{(1-\alpha),T_{\text{comp}}}
- $$
+$$
 
 这时残余延迟约为 $\dfrac{T_v + T_u}{n} + \tau + \tau_u$，在 $n^* = \min(n_{\max}, L)$ 处取得最小。$\alpha$ 越接近 1，$n_{\max}$ 越小，越不能切细。也就是说，$m$ 只在考虑固定开销时才以下界的形式进入条件，"能不能藏住"本身与 $m$ 无关。
 
@@ -244,7 +244,7 @@ $$
  \rho_{\text{SSD}} = \frac{\sum_j \varphi_j H_j,b/v\ +\ \sum_j C_j,b/v_w}{\sum_j T_{\text{comp},j}},
  \qquad
  \rho_{\text{PCIe}} = \frac{\sum_j \varphi_j H_j,b/u}{\sum_j T_{\text{comp},j}}
- $$
+$$
 
 分子里，读的部分来自 SSD 命中，写的部分来自每个新算的 token 都要落盘一次（暂不计检查点）。
 
@@ -256,13 +256,13 @@ $$
  \bar C_H = \frac{\mathbb{E}[CH]}{\mathbb{E}[H]},\qquad
  \bar H_C = \frac{\mathbb{E}[CH]}{\mathbb{E}[C]},\qquad
  \bar\varphi = \frac{\mathbb{E}[\varphi H]}{\mathbb{E}[H]}
- $$
+$$
 
 再记 $C^{(w)}_\infty = \dfrac{b}{c,v_w}$，得到：
 
 $$
  \boxed{\ \rho_{\text{SSD}} \approx \frac{\bar\varphi,C_\infty}{\bar C_H} + \frac{C^{(w)}_\infty}{\bar H_C} < 1\ }
- $$
+$$
 
 读的那一项取决于新 token 数（按前缀长度加权），写的那一项随前缀变长而变小：每个新 token 只写一次，但它的计算量随前缀线性增长。
 
@@ -274,7 +274,7 @@ $$
 
 $$
  \mathbb{E}[S] \approx s\left(1 + \frac{\rho}{1-\rho}\cdot\frac{c_a^2 + c_s^2}{2}\right)
- $$
+$$
 
 其中 $s$ 是没有排队时的加载时间，$c_a$、$c_s$ 分别是到达间隔和服务时间的变异系数。再结合定理二，每个请求的延迟是 $\Delta_j = (S_j - W_j)^+$。因为 $\frac{\rho}{1-\rho}$ 在 $\rho \to 1$ 时发散，所以 $\rho < 1$ 只是必要条件，实际部署还要留出余量。
 
@@ -287,8 +287,8 @@ $$
 记 $A(s,t)$ 为时间段 $(s, t]$ 内产出的字节数，$c_w = v_w(1 - \rho_{\text{read}})$ 为扣除读之后 SSD 剩余的写能力（$\rho_{\text{read}}$ 是 $\rho_{\text{SSD}}$ 里读的那一项）。缓冲占用满足 Reich 公式：
 
 $$
- B(t) = \sup_{s\le t}\big{A(s,t) - c_w,(t-s)\big}
- $$
+B(t) = \sup_{s \le t} {A(s,t) - c_w,(t-s)}
+$$
 
 需要 $B_{\max} \ge \sup_t B(t)$。如果以峰值 $k_p > c_w$ 持续 $\theta$ 秒，就需要 $B_{\max} \ge (k_p - c_w),\theta$。
 
@@ -298,7 +298,7 @@ $$
 
 $$
  T_{\text{ret}} = \frac{C_{\text{pool}}}{k_w}
- $$
+$$
 
 一段前缀从 SSD 命中，需要它已经被显存淘汰、但还留在池子里，也就是复用间隔 $\delta t$ 满足 $T_{\text{GPU}} < \delta t < T_{\text{ret}}$。所以 $\varphi$ 是 $C_{\text{pool}}$ 的函数，不能随意设定。磨损方面：
 
@@ -306,50 +306,7 @@ $$
  \text{DWPD} = \frac{86400,k_w}{C_{\text{drive}}}
  \ \overset{C_{\text{pool}} = C_{\text{drive}}}{=}\
  \frac{24\ \text{h}}{T_{\text{ret}}}
- $$
+$$
 
 ------
-
-## 8. 数值核对
-
-### 8.1 参数
-
-除了硬件规格，其余参数都是我的假设，文章没有给出：
-
-- 硬件：7450 PRO 单块顺序读 6.8 GB/s、顺序写 5.3 GB/s，两块合计 $v = 13.6$、$v_w = 10.6$ GB/s；$u \approx 50$ GB/s（我的估计）。
-- 算力：MI355X 的 BF16 稠密算力为 2,516 TFLOP/s，8 卡按 40% 有效利用率算，约 8 PFLOP/s。
-- 模型：假设 24 层 MLA 沿用 Kimi K2 的配置（64 头，潜在维度 512 加 RoPE 64，KV 用 BF16），则 $b \approx 27.6$ KB/token。每对的注意力计算量，吸收写法约 3.3 MFLOP，不吸收写法约 1.0 MFLOP，对应 $c \approx 0.41$ ns 或 $0.125$ ns。按约 32B 激活参数估算 $a \approx 64$ GFLOP，约 8 μs。
-
-### 8.2 特征量
-
-|                           | 吸收写法 | 不吸收写法 |
-| ------------------------- | -------- | ---------- |
-| $H^*$                     | ≈ 19K    | ≈ 64K      |
-| $C_\infty$（受 $v$ 限制） | ≈ 4.9K   | ≈ 16K      |
-| $C_\infty$（受 $u$ 限制） | ≈ 1.3K   | ≈ 4.4K     |
-| $C^{(w)}_\infty$          | ≈ 6.3K   | ≈ 21K      |
-
-受 SSD 限制的门槛比受 PCIe 限制的高得多，所以 $v$ 才是起约束作用的那个带宽。
-
-### 8.3 单个请求
-
-取 AgentX 的典型一轮：输入中位数 142K token，其中 96% 以上是已见过的前缀，即 $H \approx 136$K、$C \approx 6$K，并设整段前缀都从 SSD 读（$\varphi = 1$）：
-
-|                        | 吸收写法     | 不吸收写法  |
-| ---------------------- | ------------ | ----------- |
-| $T_v$                  | 0.28 s       | 0.28 s      |
-| $T_{\text{comp}}$      | 0.39 s       | 0.15 s      |
-| $\alpha$               | 0.71，能藏住 | 1.8，藏不住 |
-| $\Delta(1)$，不分段    | ≈ 0.35 s     | ≈ 0.35 s    |
-| $\Delta(24)$，按层流水 | ≈ 15 ms      | ≈ 0.12 s    |
-
-两种写法给出的结论正好落在临界线两侧，说明典型的一轮 agent 输入恰好处在临界区。按层流水对吸收写法的收益很大，对不吸收写法则只能把延迟压到 $T_v - T_{\text{comp}}$。
-
-### 8.4 重负载
-
-同容量对比实验里，池子最多供应了 16% 的 prompt token，而总命中率约 95%，所以 $\bar\varphi \lesssim 0.17$。代入定理四：读的那一项约 0.14 到 0.45，写的那一项约 0.05 到 0.15，合计 $\rho_{\text{SSD}} \approx 0.2$ 到 0.6，小于 1。这和"NVMe 与 DRAM 打平"的实验结果一致。
-
-### 8.5 写入速率交叉验证
-
-模型预测的满载写入速率是 $\dfrac{Cb}{T_{\text{comp}}}$：吸收写法约 0.42 GB/s，不吸收写法约 1.1 GB/s。实测方面，96 个会话时每小时写 3.5 TB（约 0.97 GB/s），而且其中一半以上是检查点，所以纯 KV 的写入少于 0.49 GB/s。这个数值和吸收写法那组参数在同一个量级，说明后者可能更接近实际情况，但这只是粗略的核对。
 
